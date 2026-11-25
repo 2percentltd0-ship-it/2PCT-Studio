@@ -21,11 +21,16 @@
 
   const slider = document.querySelector('.slider');
   const bar = document.querySelector('.slider-bar i');
-  const wide = matchMedia('(min-width: 861px)');
+  const wide = matchMedia('(min-width: 861px) and (hover: hover) and (pointer: fine)');
   const state = { pinned: false, travel: 0, x: 0 };
 
-  function layout() {
+  let lastW = 0;
+  function layout(e) {
+    // phones fire resize when the address bar shows/hides: ignore height-only changes
+    if (e && e.type === 'resize' && innerWidth === lastW && !state.pinned) return;
+    lastW = innerWidth;
     state.pinned = !reduced && wide.matches;
+    if (!state.pinned) track.querySelectorAll('img').forEach(img => { img.style.transform = ''; });
     slider.classList.toggle('is-pinned', state.pinned);
     if (state.pinned) {
       state.travel = Math.max(0, track.scrollWidth - innerWidth);
@@ -49,7 +54,7 @@
       for (const img of track.querySelectorAll('img')) {
         const c = img.parentElement.getBoundingClientRect();
         const d = (c.left + c.width / 2 - innerWidth / 2) / innerWidth;
-        img.style.transform = `scale(1.12) translate3d(${(-d * 5).toFixed(2)}%, 0, 0)`;
+        img.style.transform = `scale(1.04) translate3d(${(-d * 1.5).toFixed(2)}%, 0, 0)`;
       }
     }
     requestAnimationFrame(frame);

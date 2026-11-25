@@ -144,7 +144,8 @@ body.has-filters .site-header { border-bottom-color: transparent; background: va
 .slider { margin-inline: calc(var(--pad) * -1); }
 .slider-track {
   display: flex; gap: clamp(1rem, 2vw, 2rem); padding-inline: var(--pad);
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
 }
 .slider-track::-webkit-scrollbar { display: none; }
 .slide {
