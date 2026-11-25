@@ -144,7 +144,7 @@ body.has-filters .site-header { border-bottom-color: transparent; background: va
 .slider { margin-inline: calc(var(--pad) * -1); }
 .slider-track {
   display: flex; gap: clamp(1rem, 2vw, 2rem); padding-inline: var(--pad);
-  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none;
   -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
 }
 .slider-track::-webkit-scrollbar { display: none; }
@@ -169,7 +169,8 @@ body.has-filters .site-header { border-bottom-color: transparent; background: va
 .slide-end .h-m span { display: inline-block; transition: transform .3s var(--ease); }
 .slide-end:hover .h-m span { transform: translateX(5px); }
 .slider-ui { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem var(--pad) clamp(5rem, 8vw, 7rem); }
-.slider-bar { position: relative; flex: 0 1 280px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.slider-ui .button { flex: none; }
+.slider-bar { position: relative; flex: 0 1 280px; min-width: 0; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .slider-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--tone-fg); }
 
 /* pinned on wide screens (class set by home.js) */
@@ -338,6 +339,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .more-grid { grid-template-columns: 1fr; }
   footer { grid-template-columns: auto 1fr; }
   .footer-nav { display: none; }
+  /* selected work on phones: keep the first card off the screen edge, compact button */
+  .slide { --w: calc(100vw - var(--pad) * 2 - 2.5rem); }
+  .slider-ui { gap: 1.25rem; padding-top: 1.5rem; }
+  .slider-ui .button { padding-inline: 1rem; letter-spacing: .08em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
