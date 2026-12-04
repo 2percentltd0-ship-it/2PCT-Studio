@@ -73,10 +73,14 @@ window.SITE_CONTENT = {
             more: ['images/branding/al-shiraa-04.webp', 'images/branding/al-shiraa-05.webp', 'images/branding/al-shiraa-06.webp', 'images/branding/al-shiraa-07.webp', 'images/branding/al-shiraa-08.webp', 'images/branding/al-shiraa-09.webp', 'images/branding/al-shiraa-10.webp', 'images/branding/al-shiraa-11.webp', 'images/branding/al-shiraa-12.webp', 'images/branding/al-shiraa-13.webp', 'images/branding/al-shiraa-14.webp', 'images/branding/al-shiraa-15.webp', 'images/branding/al-shiraa-16.webp', 'images/branding/al-shiraa-17.webp', 'images/branding/al-shiraa-18.webp', 'images/branding/al-shiraa-19.webp', 'images/branding/al-shiraa-20.webp', 'images/branding/al-shiraa-21.webp', 'images/branding/al-shiraa-22.webp']
         }),
         portfolioProject({
-          title: 'Innosoft', company: 'Innosoft', slug: 'restaurant-identity',
-          sector: 'Telecommunications · AI',
-          summary: 'A forward-looking product identity for Innosoft’s AI telephone assistant, combining intelligent communication, seamless connectivity and a clear connection to the established Innosoft brand.',
-          cover: 'images/branding/02.svg', image1: 'images/branding/02.svg', image2: 'images/branding/02.svg', image3: 'images/branding/02.svg'
+          title: 'Innosoft', company: 'Innosoft', slug: 'innosoft', country: 'Austria',
+          sector: 'Telecommunications · VoIP · AI',
+          summary: 'A brand system for Innosoft, a VoIP provider and telecom specialist from Tyrol serving businesses in Austria and Germany. A confident purple palette and a flowing line motif, inspired by sound and connection, carry the identity across billboards, brochures, in-store screens, signage, shopping bags, packaging, mailings and stationery.',
+          cover: 'images/branding/innosoft-cover.webp',
+            image1: 'images/branding/innosoft-01.webp',
+            image2: 'images/branding/innosoft-02.webp',
+            image3: 'images/branding/innosoft-03.webp',
+            more: ['images/branding/innosoft-04.webp', 'images/branding/innosoft-05.webp', 'images/branding/innosoft-06.webp', 'images/branding/innosoft-07.webp', 'images/branding/innosoft-08.webp', 'images/branding/innosoft-09.webp', 'images/branding/innosoft-10.webp', 'images/branding/innosoft-11.webp', 'images/branding/innosoft-12.webp', 'images/branding/innosoft-13.webp', 'images/branding/innosoft-14.webp']
         }),
         portfolioProject({
           title: 'hfp — Created for impact', company: 'hfp — Created for impact', slug: 'premium-service-rebrand',
