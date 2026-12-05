@@ -119,10 +119,10 @@ window.SITE_CONTENT = {
           sector: 'Business Software · Brand, Packaging, Web & App',
           summary: 'Brand, packaging, website and app design for EasyFirma, an invoicing programme for small companies, freelancers and tradespeople in Germany, Austria and Switzerland. One consistent system, built on the cube symbol and a palette of navy, easy blue and signal orange, runs from the brand guide to the Standard, Premium and Ultimate boxes, the presentation folder, a backlit trade-fair stand and roll-up banners. Online, the website and shop let visitors compare the three versions at a glance and buy in a few clicks, while the EasyFirma AI web app brings customers, products, invoices and quotes into one calm layout with an AI prompt bar and a guided four-step invoice flow, on desktop and mobile.',
           cover: 'images/branding/easyfirma-cover.webp',
-            image1: 'images/branding/easyfirma-01.webp',
-            image2: 'images/branding/easyfirma-02.webp',
-            image3: 'images/branding/easyfirma-03.webp',
-            more: ['images/branding/easyfirma-04.webp', 'images/branding/easyfirma-05.webp', 'images/branding/easyfirma-06.webp', 'images/branding/easyfirma-07.webp', 'images/branding/easyfirma-08.webp', 'images/branding/easyfirma-09.webp', 'images/branding/easyfirma-10.webp', 'images/branding/easyfirma-11.webp', 'images/branding/easyfirma-12.webp', 'images/branding/easyfirma-13.webp', 'images/branding/easyfirma-14.webp', 'images/branding/easyfirma-15.webp']
+            image1: 'images/branding/easyfirma-02.webp',
+            image2: 'images/branding/easyfirma-03.webp',
+            image3: 'images/branding/easyfirma-04.webp',
+            more: ['images/branding/easyfirma-05.webp', 'images/branding/easyfirma-06.webp', 'images/branding/easyfirma-07.webp', 'images/branding/easyfirma-08.webp', 'images/branding/easyfirma-09.webp', 'images/branding/easyfirma-10.webp', 'images/branding/easyfirma-11.webp', 'images/branding/easyfirma-12.webp', 'images/branding/easyfirma-13.webp', 'images/branding/easyfirma-14.webp', 'images/branding/easyfirma-15.webp']
         })
       ]
     },
@@ -219,7 +219,7 @@ window.SITE_CONTENT = {
     print: {
       index: '05 / 06',
       title: 'Editorial & Print',
-        companies: ['Katja Holzhey', 'Heinze', 'Fonte Drinks', 'Kunstrasen König', 'The Road Assistor', 'Disruptive Production', 'Maverick Property Group'],
+        companies: ['Katja Holzhey', 'Schubert System Elektronik', 'Heinze', 'Fonte Drinks', 'Kunstrasen König', 'The Road Assistor', 'Disruptive Production', 'Maverick Property Group'],
       lead: 'We transform complex information into clear, structured communication that people can understand and act on.',
         capabilities: ['Publications, brochures & catalogues', 'Brochures & sales materials', 'Presentations & pitch decks', 'Editorial systems & templates', 'Print production & artwork'],
         cover: { src: 'images/category-covers/print.webp', alt: 'Editorial & Print category cover', position: 'center', fit: 'cover' },
@@ -235,6 +235,16 @@ window.SITE_CONTENT = {
             image3: 'images/print/katja-holzhey-03.webp',
             more: ['images/print/katja-holzhey-04.webp', 'images/print/katja-holzhey-05.webp', 'images/print/katja-holzhey-06.webp', 'images/print/katja-holzhey-07.webp', 'images/print/katja-holzhey-08.webp', 'images/print/katja-holzhey-09.webp', 'images/print/katja-holzhey-10.webp', 'images/print/katja-holzhey-11.webp', 'images/print/katja-holzhey-12.webp', 'images/print/katja-holzhey-13.webp']
         }),
+          portfolioProject({
+            title: 'Schubert Power Monitoring', company: 'Schubert System Elektronik GmbH', slug: 'schubert-power-monitoring', country: 'Germany', year: '2026', also: ['events'],
+            sector: 'Industrial Electronics · Brochure & Trade-Fair Design',
+            summary: 'Launch materials for Power Monitoring, an industrial system that watches machine tools while they cut and spots wear, breakage and process faults in real time. Working within Schubert’s corporate design of deep navy, Schubert blue and Helvetica Neue, we designed a DIN-long trifold brochure that explains the product in plain steps, from what it does to how the DPU system connects to the machine. For the Embedded HMI Computing range we created a backlit trade-fair wall and a matching promotion counter that present components, industrial computers and custom systems as one clear journey.',
+            cover: 'images/print/schubert-cover.webp',
+            image1: 'images/print/schubert-01.webp',
+            image2: 'images/print/schubert-02.webp',
+            image3: 'images/print/schubert-03.webp',
+            more: ['images/print/schubert-04.webp']
+        }),
           portfolioProject({ title: 'Architects’ Darling 2026', company: 'Heinze', slug: 'architects-darling-2026', country: 'Germany', sector: 'Art Direction · Invitation Design · Print Production', summary: 'A premium multi-panel invitation designed for Architects’ Darling 2026. The concept combines golden light effects, minimalist typography, and dramatic black contrasts, transforming the event programme into an elegant and memorable print experience.', cover: 'images/print/cover-darling.webp', image1: 'images/print/darling-01.webp', image2: 'images/print/darling-02.webp', image3: 'images/print/darling-03.webp' }),
           portfolioProject({ title: 'Fonte Drinks', company: 'Fonte Drinks AG', slug: 'fonte-drinks', country: 'Switzerland', sector: 'Beverage Brand', summary: 'A vibrant recipe booklet designed for FONTE to showcase its range of specialty beverage concentrates, syrups and latte blends. The project combines clear preparation instructions, bold product photography and a structured editorial layout. The result is an engaging and easy-to-use presentation that reflects the brand’s playful, contemporary and handcrafted identity.', cover: 'images/print/cover-fonte.webp', image1: 'images/print/fonte-01.webp', image2: 'images/print/fonte-02.webp', image3: 'images/print/fonte-03.webp' }),
           portfolioProject({ title: 'Kunstrasen König', company: 'Kunstrasen König', slug: 'kunstrasen-konig', country: 'Germany', sector: 'Home & Garden · Landscape Design', summary: 'A premium product catalogue created for Kunstrasen König, a German specialist in artificial grass solutions. The editorial concept combines lifestyle photography, structured product information and a fresh green-and-white visual language to communicate quality, comfort and effortless outdoor living.', cover: 'images/print/cover-konig.webp', image1: 'images/print/konig-01.webp', image2: 'images/print/konig-02.webp', image3: 'images/print/konig-03.webp' }),
@@ -247,7 +257,7 @@ window.SITE_CONTENT = {
     events: {
       index: '06 / 06',
       title: 'Events & Large Format',
-      companies: ['Al Ain Equestrian Festival', 'EasyFirma'],
+      companies: ['Al Ain Equestrian Festival', 'EasyFirma', 'Schubert System Elektronik'],
       lead: 'We create a clear and coordinated visual presence across events, exhibitions and the physical spaces around them.',
       capabilities: ['Event visual systems', 'Exhibition & spatial graphics', 'Signage & LED screens', 'Invitations & large-format production'],
         cover: { src: 'images/category-covers/events.webp', alt: 'Events & Large Format category cover', position: 'center', fit: 'cover' },
