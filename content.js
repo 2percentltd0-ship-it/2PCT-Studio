@@ -50,7 +50,7 @@ window.SITE_CONTENT = {
     branding: {
       index: '01 / 06',
       title: 'Brand & Identity',
-          companies: ['Rosenstein', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'Night of the Angels'],
+          companies: ['Rosenstein', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'EasyFirma', 'Night of the Angels'],
       lead: 'We help businesses become more recognisable, consistent and easier to trust across every customer touchpoint.',
       capabilities: ['Brand strategy & positioning', 'Visual identity systems', 'Art direction', 'Brand guidelines & rollout'],
           cover: { src: 'images/category-covers/branding.webp', alt: 'Brand & Identity category cover', position: 'center', fit: 'cover' },
@@ -113,13 +113,24 @@ window.SITE_CONTENT = {
             summary: 'A heartfelt brand identity created for Night of the Angels, a Bulgarian charitable foundation bringing together people, businesses and volunteers in support of life-changing causes. The visual direction balances warmth, hope and emotional connection, giving the initiative a recognisable identity that can unite its community across campaigns and events.',
             cover: 'images/branding/noa-cover.webp', image1: 'images/branding/noa-01.webp', image2: 'images/branding/noa-02.webp', image3: 'images/branding/noa-03.webp'
         })
+        ,
+        portfolioProject({
+          title: 'EasyFirma', company: 'EasyFirma', slug: 'easyfirma', also: ['packaging', 'print', 'events', 'web'], country: 'Germany · Austria · Switzerland',
+          sector: 'Business Software · Brand, Packaging, Web & App',
+          summary: 'Brand, packaging, website and app design for EasyFirma, an invoicing programme for small companies, freelancers and tradespeople in Germany, Austria and Switzerland. One consistent system, built on the cube symbol and a palette of navy, easy blue and signal orange, runs from the brand guide to the Standard, Premium and Ultimate boxes, the presentation folder, a backlit trade-fair stand and roll-up banners. Online, the website and shop let visitors compare the three versions at a glance and buy in a few clicks, while the EasyFirma AI web app brings customers, products, invoices and quotes into one calm layout with an AI prompt bar and a guided four-step invoice flow, on desktop and mobile.',
+          cover: 'images/branding/easyfirma-cover.webp',
+            image1: 'images/branding/easyfirma-01.webp',
+            image2: 'images/branding/easyfirma-02.webp',
+            image3: 'images/branding/easyfirma-03.webp',
+            more: ['images/branding/easyfirma-04.webp', 'images/branding/easyfirma-05.webp', 'images/branding/easyfirma-06.webp', 'images/branding/easyfirma-07.webp', 'images/branding/easyfirma-08.webp', 'images/branding/easyfirma-09.webp', 'images/branding/easyfirma-10.webp', 'images/branding/easyfirma-11.webp', 'images/branding/easyfirma-12.webp', 'images/branding/easyfirma-13.webp', 'images/branding/easyfirma-14.webp', 'images/branding/easyfirma-15.webp']
+        })
       ]
     },
 
     campaigns: {
       index: '02 / 06',
       title: 'Campaigns & Content',
-        companies: ['geopatra.ai', 'EasyFirma'],
+        companies: ['geopatra.ai'],
       lead: 'We turn important messages into focused visual ideas that earn attention and stay coherent across every channel.',
       capabilities: ['Creative direction', 'Key visuals & campaign systems', 'Social media & paid advertising', 'Outdoor graphics & vehicle wraps'],
       cover: { src: 'images/category-covers/campaigns.webp', alt: 'Campaigns & Content category cover', position: 'center', fit: 'cover' },
@@ -189,12 +200,13 @@ window.SITE_CONTENT = {
     web: {
       index: '04 / 06',
       title: 'Web & Digital Design',
-      companies: ['geopatra.ai', 'Touchstone Homes', 'XFLOOW', 'FireCircle', 'Experienza', 'ScrumBuddy'],
+      companies: ['Glutenfreies Brotlabor', 'EasyFirma', 'geopatra.ai', 'Touchstone Homes', 'XFLOOW', 'FireCircle', 'Experienza', 'ScrumBuddy'],
       lead: 'We make businesses easier to understand, trust and act on through clear, intuitive digital design.',
       capabilities: ['Website design', 'Landing pages', 'E-commerce visuals', 'UI design'],
         cover: { src: 'images/category-covers/web.webp', alt: 'Web & Digital Design category cover', position: 'center', fit: 'cover' },
       rows: [2, 1, 2],
       images: [
+          portfolioProject({ title: 'Glutenfreies Brotlabor', company: 'Glutenfreies Brotlabor', slug: 'brotlabor', country: 'Germany', year: '2026', sector: 'Food & Baking · Recipe Platform', summary: 'A recipe and knowledge website for Glutenfreies Brotlabor, a German baking blog where gluten-free breads are developed, tested and explained step by step. The site is organised into four clear areas: Recipes, Ingredients, Baking Practice and a Bread Emergency Room for common baking problems. A warm, editorial look in brown, caramel and gold, the Lora serif and handwritten notes from real baking trials, plus a custom icon set, give the content a personal, trustworthy feel. Recipes are split into three phases with ingredient tables, nutrition values and cost per loaf, and every page works just as well on a phone in the kitchen as on a desktop.', cover: 'images/web/cover-brotlabor.webp', image1: 'images/web/brotlabor-01.webp', image2: 'images/web/brotlabor-02.webp', image3: 'images/web/brotlabor-03.webp', more: ['images/web/brotlabor-04.webp', 'images/web/brotlabor-05.webp', 'images/web/brotlabor-06.webp', 'images/web/brotlabor-07.webp', 'images/web/brotlabor-08.webp', 'images/web/brotlabor-09.webp'] }),
           portfolioProject({ title: 'Geopatra Launch Campaign', company: 'geopatra.ai', slug: 'geopatra', country: 'Germany', also: ['campaigns'], featured: 3, sector: 'AI Software · Marketing Technology', summary: 'A LinkedIn launch campaign for geopatra.ai, a tool that shows how visible a brand is in AI-generated search answers. Each post turns one product feature, from the GEO audit to the AI visibility score, into a clear, data-led visual with bold headlines on a dark violet background and a direct invitation to try the beta.', cover: 'images/web/cover-geopatra.webp', image1: 'images/web/geopatra-01.webp', image2: 'images/web/geopatra-02.webp', image3: 'images/web/geopatra-03.webp' }),
           portfolioProject({ title: 'Touchstone Homes', company: 'Touchstone Homes', slug: 'touchstone-homes', country: 'United States', sector: 'Luxury Construction · Residential Development', summary: 'A refined website for Touchstone Homes, a California-based developer of architecturally significant residences for private clients. The design combines immersive architectural photography, spacious layouts, elegant typography, and restrained navigation to communicate exclusivity, precision, and uncompromising craftsmanship across both desktop and mobile experiences.', cover: 'images/web/cover-touch-stone-homes.webp', image1: 'images/web/touch-stone-homes-01.webp', image2: 'images/web/touch-stone-homes-02.webp', image3: 'images/web/touch-stone-homes-03.webp' }),
           portfolioProject({ title: 'XFLOOW', company: 'XFLOOW', slug: 'xfloow', country: 'United States', sector: 'Water Sports · Sports Technology', summary: 'A modern, immersive website concept for XFLOOW—an innovative electric foil assist system designed to make foiling more accessible, flexible, and enjoyable. The digital experience combines dynamic watersports photography, technical product information, community-focused content, and a distinctive visual system inspired by the ocean and movement.', cover: 'images/web/cover-xfloow.webp', image1: 'images/web/xfloow-01.webp', image2: 'images/web/xfloow-02.webp', image3: 'images/web/xfloow-03.webp' }),
@@ -251,8 +263,6 @@ window.SITE_CONTENT = {
             image3: 'images/events/al-ain-festival-03.webp',
             more: ['images/events/al-ain-festival-04.webp', 'images/events/al-ain-festival-05.webp', 'images/events/al-ain-festival-06.webp', 'images/events/al-ain-festival-07.webp']
         }),
-        
-        portfolioProject({ title: 'EasyFirma 3 Trade Fair Stand', company: 'EasyFirma', slug: 'easyfirma-3-trade-fair', country: 'Germany · Austria · Switzerland', also: ['campaigns'], sector: 'Business Software · Trade Fair', summary: 'A backlit trade-fair stand for EasyFirma 3, an invoicing programme for small companies, freelancers and tradespeople in Germany, Austria and Switzerland. The back wall introduces the product and its main benefits at a glance, while the matching counter carries the e-invoicing message and the free 30-day trial straight to the aisle.', cover: 'images/events/02.webp', image1: 'images/events/02.webp' })
       ]
     }
   }
