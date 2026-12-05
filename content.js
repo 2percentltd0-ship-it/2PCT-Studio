@@ -50,14 +50,14 @@ window.SITE_CONTENT = {
     branding: {
       index: '01 / 06',
       title: 'Brand & Identity',
-          companies: ['Rosenstein', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'Equicore Group', 'Night of the Angels', 'FONTE Drinks'],
+          companies: ['Rosenstein', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'Night of the Angels'],
       lead: 'We help businesses become more recognisable, consistent and easier to trust across every customer touchpoint.',
       capabilities: ['Brand strategy & positioning', 'Visual identity systems', 'Art direction', 'Brand guidelines & rollout'],
           cover: { src: 'images/category-covers/branding.webp', alt: 'Brand & Identity category cover', position: 'center', fit: 'cover' },
       rows: [2, 1, 2],
       images: [
         portfolioProject({
-          title: 'Rosenstein', company: 'Rosenstein Edelmetallhandel', slug: 'rosenstein', featured: 4,
+          title: 'Rosenstein', company: 'Rosenstein Edelmetallhandel', slug: 'rosenstein', country: 'Germany', featured: 4,
           sector: 'Precious Metals · Gold & Bullion Trading',
           summary: 'A brand identity for Rosenstein Edelmetallhandel, a dealer in gold and precious metals. A sculpted gold rose and a classic serif wordmark carry the brand’s promise of value, permanence and trust. A restrained palette of classic gold, graphite black and pure white extends the identity across the storefront, minted bar packaging, stationery and brand guidelines.',
           cover: 'images/branding/rosenstein-cover.webp',
@@ -106,23 +106,12 @@ window.SITE_CONTENT = {
             image3: 'images/branding/quop-03.webp',
             more: ['images/branding/quop-04.webp', 'images/branding/quop-05.webp', 'images/branding/quop-06.webp', 'images/branding/quop-07.webp']
         }),
-        portfolioProject({
-            title: 'Equicore Group', company: 'Equicore Group', slug: 'equicore-group',
-            sector: 'Equestrian Sport & Events',
-            summary: 'A bold and refined identity for a multidisciplinary equestrian group operating across events, construction and professional equine services in the UAE. The visual direction brings together sporting prestige, structural expertise and the ambition to deliver world-class equestrian experiences.',
-          cover: 'images/branding/04.svg', image1: 'images/branding/04.svg', image2: 'images/branding/04.svg', image3: 'images/branding/04.svg'
-        }),
+        
         portfolioProject({
             title: 'Night of the Angels', company: 'Night of the Angels', slug: 'night-of-the-angels', country: 'Bulgaria',
             sector: 'Charity & Social Impact',
             summary: 'A heartfelt brand identity created for Night of the Angels, a Bulgarian charitable foundation bringing together people, businesses and volunteers in support of life-changing causes. The visual direction balances warmth, hope and emotional connection, giving the initiative a recognisable identity that can unite its community across campaigns and events.',
             cover: 'images/branding/noa-cover.webp', image1: 'images/branding/noa-01.webp', image2: 'images/branding/noa-02.webp', image3: 'images/branding/noa-03.webp'
-        }),
-        portfolioProject({
-            title: 'FONTE Drinks', company: 'FONTE Drinks', slug: 'fonte-drinks-brand', country: 'Switzerland',
-            sector: 'Food & Beverage',
-            summary: 'A vibrant brand communication project for FONTE Handcrafted Blends, a producer of next-generation café beverages served across more than 35 countries. The design introduces an expanding product range through bold colour, clear organisation and an energetic visual language that reflects the natural ingredients and distinctive character of every blend.',
-          cover: 'images/branding/06.svg', image1: 'images/branding/06.svg', image2: 'images/branding/06.svg', image3: 'images/branding/06.svg'
         })
       ]
     },
@@ -130,31 +119,16 @@ window.SITE_CONTENT = {
     campaigns: {
       index: '02 / 06',
       title: 'Campaigns & Content',
-        companies: ['EasyFirma', 'Al Shira’aa Tour', 'iGold'],
+        companies: ['geopatra.ai', 'EasyFirma'],
       lead: 'We turn important messages into focused visual ideas that earn attention and stay coherent across every channel.',
       capabilities: ['Creative direction', 'Key visuals & campaign systems', 'Social media & paid advertising', 'Outdoor graphics & vehicle wraps'],
       cover: { src: 'images/category-covers/campaigns.webp', alt: 'Campaigns & Content category cover', position: 'center', fit: 'cover' },
       rows: [1, 2, 2],
       images: [
-        portfolioProject({
-            title: 'EasyFirma 3', company: 'EasyFirma 3', slug: 'easyfirma-3',
-            sector: 'Business Software',
-            summary: 'A clear and approachable product campaign for EasyFirma 3, an invoicing and business management solution created for small companies, freelancers and tradespeople across the DACH region. The campaign translates different software versions and upgrade paths into simple, accessible visuals that help users quickly understand the right next step for their business.',
-          cover: 'images/campaigns/01.svg', image1: 'images/campaigns/01.svg', image2: 'images/campaigns/01.svg', image3: 'images/campaigns/01.svg'
-        }),
-        portfolioProject({
-            title: 'Al Shira’aa Tour', company: 'Al Shira’aa Tour', slug: 'al-shiraa-tour',
-            sector: 'Equestrian Sport & Events',
-            summary: 'A large-scale visual campaign developed for the Al Shira’aa Tour, bringing together international show jumping events under one coherent communication system. The work spans event promotion, digital content and large-format applications, maintaining a premium and recognisable presence across multiple venues, formats and audiences.',
-          cover: 'images/campaigns/02.svg', image1: 'images/campaigns/02.svg', image2: 'images/campaigns/02.svg', image3: 'images/campaigns/02.svg'
-        }),
         
-        portfolioProject({
-            title: 'iGold', company: 'iGold', slug: 'igold',
-            sector: 'Investment & Precious Metals',
-            summary: 'An ongoing Instagram content system developed for iGold, a Bulgarian company specialising in investment gold, silver and collectible precious-metal products. The grid combined product presentation, educational content and investment-focused communication within a consistent and recognisable visual structure.',
-          cover: 'images/social/04.svg', image1: 'images/social/04.svg', image2: 'images/social/04.svg', image3: 'images/social/04.svg'
-        })
+        
+        
+        
       ]
     },
 
@@ -168,7 +142,7 @@ window.SITE_CONTENT = {
       rows: [2, 2, 1],
       images: [
         portfolioProject({
-            title: 'MTEXX Advent Calendar', company: 'MTEXX', slug: 'mtexx-advent-calendar', featured: 5,
+            title: 'MTEXX Advent Calendar', company: 'MTEXX', slug: 'mtexx-advent-calendar', country: 'Germany', featured: 5,
             sector: 'IT Services · Corporate Gifts',
             summary: 'A corporate advent calendar for IT service provider MTEXX. Behind 24 chocolate doors, each day introduces a part of the company’s services through clear outline icons and short messages, set in the brand’s dark grey and signature lime green. A software-window frame, a festive greeting on the back and a QR code linking to the MTEXX website turn a seasonal gift into a playful brand touchpoint.',
             cover: 'images/packaging/mtexx-advent-calendar-cover.webp', image1: 'images/packaging/mtexx-advent-calendar-01.webp', image2: 'images/packaging/mtexx-advent-calendar-02.webp', image3: 'images/packaging/mtexx-advent-calendar-03.webp'
@@ -180,13 +154,13 @@ window.SITE_CONTENT = {
             cover: 'images/packaging/cover-nourish.webp', image1: 'images/packaging/nourish-01.webp', image2: 'images/packaging/nourish-02.webp', image3: 'images/packaging/nourish-03.webp'
         }),
         portfolioProject({
-            title: 'FOCUS Adaptogenic Mushroom Coffee', company: 'Soma Functionals', slug: 'soma-focus-mushroom-coffee', featured: 8,
+            title: 'FOCUS Adaptogenic Mushroom Coffee', company: 'Soma Functionals', slug: 'soma-focus-mushroom-coffee', country: 'Australia', featured: 8,
             sector: 'Functional Beverages',
             summary: 'A sophisticated packaging concept for a premium functional coffee combining single-origin ground coffee with medicinal mushrooms and adaptogens. The design balances refined typography and a minimal black-and-white aesthetic with hypnotic geometric side patterns, creating a distinctive identity that communicates focus, clarity and sustained energy. The packaging system was developed with future product variants and flavours in mind.',
             cover: 'images/packaging/cover-soma.webp', image1: 'images/packaging/soma-01.webp', image2: 'images/packaging/soma-02.webp', image3: 'images/packaging/soma-03.webp'
         }),
         portfolioProject({
-            title: 'Cellular Miracle Mix', company: 'Energized Health', slug: 'cellular-miracle-mix',
+            title: 'Cellular Miracle Mix', company: 'Energized Health', slug: 'cellular-miracle-mix', country: 'United States',
             sector: 'Health & Wellness · Physical Fitness',
             summary: 'A bold packaging system for Cellular Miracle Mix, a cellular support formula designed to promote vitality and overall well-being. Dynamic typography, strong visual hierarchy and energetic color contrasts create a confident and recognizable presence. Distinct color coding and ingredient imagery differentiate each flavor while maintaining a consistent identity across the complete product range.',
             cover: 'images/packaging/cover-miracle.webp', image1: 'images/packaging/miracle-01.webp', image2: 'images/packaging/miracle-02.webp', image3: 'images/packaging/miracle-03.webp'
@@ -221,12 +195,12 @@ window.SITE_CONTENT = {
         cover: { src: 'images/category-covers/web.webp', alt: 'Web & Digital Design category cover', position: 'center', fit: 'cover' },
       rows: [2, 1, 2],
       images: [
-          portfolioProject({ title: 'Geopatra Launch Campaign', company: 'geopatra.ai', slug: 'geopatra', also: ['campaigns'], featured: 3, sector: 'AI Software · Marketing Technology', summary: 'A LinkedIn launch campaign for geopatra.ai, a tool that shows how visible a brand is in AI-generated search answers. Each post turns one product feature, from the GEO audit to the AI visibility score, into a clear, data-led visual with bold headlines on a dark violet background and a direct invitation to try the beta.', cover: 'images/web/cover-geopatra.webp', image1: 'images/web/geopatra-01.webp', image2: 'images/web/geopatra-02.webp', image3: 'images/web/geopatra-03.webp' }),
+          portfolioProject({ title: 'Geopatra Launch Campaign', company: 'geopatra.ai', slug: 'geopatra', country: 'Germany', also: ['campaigns'], featured: 3, sector: 'AI Software · Marketing Technology', summary: 'A LinkedIn launch campaign for geopatra.ai, a tool that shows how visible a brand is in AI-generated search answers. Each post turns one product feature, from the GEO audit to the AI visibility score, into a clear, data-led visual with bold headlines on a dark violet background and a direct invitation to try the beta.', cover: 'images/web/cover-geopatra.webp', image1: 'images/web/geopatra-01.webp', image2: 'images/web/geopatra-02.webp', image3: 'images/web/geopatra-03.webp' }),
           portfolioProject({ title: 'Touchstone Homes', company: 'Touchstone Homes', slug: 'touchstone-homes', country: 'United States', sector: 'Luxury Construction · Residential Development', summary: 'A refined website for Touchstone Homes, a California-based developer of architecturally significant residences for private clients. The design combines immersive architectural photography, spacious layouts, elegant typography, and restrained navigation to communicate exclusivity, precision, and uncompromising craftsmanship across both desktop and mobile experiences.', cover: 'images/web/cover-touch-stone-homes.webp', image1: 'images/web/touch-stone-homes-01.webp', image2: 'images/web/touch-stone-homes-02.webp', image3: 'images/web/touch-stone-homes-03.webp' }),
           portfolioProject({ title: 'XFLOOW', company: 'XFLOOW', slug: 'xfloow', country: 'United States', sector: 'Water Sports · Sports Technology', summary: 'A modern, immersive website concept for XFLOOW—an innovative electric foil assist system designed to make foiling more accessible, flexible, and enjoyable. The digital experience combines dynamic watersports photography, technical product information, community-focused content, and a distinctive visual system inspired by the ocean and movement.', cover: 'images/web/cover-xfloow.webp', image1: 'images/web/xfloow-01.webp', image2: 'images/web/xfloow-02.webp', image3: 'images/web/xfloow-03.webp' }),
-          portfolioProject({ title: 'FireCircle', company: 'FireCircle', slug: 'firecircle', sector: 'Firefighting · Training Software', summary: 'A modern website designed to present FireCircle’s software solutions for fire departments, training providers, and public safety organizations. The experience combines strong firefighting imagery, clear product and service information, structured user-focused content, and prominent calls to action—guiding visitors toward software presentations, seminar offerings, and direct contact with the FireCircle team.', cover: 'images/web/cover-fire-circles.webp', image1: 'images/web/fire-circles-01.webp', image2: 'images/web/fire-circles-02.webp', image3: 'images/web/fire-circles-03.webp' }),
-          portfolioProject({ title: 'Experienza', company: 'Experienza', slug: 'experienza', sector: 'Travel & Tourism · Digital Services', summary: 'A mobile app design for discovering and booking travel experiences. The interface guides users from browsing destinations and excursions through trip details, date selection, and payment. Clear navigation, destination photography, and a restrained teal palette keep the focus on the places and experiences users can explore.', cover: 'images/web/cover-tuexperiencia.webp', image1: 'images/web/tuexperiencia-01.webp', image2: 'images/web/tuexperiencia-02.webp', image3: 'images/web/tuexperiencia-03.webp' }),
-          portfolioProject({ title: 'ScrumBuddy', company: 'ScrumBuddy', slug: 'scrumbuddy', sector: 'Software · Project Management', summary: 'A website design for ScrumBuddy, an AI-powered tool that helps agile teams refine requirements, estimate work, and improve collaboration. The visual direction pairs a dark violet palette and expressive typography with product previews, feature illustrations, and clear calls to action, making a detailed software offering easier to explore.', cover: 'images/web/cover-scrumbuddy.webp', image1: 'images/web/scrumbuddy-01.webp', image2: 'images/web/scrumbuddy-02.webp', image3: 'images/web/scrumbuddy-03.webp' })
+          portfolioProject({ title: 'FireCircle', company: 'FireCircle', slug: 'firecircle', country: 'Germany', sector: 'Firefighting · Training Software', summary: 'A modern website designed to present FireCircle’s software solutions for fire departments, training providers, and public safety organizations. The experience combines strong firefighting imagery, clear product and service information, structured user-focused content, and prominent calls to action—guiding visitors toward software presentations, seminar offerings, and direct contact with the FireCircle team.', cover: 'images/web/cover-fire-circles.webp', image1: 'images/web/fire-circles-01.webp', image2: 'images/web/fire-circles-02.webp', image3: 'images/web/fire-circles-03.webp' }),
+          portfolioProject({ title: 'Experienza', company: 'Experienza', slug: 'experienza', country: 'United States · Mexico', sector: 'Travel & Tourism · Digital Services', summary: 'A mobile app design for discovering and booking travel experiences. The interface guides users from browsing destinations and excursions through trip details, date selection, and payment. Clear navigation, destination photography, and a restrained teal palette keep the focus on the places and experiences users can explore.', cover: 'images/web/cover-tuexperiencia.webp', image1: 'images/web/tuexperiencia-01.webp', image2: 'images/web/tuexperiencia-02.webp', image3: 'images/web/tuexperiencia-03.webp' }),
+          portfolioProject({ title: 'ScrumBuddy', company: 'ScrumBuddy', slug: 'scrumbuddy', country: 'United States', sector: 'Software · Project Management', summary: 'A website design for ScrumBuddy, an AI-powered tool that helps agile teams refine requirements, estimate work, and improve collaboration. The visual direction pairs a dark violet palette and expressive typography with product previews, feature illustrations, and clear calls to action, making a detailed software offering easier to explore.', cover: 'images/web/cover-scrumbuddy.webp', image1: 'images/web/scrumbuddy-01.webp', image2: 'images/web/scrumbuddy-02.webp', image3: 'images/web/scrumbuddy-03.webp' })
       ]
     },
 
@@ -252,8 +226,8 @@ window.SITE_CONTENT = {
           portfolioProject({ title: 'Architects’ Darling 2026', company: 'Heinze', slug: 'architects-darling-2026', country: 'Germany', sector: 'Art Direction · Invitation Design · Print Production', summary: 'A premium multi-panel invitation designed for Architects’ Darling 2026. The concept combines golden light effects, minimalist typography, and dramatic black contrasts, transforming the event programme into an elegant and memorable print experience.', cover: 'images/print/cover-darling.webp', image1: 'images/print/darling-01.webp', image2: 'images/print/darling-02.webp', image3: 'images/print/darling-03.webp' }),
           portfolioProject({ title: 'Fonte Drinks', company: 'Fonte Drinks AG', slug: 'fonte-drinks', country: 'Switzerland', sector: 'Beverage Brand', summary: 'A vibrant recipe booklet designed for FONTE to showcase its range of specialty beverage concentrates, syrups and latte blends. The project combines clear preparation instructions, bold product photography and a structured editorial layout. The result is an engaging and easy-to-use presentation that reflects the brand’s playful, contemporary and handcrafted identity.', cover: 'images/print/cover-fonte.webp', image1: 'images/print/fonte-01.webp', image2: 'images/print/fonte-02.webp', image3: 'images/print/fonte-03.webp' }),
           portfolioProject({ title: 'Kunstrasen König', company: 'Kunstrasen König', slug: 'kunstrasen-konig', country: 'Germany', sector: 'Home & Garden · Landscape Design', summary: 'A premium product catalogue created for Kunstrasen König, a German specialist in artificial grass solutions. The editorial concept combines lifestyle photography, structured product information and a fresh green-and-white visual language to communicate quality, comfort and effortless outdoor living.', cover: 'images/print/cover-konig.webp', image1: 'images/print/konig-01.webp', image2: 'images/print/konig-02.webp', image3: 'images/print/konig-03.webp' }),
-          portfolioProject({ title: 'Assistor', company: 'AssistRoute', slug: 'road-assistor', sector: 'Digital Marketplace · Automotive Services', summary: 'An illustrated online infographic created for The Road Assistor—a business-listing platform connecting motorists directly with independent roadside assistance providers. The design uses bold typography, colorful cityscapes and road-inspired graphics to transform a complex range of services into a clear and engaging visual journey.', cover: 'images/print/cover-assistor.webp', image1: 'images/print/assistor-01.webp', image2: 'images/print/assistor-02.webp', image3: 'images/print/assistor-03.webp' }),
-          portfolioProject({ title: 'En Mode Avion', company: 'Disruptive Production', slug: 'en-mode-avion', sector: 'Film & Entertainment', summary: 'Poster design for En Mode Avion, an independent documentary following a journey across the Pyrenees. The artwork combines the protagonist and mountain landscape to express solitude, freedom and inner transformation.', cover: 'images/print/cover-avion.webp', image1: 'images/print/avion-01.webp', image2: 'images/print/avion-02.webp', image3: 'images/print/avion-03.webp' }),
+          portfolioProject({ title: 'Assistor', company: 'AssistRoute', slug: 'road-assistor', country: 'United States', sector: 'Digital Marketplace · Automotive Services', summary: 'An illustrated online infographic created for The Road Assistor—a business-listing platform connecting motorists directly with independent roadside assistance providers. The design uses bold typography, colorful cityscapes and road-inspired graphics to transform a complex range of services into a clear and engaging visual journey.', cover: 'images/print/cover-assistor.webp', image1: 'images/print/assistor-01.webp', image2: 'images/print/assistor-02.webp', image3: 'images/print/assistor-03.webp' }),
+          portfolioProject({ title: 'En Mode Avion', company: 'Disruptive Production', slug: 'en-mode-avion', country: 'France', sector: 'Film & Entertainment', summary: 'Poster design for En Mode Avion, an independent documentary following a journey across the Pyrenees. The artwork combines the protagonist and mountain landscape to express solitude, freedom and inner transformation.', cover: 'images/print/cover-avion.webp', image1: 'images/print/avion-01.webp', image2: 'images/print/avion-02.webp', image3: 'images/print/avion-03.webp' }),
           portfolioProject({ title: 'Maverick', company: 'Maverick Property Group', slug: 'maverick', country: 'United States', sector: 'Real Estate Investment · Property Management', summary: 'A clean and sophisticated investor presentation developed for Maverick Property Group—a hands-on multifamily real estate investment firm based in Minnesota. The deck presents the company’s investment strategy, operational model, track record and value-creation approach through strong typography, structured layouts, financial graphics and a visually engaging renovation case study.', cover: 'images/print/cover-maverick.webp', image1: 'images/print/maverick-01.webp', image2: 'images/print/maverick-02.webp', image3: 'images/print/maverick-03.webp' })
       ]
     },
@@ -278,7 +252,7 @@ window.SITE_CONTENT = {
             more: ['images/events/al-ain-festival-04.webp', 'images/events/al-ain-festival-05.webp', 'images/events/al-ain-festival-06.webp', 'images/events/al-ain-festival-07.webp']
         }),
         
-        portfolioProject({ title: 'EasyFirma 3 Trade Fair Stand', company: 'EasyFirma', slug: 'easyfirma-3-trade-fair', also: ['campaigns'], sector: 'Business Software · Trade Fair', summary: 'A backlit trade-fair stand for EasyFirma 3, an invoicing programme for small companies, freelancers and tradespeople in Germany, Austria and Switzerland. The back wall introduces the product and its main benefits at a glance, while the matching counter carries the e-invoicing message and the free 30-day trial straight to the aisle.', cover: 'images/events/02.webp', image1: 'images/events/02.webp' })
+        portfolioProject({ title: 'EasyFirma 3 Trade Fair Stand', company: 'EasyFirma', slug: 'easyfirma-3-trade-fair', country: 'Germany · Austria · Switzerland', also: ['campaigns'], sector: 'Business Software · Trade Fair', summary: 'A backlit trade-fair stand for EasyFirma 3, an invoicing programme for small companies, freelancers and tradespeople in Germany, Austria and Switzerland. The back wall introduces the product and its main benefits at a glance, while the matching counter carries the e-invoicing message and the free 30-day trial straight to the aisle.', cover: 'images/events/02.webp', image1: 'images/events/02.webp' })
       ]
     }
   }

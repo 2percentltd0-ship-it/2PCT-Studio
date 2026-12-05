@@ -4,12 +4,12 @@ import vm from 'node:vm';
 // Old project addresses that were shared or indexed before the slugs were renamed.
 // Each one gets a small page that forwards to the new address.
 const REDIRECTS={
-  'branding/consumer-brand-system':'branding/equicore-group',
+  'branding/consumer-brand-system':'branding',
   'branding/cultural-brand-identity':'branding/night-of-the-angels',
-  'branding/corporate-identity-refresh':'branding/fonte-drinks-brand',
-  'campaigns/live-entertainment-campaign':'campaigns/easyfirma-3',
-  'campaigns/musical-key-visual':'campaigns/al-shiraa-tour',
-  'campaigns/social-launch-campaign':'campaigns/igold',
+  'branding/corporate-identity-refresh':'branding',
+  'campaigns/live-entertainment-campaign':'events/easyfirma-3-trade-fair',
+  'campaigns/musical-key-visual':'branding/al-shiraa',
+  'campaigns/social-launch-campaign':'campaigns',
   'campaigns/tour-announcement-campaign':'print/katja-holzhey',
   'campaigns/awareness-campaign':'campaigns',
   'campaigns/seasonal-content-system':'campaigns',
