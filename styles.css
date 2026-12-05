@@ -200,18 +200,66 @@ body.has-filters .site-header { border-bottom-color: transparent; background: va
 .promises span { display: block; margin-top: .3rem; color: var(--muted); font-size: .93rem; line-height: 1.55; }
 
 /* ── homepage: contact ────────────────────────────────────────────── */
-.contact { padding-bottom: 2.5rem; }
-.contact .h-xl { margin: 1.75rem 0 2rem; }
-.contact .lede { color: color-mix(in srgb, var(--tone-fg) 78%, var(--tone-bg)); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.contact { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.contact .h-xl { margin: 1.5rem 0 1.75rem; font-size: clamp(3.1rem, 6.4vw, 7.5rem); }
+.contact .lede { color: #fff; opacity: .92; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.contact-alt { margin: 0 0 .5rem; font-size: .9rem; font-weight: 600; letter-spacing: .06em; opacity: .85; }
 .contact-email { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; }
-.contact-link { display: flex; min-width: 0; align-items: center; padding: 1.5rem 1rem 1.5rem 0; font: 500 clamp(1.1rem, 2.6vw, 2.5rem) var(--display); letter-spacing: -.03em; overflow-wrap: anywhere; }
-.copy-email { display: grid; width: clamp(3.5rem, 5vw, 4.75rem); padding: 0; place-items: center; border: 0; background: transparent; cursor: pointer; }
+.contact-link { display: flex; min-width: 0; align-items: center; padding: 1.25rem 1rem 1.25rem 0; font: 500 clamp(1.15rem, 2vw, 1.9rem) var(--display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.copy-email { display: grid; width: clamp(3.5rem, 5vw, 4.5rem); padding: 0; place-items: center; border: 0; background: transparent; cursor: pointer; }
 .copy-email svg { grid-area: 1/1; width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.75; transition: opacity .18s, transform .18s; }
 .copy-email .check-icon { opacity: 0; transform: scale(.75); }
 .copy-email.copied .copy-icon { opacity: 0; transform: scale(.75); }
 .copy-email.copied .check-icon { opacity: 1; transform: none; }
 .sr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.contact-foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 3rem; font-size: .82rem; color: color-mix(in srgb, var(--tone-fg) 75%, var(--tone-bg)); }
+.contact-facts { display: grid; gap: .9rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: 1.05rem; line-height: 1.4; }
+.contact-facts li { display: flex; align-items: center; gap: .75rem; }
+.contact-facts svg { flex: none; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .9; }
+
+.contact-form { position: relative; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--radius); color: var(--ink); background: #fff; box-shadow: 0 30px 60px -30px rgba(40, 6, 14, .55); }
+.contact-form .form-title { margin: 0 0 1.5rem; font: 700 1.45rem/1.2 var(--display); letter-spacing: -.03em; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.field { min-width: 0; margin: 0 0 1.15rem; padding: 0; border: 0; }
+.field label, .field legend { display: block; margin-bottom: .45rem; padding: 0; font-size: .95rem; font-weight: 600; color: var(--ink); }
+.field label span[aria-hidden] { color: var(--signal); }
+.optional { font-weight: 400; color: #6b767b; }
+.field input[type="text"], .field input[type="email"], .field textarea {
+  width: 100%; padding: .85rem 1rem; border: 1.5px solid #c9d1d4; border-radius: var(--radius);
+  color: var(--ink); background: #fff; font: 400 1.05rem/1.4 var(--body); transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { min-height: 9rem; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #8a9498; }
+.field input:hover, .field textarea:hover { border-color: #9aa6ab; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 18%, transparent); }
+.field-error { display: none; margin: .4rem 0 0; font-size: .9rem; color: #b3261e; }
+.field.has-error input, .field.has-error textarea { border-color: #b3261e; }
+.field.has-error .field-error { display: block; }
+.chip-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: block; padding: .55rem .95rem; border: 1.5px solid #c9d1d4; border-radius: var(--radius); font-size: .95rem; font-weight: 500; transition: background .2s, border-color .2s, color .2s; }
+.chip:hover span { border-color: #9aa6ab; }
+.chip input:checked + span { color: #fff; border-color: var(--signal); background: var(--signal); }
+.chip input:focus-visible + span { outline: 2px solid var(--signal); outline-offset: 2px; }
+.form-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .5rem; }
+.form-submit { border: 0; cursor: pointer; }
+.form-submit[disabled] { opacity: .6; cursor: progress; }
+.form-status { margin: 0; font-size: .95rem; color: #b3261e; }
+.botcheck { display: none !important; }
+.form-success { padding: 2rem 0; text-align: center; }
+.form-success svg { width: 3.5rem; height: 3.5rem; margin-bottom: 1rem; fill: none; stroke: var(--signal); stroke-width: 1.6; }
+.form-success .form-title { margin-bottom: .5rem; }
+.form-success p { margin: 0; font-size: 1.05rem; color: #4a565b; }
+
+@media (max-width: 980px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-form { max-width: 40rem; }
+}
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; }
+  .contact-form .form-title { font-size: 1.3rem; }
+}
 
 /* ── footer ───────────────────────────────────────────────────────── */
 footer { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: end; padding: 2.5rem var(--pad); color: #fff; background: var(--deep); font-size: .8rem; }
