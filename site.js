@@ -34,6 +34,8 @@
       const slug = project.slug || `${slugify(project.title || project.company)}-${index + 1}`;
       return {
         key, category, project, index, slug,
+        // every discipline this project belongs to: its home category first, then `also`
+        keys: [key, ...(project.also || []).filter(k => k !== key && config.categories[k])],
         title: project.title || project.company || `Project ${index + 1}`,
         real: !isPlaceholder(project.coverSrc),
         url: local(`work/${key}/${slug}/index.html`),

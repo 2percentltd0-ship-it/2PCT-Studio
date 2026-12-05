@@ -1,6 +1,44 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+// Old project addresses that were shared or indexed before the slugs were renamed.
+// Each one gets a small page that forwards to the new address.
+const REDIRECTS={
+  'branding/consumer-brand-system':'branding/equicore-group',
+  'branding/cultural-brand-identity':'branding/night-of-the-angels',
+  'branding/corporate-identity-refresh':'branding/fonte-drinks-brand',
+  'campaigns/live-entertainment-campaign':'campaigns/easyfirma-3',
+  'campaigns/musical-key-visual':'campaigns/al-shiraa-tour',
+  'campaigns/social-launch-campaign':'campaigns/igold',
+  'campaigns/tour-announcement-campaign':'print/katja-holzhey',
+  'campaigns/awareness-campaign':'campaigns',
+  'campaigns/seasonal-content-system':'campaigns',
+  'packaging/collagen-packaging-system':'packaging/nourish-purr-daily-vitality',
+  'packaging/premium-supplement-range':'packaging/soma-focus-mushroom-coffee',
+  'packaging/daily-wellness-packaging':'packaging/cellular-miracle-mix',
+  'packaging/tea-label-collection':'packaging/green-valley-herbal-tea',
+  'packaging/artisan-tea-packaging':'packaging/west-winds-single-malt',
+  'packaging/limited-edition-product':'packaging/everton-hills-nebbiolo',
+  'web/geopatra-launch-campaign':'web/geopatra',
+  'web/corporate-website':'web/touchstone-homes',
+  'web/campaign-landing-page':'web/xfloow',
+  'web/ecommerce-experience':'web/firecircle',
+  'web/service-platform-ui':'web/experienza',
+  'web/digital-brand-hub':'web/scrumbuddy',
+  'web/event-microsite':'web',
+  'print/international-business-brochure':'print/architects-darling-2026',
+  'print/corporate-publication':'print/fonte-drinks',
+  'print/annual-report':'print/kunstrasen-konig',
+  'print/sales-presentation':'print/road-assistor',
+  'print/product-catalogue':'print/en-mode-avion',
+  'print/premium-invitation':'print/maverick',
+  'events/exhibition-experience':'events/easyfirma-3-trade-fair',
+  'events/awards-event-identity':'events',
+  'events/conference-visual-system':'events',
+  'events/international-sports-event':'events',
+  'events/retail-pop-up-environment':'events',
+  'events/large-format-brand-rollout':'events'
+};
 const root=process.cwd();
 const sandbox={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'content.js'),'utf8'),sandbox);
@@ -36,6 +74,15 @@ for(const [key,category] of Object.entries(categories)){
     fs.writeFileSync(path.join(projectDir,'index.html'),page(`${title} — ${category.title} — 2 Percent`,description,`https://www.2pctstudio.com/work/${key}/${slug}/`,'../../../',key,slug));
     urls.push(`https://www.2pctstudio.com/work/${key}/${slug}/`);
   });
+}
+for(const [from,to] of Object.entries(REDIRECTS)){
+  const dir=path.join(workDir,from);
+  if(fs.existsSync(path.join(dir,'index.html'))) continue; // a real page lives here now
+  fs.mkdirSync(dir,{recursive:true});
+  const depth=from.split('/').length+1;
+  const rel='../'.repeat(depth)+'work/'+to+'/index.html';
+  const abs=`https://www.2pctstudio.com/work/${to}/`;
+  fs.writeFileSync(path.join(dir,'index.html'),`<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Moved — 2 Percent</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs}"><meta http-equiv="refresh" content="0; url=${rel}"><script>location.replace(${JSON.stringify(rel)}+location.hash)</script></head><body><a href="${rel}">This page has moved.</a></body></html>\n`);
 }
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(root,'sitemap.xml'),sitemap);

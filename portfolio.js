@@ -5,6 +5,7 @@
   const main = document.querySelector('#portfolio-content');
   const categories = config.categories;
   const isPlaceholder = src => !src || /\/0[1-6]\.svg$/i.test(src);
+  const inKey = (p, k) => p.keys.includes(k);
   const label = p => [p.category.title, p.project.country].filter(Boolean).join(' · ');
 
   const card = p => `
@@ -18,9 +19,9 @@
   function listPage(key, { push = false } = {}) {
     const keepScroll = main.querySelector('.filters')?.scrollLeft || 0;
     const category = categories[key];
-    const list = category ? real.filter(p => p.key === key)
+    const list = category ? [...real.filter(p => p.key === key), ...real.filter(p => p.key !== key && inKey(p, key))]
       : [...real.filter(p => p.project.featured).sort((a, b) => a.project.featured - b.project.featured), ...real.filter(p => !p.project.featured)];
-    const counts = Object.fromEntries(Object.keys(categories).map(k => [k, real.filter(p => p.key === k).length]));
+    const counts = Object.fromEntries(Object.keys(categories).map(k => [k, real.filter(p => inKey(p, k)).length]));
     const tab = (k, title, count) => `<a href="${local(k ? `work/${k}/index.html` : 'work/index.html')}" data-key="${k}" class="${(k || '') === (key || '') ? 'is-active' : ''}">${esc(title)} <small>${count}</small></a>`;
     const tabs = [tab('', 'All', real.length),
       ...Object.entries(categories).filter(([k]) => counts[k] > 0 || k === key).map(([k, c]) => tab(k, c.title, counts[k]))];
@@ -72,7 +73,7 @@
     }
     const meta = [
       project.company && project.company !== entry.title && ['Client', project.company],
-      ['Discipline', category.title],
+      ['Discipline', entry.keys.map(k => categories[k].title).join(' · ')],
       project.sector && ['Sector', project.sector],
       project.country && ['Country', project.country],
       project.year && ['Year', project.year],
