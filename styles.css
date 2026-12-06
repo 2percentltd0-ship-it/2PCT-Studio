@@ -399,3 +399,19 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .steps li::before { transform: scaleX(1); transition: none; }
   .pct-grid i { opacity: 1; scale: 1; transition: none; }
 }
+
+
+/* Footer privacy link and form note */
+footer p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+footer p a:hover { color: #fff; }
+.form-note { margin: 1rem 0 0; font-size: .8rem; color: #5f6a6f; }
+.form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Legal pages */
+.legal { max-width: 46rem; padding: calc(var(--header-h) + clamp(3rem, 7vw, 6rem)) var(--pad) clamp(4rem, 8vw, 7rem); }
+.legal h1 { margin: 0 0 .75rem; }
+.legal .updated { margin: 0 0 3rem; color: var(--muted); font-size: .9rem; }
+.legal h2 { margin: 2.5rem 0 .75rem; font: 700 1.3rem/1.2 var(--display); letter-spacing: -.03em; }
+.legal p, .legal li { line-height: 1.7; color: color-mix(in srgb, var(--tone-fg) 82%, var(--tone-bg)); }
+.legal ul { padding-left: 1.2rem; }
+.legal a { color: var(--signal); text-decoration: underline; text-underline-offset: 3px; }

@@ -10,13 +10,13 @@
     <a class="slide" href="${p.url}">
       <figure><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>
       <div class="slide-cap">
-        <h3>${esc(p.project.company && p.project.company !== p.title ? p.project.company : p.title)}</h3>
+        <h3>${esc(p.project.name || p.title)}</h3>
         <p>${esc([p.category.title, p.project.country].filter(Boolean).join(' · '))}</p>
       </div>
     </a>`).join('') + `
     <a class="slide slide-end" href="${local('work/index.html')}">
       <span class="h-m">See all projects <span aria-hidden="true">→</span></span>
-      <p>Packaging, brand identity, websites, print and events.</p>
+      <p>Different industries, one approach: brand systems that work.</p>
     </a>`;
 
   const slider = document.querySelector('.slider');
@@ -144,4 +144,5 @@
   }
 
   observe();
+
 })();

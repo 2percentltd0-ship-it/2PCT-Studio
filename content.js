@@ -8,6 +8,7 @@
   PROJECT FIELDS (portfolioProject)
   Required:  title, company, slug, sector, summary, cover, image1, image2, image3
   Optional:
+  - name:     'TruNuzzle'          short name shown on the homepage slider (instead of the company)
   - country:  'Australia'          shown on cards, in the index and on the project page
   - year:     '2025'               shown on the project page when filled in
   - featured: 1 … 6                shows the project in "Selected work" on the homepage,
@@ -23,8 +24,9 @@
   After changing a slug or adding a project, run: node tools/generate-pages.mjs
 */
 
-const portfolioProject = ({ title, company, slug, sector, summary, cover, image1, image2, image3, country, year, featured, also = [], more = [] }) => ({
+const portfolioProject = ({ title, name, company, slug, sector, summary, cover, image1, image2, image3, country, year, featured, also = [], more = [] }) => ({
   title,
+  name,
   company,
   slug,
   sector,
@@ -42,7 +44,7 @@ const portfolioProject = ({ title, company, slug, sector, summary, cover, image1
 
 window.SITE_CONTENT = {
   brand: {
-    name: '2 Percent',
+    name: '2percent',
     logo: 'images/site/studio-logo.svg',
     email: 'design@2pctstudio.com'
   },
@@ -50,14 +52,14 @@ window.SITE_CONTENT = {
     branding: {
       index: '01 / 06',
       title: 'Brand & Identity',
-          companies: ['Rosenstein', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'EasyFirma', 'Night of the Angels'],
+          companies: ['Rosenstein', 'TruNuzzle', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'EasyFirma', 'Night of the Angels'],
       lead: 'We help businesses become more recognisable, consistent and easier to trust across every customer touchpoint.',
       capabilities: ['Brand strategy & positioning', 'Visual identity systems', 'Art direction', 'Brand guidelines & rollout'],
           cover: { src: 'images/category-covers/branding.webp', alt: 'Brand & Identity category cover', position: 'center', fit: 'cover' },
       rows: [2, 1, 2],
       images: [
         portfolioProject({
-          title: 'Rosenstein', company: 'Rosenstein Edelmetallhandel', slug: 'rosenstein', country: 'Germany', featured: 4,
+          title: 'Rosenstein', company: 'Rosenstein Edelmetallhandel', slug: 'rosenstein', name: 'Rosenstein', country: 'Germany', featured: 5,
           sector: 'Precious Metals · Gold & Bullion Trading',
           summary: 'A brand identity for Rosenstein Edelmetallhandel, a dealer in gold and precious metals. A sculpted gold rose and a classic serif wordmark carry the brand’s promise of value, permanence and trust. A restrained palette of classic gold, graphite black and pure white extends the identity across the storefront, minted bar packaging, stationery and brand guidelines.',
           cover: 'images/branding/rosenstein-cover.webp',
@@ -146,17 +148,27 @@ window.SITE_CONTENT = {
     packaging: {
       index: '03 / 06',
       title: 'Packaging',
-        companies: ['MTEXX', 'Nourish & Purr', 'Soma Functionals', 'Energized Health', 'Green Valley Herbal Tea', 'The West Winds Distillers', 'Everton Hills Estate'],
+        companies: ['MTEXX', 'TruNuzzle', 'Nourish & Purr', 'Soma Functionals', 'Energized Health', 'Green Valley Herbal Tea', 'The West Winds Distillers', 'Everton Hills Estate'],
       lead: 'We help products communicate their value, stand out in the right way and remain consistent across the entire range.',
       capabilities: ['Packaging concepts', 'Label systems', 'Product ranges', 'Production-ready artwork'],
         cover: { src: 'images/category-covers/packaging.webp', alt: 'Packaging category cover', position: 'center', fit: 'cover' },
       rows: [2, 2, 1],
       images: [
         portfolioProject({
-            title: 'MTEXX Advent Calendar', company: 'MTEXX', slug: 'mtexx-advent-calendar', country: 'Germany', featured: 5,
+            title: 'MTEXX Advent Calendar', company: 'MTEXX', slug: 'mtexx-advent-calendar', name: 'MTEXX', country: 'Germany', featured: 6,
             sector: 'IT Services · Corporate Gifts',
             summary: 'A corporate advent calendar for IT service provider MTEXX. Behind 24 chocolate doors, each day introduces a part of the company’s services through clear outline icons and short messages, set in the brand’s dark grey and signature lime green. A software-window frame, a festive greeting on the back and a QR code linking to the MTEXX website turn a seasonal gift into a playful brand touchpoint.',
             cover: 'images/packaging/mtexx-advent-calendar-cover.webp', image1: 'images/packaging/mtexx-advent-calendar-01.webp', image2: 'images/packaging/mtexx-advent-calendar-02.webp', image3: 'images/packaging/mtexx-advent-calendar-03.webp'
+        }),
+        portfolioProject({
+            title: 'TruNuzzle Dog Calming Chews', company: 'The TruNuzzle Company LLC', slug: 'trunuzzle-dog-calming-chews', name: 'TruNuzzle', featured: 2, country: 'United States', year: '2026', also: ['branding'],
+            sector: 'Pet Wellness · Dog Supplements',
+            summary: 'Packaging for TruNuzzle, a new US brand of premium calming chews that help dogs relax during travel, thunderstorms, vet visits and everyday stress. Working with the brand’s logo, we built the label around a warm plum and calming pink palette, a sleeping poodle with an eye mask as the key design element and a bold, friendly title set in Barlow Condensed. The manufacturer’s technical template was turned into a clean, premium layout with clear product facts, directions and warnings, and the system extends easily into further colourways for future products.',
+            cover: 'images/packaging/trunuzzle-cover.webp',
+            image1: 'images/packaging/trunuzzle-01.webp',
+            image2: 'images/packaging/trunuzzle-02.webp',
+            image3: 'images/packaging/trunuzzle-03.webp',
+            more: ['images/packaging/trunuzzle-04.webp', 'images/packaging/trunuzzle-05.webp', 'images/packaging/trunuzzle-06.webp']
         }),
         portfolioProject({
             title: 'Daily Vitality', company: 'Nourish & Purr', slug: 'nourish-purr-daily-vitality', country: 'United States',
@@ -165,7 +177,7 @@ window.SITE_CONTENT = {
             cover: 'images/packaging/cover-nourish.webp', image1: 'images/packaging/nourish-01.webp', image2: 'images/packaging/nourish-02.webp', image3: 'images/packaging/nourish-03.webp'
         }),
         portfolioProject({
-            title: 'FOCUS Adaptogenic Mushroom Coffee', company: 'Soma Functionals', slug: 'soma-focus-mushroom-coffee', country: 'Australia', featured: 8,
+            title: 'FOCUS Adaptogenic Mushroom Coffee', company: 'Soma Functionals', slug: 'soma-focus-mushroom-coffee', name: 'Soma', country: 'Australia', featured: 9,
             sector: 'Functional Beverages',
             summary: 'A sophisticated packaging concept for a premium functional coffee combining single-origin ground coffee with medicinal mushrooms and adaptogens. The design balances refined typography and a minimal black-and-white aesthetic with hypnotic geometric side patterns, creating a distinctive identity that communicates focus, clarity and sustained energy. The packaging system was developed with future product variants and flavours in mind.',
             cover: 'images/packaging/cover-soma.webp', image1: 'images/packaging/soma-01.webp', image2: 'images/packaging/soma-02.webp', image3: 'images/packaging/soma-03.webp'
@@ -183,13 +195,13 @@ window.SITE_CONTENT = {
             cover: 'images/packaging/cover-green-valley.webp', image1: 'images/packaging/green-valley-01.webp', image2: 'images/packaging/green-valley-02.webp', image3: 'images/packaging/green-valley-03.webp'
         }),
         portfolioProject({
-            title: 'West Winds 12 Year Old Single Malt Whisky', company: 'The West Winds Distillers', slug: 'west-winds-single-malt', country: 'Australia', featured: 2,
+            title: 'West Winds 12 Year Old Single Malt Whisky', company: 'The West Winds Distillers', slug: 'west-winds-single-malt', country: 'Australia',
             sector: 'Food & Drink',
             summary: 'A premium label design for a limited-edition Australian 12 Year Old Single Malt Whisky matured in bourbon casks. The intricate die-cut composition combines rich charcoal tones, copper detailing and expressive typography to communicate rarity, craftsmanship and provenance. Embossed elements, metallic finishes and individually numbered details create a tactile, collectible presentation while allowing the whisky itself to remain the visual focus.',
             cover: 'images/packaging/cover-west-winds.webp', image1: 'images/packaging/west-winds-01.webp', image2: 'images/packaging/west-winds-02.webp', image3: 'images/packaging/west-winds-03.webp'
         }),
         portfolioProject({
-            title: 'Single Vineyard Nebbiolo', company: 'Everton Hills Estate', slug: 'everton-hills-nebbiolo', country: 'Australia', featured: 7,
+            title: 'Single Vineyard Nebbiolo', company: 'Everton Hills Estate', slug: 'everton-hills-nebbiolo', name: 'Everton Hills', country: 'Australia', featured: 8,
             sector: 'Wine & Spirits',
             summary: 'A distinctive label design created for the first release of Everton Hills Estate’s Single Vineyard Nebbiolo from Beechworth, Australia. The concept combines layered textured papers, torn edges and refined gold detailing to express the vineyard’s heritage through a contemporary and unexpected visual language. The warm natural palette and tactile materials reinforce the wine’s premium positioning, while the unconventional label construction gives the bottle a memorable presence on shelf.',
             cover: 'images/packaging/cover-everton-hills.webp', image1: 'images/packaging/everton-hills-01.webp', image2: 'images/packaging/everton-hills-02.webp', image3: 'images/packaging/everton-hills-03.webp'
@@ -207,8 +219,8 @@ window.SITE_CONTENT = {
       rows: [2, 1, 2],
       images: [
           portfolioProject({ title: 'Glutenfreies Brotlabor', company: 'Glutenfreies Brotlabor', slug: 'brotlabor', country: 'Germany', year: '2026', sector: 'Food & Baking · Recipe Platform', summary: 'A recipe and knowledge website for Glutenfreies Brotlabor, a German baking blog where gluten-free breads are developed, tested and explained step by step. The site is organised into four clear areas: Recipes, Ingredients, Baking Practice and a Bread Emergency Room for common baking problems. A warm, editorial look in brown, caramel and gold, the Lora serif and handwritten notes from real baking trials, plus a custom icon set, give the content a personal, trustworthy feel. Recipes are split into three phases with ingredient tables, nutrition values and cost per loaf, and every page works just as well on a phone in the kitchen as on a desktop.', cover: 'images/web/cover-brotlabor.webp', image1: 'images/web/brotlabor-01.webp', image2: 'images/web/brotlabor-02.webp', image3: 'images/web/brotlabor-03.webp', more: ['images/web/brotlabor-04.webp', 'images/web/brotlabor-05.webp', 'images/web/brotlabor-06.webp', 'images/web/brotlabor-07.webp', 'images/web/brotlabor-08.webp', 'images/web/brotlabor-09.webp'] }),
-          portfolioProject({ title: 'Geopatra Launch Campaign', company: 'geopatra.ai', slug: 'geopatra', country: 'Germany', also: ['campaigns'], featured: 3, sector: 'AI Software · Marketing Technology', summary: 'A LinkedIn launch campaign for geopatra.ai, a tool that shows how visible a brand is in AI-generated search answers. Each post turns one product feature, from the GEO audit to the AI visibility score, into a clear, data-led visual with bold headlines on a dark violet background and a direct invitation to try the beta.', cover: 'images/web/cover-geopatra.webp', image1: 'images/web/geopatra-01.webp', image2: 'images/web/geopatra-02.webp', image3: 'images/web/geopatra-03.webp' }),
-          portfolioProject({ title: 'Touchstone Homes', company: 'Touchstone Homes', slug: 'touchstone-homes', country: 'United States', sector: 'Luxury Construction · Residential Development', summary: 'A refined website for Touchstone Homes, a California-based developer of architecturally significant residences for private clients. The design combines immersive architectural photography, spacious layouts, elegant typography, and restrained navigation to communicate exclusivity, precision, and uncompromising craftsmanship across both desktop and mobile experiences.', cover: 'images/web/cover-touch-stone-homes.webp', image1: 'images/web/touch-stone-homes-01.webp', image2: 'images/web/touch-stone-homes-02.webp', image3: 'images/web/touch-stone-homes-03.webp' }),
+          portfolioProject({ title: 'Geopatra Launch Campaign', company: 'geopatra.ai', slug: 'geopatra', name: 'Geopatra', country: 'Germany', also: ['campaigns'], featured: 4, sector: 'AI Software · Marketing Technology', summary: 'A LinkedIn launch campaign for geopatra.ai, a tool that shows how visible a brand is in AI-generated search answers. Each post turns one product feature, from the GEO audit to the AI visibility score, into a clear, data-led visual with bold headlines on a dark violet background and a direct invitation to try the beta.', cover: 'images/web/cover-geopatra.webp', image1: 'images/web/geopatra-01.webp', image2: 'images/web/geopatra-02.webp', image3: 'images/web/geopatra-03.webp' }),
+          portfolioProject({ title: 'Touchstone Homes', company: 'Touchstone Homes', slug: 'touchstone-homes', featured: 3, country: 'United States', sector: 'Luxury Construction · Residential Development', summary: 'A refined website for Touchstone Homes, a California-based developer of architecturally significant residences for private clients. The design combines immersive architectural photography, spacious layouts, elegant typography, and restrained navigation to communicate exclusivity, precision, and uncompromising craftsmanship across both desktop and mobile experiences.', cover: 'images/web/cover-touch-stone-homes.webp', image1: 'images/web/touch-stone-homes-01.webp', image2: 'images/web/touch-stone-homes-02.webp', image3: 'images/web/touch-stone-homes-03.webp' }),
           portfolioProject({ title: 'XFLOOW', company: 'XFLOOW', slug: 'xfloow', country: 'United States', sector: 'Water Sports · Sports Technology', summary: 'A modern, immersive website concept for XFLOOW—an innovative electric foil assist system designed to make foiling more accessible, flexible, and enjoyable. The digital experience combines dynamic watersports photography, technical product information, community-focused content, and a distinctive visual system inspired by the ocean and movement.', cover: 'images/web/cover-xfloow.webp', image1: 'images/web/xfloow-01.webp', image2: 'images/web/xfloow-02.webp', image3: 'images/web/xfloow-03.webp' }),
           portfolioProject({ title: 'FireCircle', company: 'FireCircle', slug: 'firecircle', country: 'Germany', sector: 'Firefighting · Training Software', summary: 'A modern website designed to present FireCircle’s software solutions for fire departments, training providers, and public safety organizations. The experience combines strong firefighting imagery, clear product and service information, structured user-focused content, and prominent calls to action—guiding visitors toward software presentations, seminar offerings, and direct contact with the FireCircle team.', cover: 'images/web/cover-fire-circles.webp', image1: 'images/web/fire-circles-01.webp', image2: 'images/web/fire-circles-02.webp', image3: 'images/web/fire-circles-03.webp' }),
           portfolioProject({ title: 'Experienza', company: 'Experienza', slug: 'experienza', country: 'United States · Mexico', sector: 'Travel & Tourism · Digital Services', summary: 'A mobile app design for discovering and booking travel experiences. The interface guides users from browsing destinations and excursions through trip details, date selection, and payment. Clear navigation, destination photography, and a restrained teal palette keep the focus on the places and experiences users can explore.', cover: 'images/web/cover-tuexperiencia.webp', image1: 'images/web/tuexperiencia-01.webp', image2: 'images/web/tuexperiencia-02.webp', image3: 'images/web/tuexperiencia-03.webp' }),
@@ -264,7 +276,7 @@ window.SITE_CONTENT = {
       rows: [1, 2, 2],
       images: [
         portfolioProject({
-          title: 'Al Ain Equestrian Festival', company: 'Al Ain Equestrian Festival', slug: 'al-ain-equestrian-festival', also: ['branding'], country: 'United Arab Emirates', featured: 6,
+          title: 'Al Ain Equestrian Festival', company: 'Al Ain Equestrian Festival', slug: 'al-ain-equestrian-festival', name: 'Al Ain Equestrian Festival', also: ['branding'], country: 'United Arab Emirates', featured: 7,
           sector: 'Equestrian Sport · International Events · Event Branding',
           summary: 'A complete event identity for the Al Ain Equestrian Festival at Al Mubazzarah Park, held at the foot of Jebel Hafeet. A gold horse-and-fortress emblem, deep festival purple and a crenellated border pattern inspired by Al Ain’s historic forts carry the festival across every touchpoint: entrance flags, wayfinding signage, accreditation, staff apparel and merchandise, and a weekly social media campaign.',
           cover: 'images/events/al-ain-festival-cover.webp',

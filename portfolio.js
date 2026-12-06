@@ -25,14 +25,14 @@
     const tab = (k, title, count) => `<a href="${local(k ? `work/${k}/index.html` : 'work/index.html')}" data-key="${k}" class="${(k || '') === (key || '') ? 'is-active' : ''}">${esc(title)} <small>${count}</small></a>`;
     const tabs = [tab('', 'All', real.length),
       ...Object.entries(categories).filter(([k]) => counts[k] > 0 || k === key).map(([k, c]) => tab(k, c.title, counts[k]))];
-    document.title = category ? `${category.title} — 2 Percent` : 'Projects — 2 Percent';
+    document.title = category ? `${category.title} — 2percent` : 'Projects — 2percent';
     document.body.classList.add('has-filters');
     main.innerHTML = `
       <section class="page-head">
         <div class="page-head-grid">
           <div>
-            <h1 class="h-l">${category ? esc(category.title) : 'Projects'}</h1>
-            <p class="lede">${category ? esc(category.lead) : 'Brand identity, packaging, websites, print and events for clients across Europe, the Middle East, Australia and the United States.'}</p>
+            <h1 class="h-l">${category ? esc(category.title) : 'Design that does a job.'}</h1>
+            <p class="lede">${category ? esc(category.lead) : 'We build connected brand systems that work everywhere your business shows up: on the shelf, on screen and at the event. Everything stays consistent, scales easily and keeps working long after launch.'}</p>
           </div>
           ${category ? `<ul class="capabilities">${category.capabilities.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
         </div>
@@ -66,7 +66,7 @@
   function projectPage(entry) {
     const { project, category, key } = entry;
     const back = `<a class="back-link" href="${local(`work/${key}/index.html`)}"><span>←</span> ${esc(category.title)}</a>`;
-    document.title = `${entry.title} — ${category.title} — 2 Percent`;
+    document.title = `${entry.title} — ${category.title} — 2percent`;
     if (!entry.real) {
       main.innerHTML = `<section class="page-head">${back}<h1 class="h-l" style="margin-top:2rem">${esc(entry.title)}</h1><p class="lede">Images for this project are on their way. <a class="arrow-link" href="${local(`work/${key}/index.html`)}">See ${esc(category.title)} <span>→</span></a></p></section>`;
       return;
@@ -110,8 +110,8 @@
         </nav>` : ''}
       </section>` : ''}
       <section class="cta-band">
-        <p>Have a similar project in mind?</p>
-        <a class="button" href="${local('index.html#contact')}"><span>Start a project</span></a>
+        <p>Facing a similar challenge?</p>
+        <a class="button" href="${local('index.html#contact')}"><span>Tell us what's not working</span></a>
       </section>
       </div>`;
     observe(main);
