@@ -17,9 +17,33 @@
     requestAnimationFrame(toTop);
     addEventListener('load', toTop, { once: true });
   }
-  const config = window.SITE_CONTENT;
   const root = document.body.dataset.root || '';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── language: English pages live at the root, German pages under /de/ ──
+  // German wording comes from content.de.js; anything without a German text
+  // falls back to English.
+  const lang = (html.lang || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+  const config = (() => {
+    const base = window.SITE_CONTENT;
+    const de = lang === 'de' && window.SITE_CONTENT_DE;
+    if (!de) return base;
+    const country = v => v && String(v).split(' · ').map(c => de.countries?.[c] || c).join(' · ');
+    const categories = Object.fromEntries(Object.entries(base.categories).map(([key, category]) => {
+      const c = de.categories?.[key] || {};
+      return [key, {
+        ...category,
+        title: c.title || category.title,
+        lead: c.lead || category.lead,
+        capabilities: c.capabilities || category.capabilities,
+        images: category.images.map(project => {
+          const p = de.projects?.[project.slug] || {};
+          return { ...project, title: p.title || project.title, sector: p.sector || project.sector, summary: p.summary || project.summary, country: country(project.country) };
+        })
+      }];
+    }));
+    return { ...base, categories };
+  })();
 
   // ── data helpers (used by home.js and portfolio.js) ─────────────────
   const esc = v => String(v ?? '').replace(/[&"'<>]/g, c => ({ '&': '&amp;', '"': '&quot;', "'": '&#39;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -29,6 +53,41 @@
   // page changes its address without reloading
   const base = new URL(root || './', location.href);
   const local = path => /^(?:[a-z]+:|\/\/|#)/i.test(path || '') ? path : new URL(path, base).href;
+  // links to pages stay in the current language (images and files use local)
+  const link = path => local((lang === 'de' ? 'de/' : '') + path);
+
+  // ── interface wording ────────────────────────────────────────────────
+  const STRINGS = {
+    en: {
+      all: 'All', projects: 'Projects', filterLabel: 'Filter by discipline', projectsLabel: 'Projects',
+      listTitle: 'Design that does a job.',
+      listLead: 'We build connected brand systems that work everywhere your business shows up: on the shelf, on screen and at the event. Everything stays consistent, scales easily and keeps working long after launch.',
+      empty: "We're adding projects to this discipline.", seeAll: 'See all projects',
+      pending: 'Images for this project are on their way.', see: 'See',
+      client: 'Client', discipline: 'Discipline', sector: 'Sector', country: 'Country',
+      moreIn: 'More', moreProjects: 'More projects', allProjects: 'All projects',
+      prev: '← Previous', next: 'Next →', navLabel: 'Project navigation',
+      ctaQ: 'Facing a similar challenge?', ctaBtn: "Tell us what's not working",
+      slideEnd: 'See all projects', slideEndText: 'Different industries, one approach: brand systems that work.',
+      openMenu: 'Open menu', closeMenu: 'Close menu', copied: 'copied', mailSubject: 'New project inquiry',
+      image: 'project image'
+    },
+    de: {
+      all: 'Alle', projects: 'Projekte', filterLabel: 'Nach Disziplin filtern', projectsLabel: 'Projekte',
+      listTitle: 'Design, das seinen Job macht.',
+      listLead: 'Wir entwickeln vernetzte Markensysteme, die überall funktionieren, wo Ihr Unternehmen auftritt: im Regal, auf dem Bildschirm und beim Event. Alles bleibt konsistent, lässt sich leicht erweitern und funktioniert noch lange nach dem Launch.',
+      empty: 'Wir ergänzen gerade Projekte in dieser Disziplin.', seeAll: 'Alle Projekte ansehen',
+      pending: 'Die Bilder zu diesem Projekt folgen in Kürze.', see: 'Zu',
+      client: 'Kunde', discipline: 'Disziplin', sector: 'Branche', country: 'Land',
+      moreIn: 'Mehr aus', moreProjects: 'Weitere Projekte', allProjects: 'Alle Projekte',
+      prev: '← Vorheriges', next: 'Nächstes →', navLabel: 'Projektnavigation',
+      ctaQ: 'Stehen Sie vor einer ähnlichen Herausforderung?', ctaBtn: 'Erzählen Sie uns, wo es hakt',
+      slideEnd: 'Alle Projekte ansehen', slideEndText: 'Verschiedene Branchen, ein Ansatz: Markensysteme, die funktionieren.',
+      openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', copied: 'kopiert', mailSubject: 'Neue Projektanfrage',
+      image: 'Projektbild'
+    }
+  };
+  const t = STRINGS[lang];
   const projects = Object.entries(config.categories).flatMap(([key, category]) =>
     category.images.map((project, index) => {
       const slug = project.slug || `${slugify(project.title || project.company)}-${index + 1}`;
@@ -38,11 +97,11 @@
         keys: [key, ...(project.also || []).filter(k => k !== key && config.categories[k])],
         title: project.title || project.company || `Project ${index + 1}`,
         real: !isPlaceholder(project.coverSrc),
-        url: local(`work/${key}/${slug}/index.html`),
+        url: link(`work/${key}/${slug}/index.html`),
         cover: local(project.coverSrc),
       };
     }));
-  window.Site = { config, root, esc, local, projects, real: projects.filter(p => p.real), reduced };
+  window.Site = { config, root, esc, local, link, lang, t, projects, real: projects.filter(p => p.real), reduced };
 
   // ── logo (mask image, works offline through studio-logo-data.js) ────
   const logo = window.STUDIO_LOGO_SVG ? `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(window.STUDIO_LOGO_SVG)}` : local(config.brand.logo);
@@ -67,7 +126,7 @@
   toggle?.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', open ? t.closeMenu : t.openMenu);
     nav.classList.toggle('open', open);
     header.classList.toggle('menu-open', open);
     header.classList.remove('hidden');
@@ -85,7 +144,7 @@
 
   // ── email: link + copy button ───────────────────────────────────────
   document.querySelectorAll('a[data-email]').forEach(a => {
-    a.href = `mailto:${config.brand.email}?subject=New%20project%20inquiry`;
+    a.href = `mailto:${config.brand.email}?subject=${encodeURIComponent(t.mailSubject)}`;
     if (a.dataset.email === 'text') a.textContent = config.brand.email;
   });
   const copy = document.querySelector('.copy-email');
@@ -93,7 +152,7 @@
     try { await navigator.clipboard.writeText(config.brand.email); }
     catch { const t = document.createElement('textarea'); t.value = config.brand.email; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     const status = document.querySelector('.sr-status');
-    if (status) status.textContent = `${config.brand.email} copied`;
+    if (status) status.textContent = `${config.brand.email} ${t.copied}`;
     copy.classList.add('copied');
     setTimeout(() => { copy.classList.remove('copied'); if (status) status.textContent = ''; }, 1800);
   });

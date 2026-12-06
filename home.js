@@ -2,7 +2,7 @@
    Wide screens: the section pins and the cards move sideways while you scroll.
    Phones and reduced motion: a normal swipeable row. */
 (() => {
-  const { esc, real, observe, reduced, local } = window.Site;
+  const { esc, real, observe, reduced, local, link, t } = window.Site;
 
   const featured = real.filter(p => p.project.featured).sort((a, b) => a.project.featured - b.project.featured);
   const track = document.querySelector('.slider-track');
@@ -14,9 +14,9 @@
         <p>${esc([p.category.title, p.project.country].filter(Boolean).join(' · '))}</p>
       </div>
     </a>`).join('') + `
-    <a class="slide slide-end" href="${local('work/index.html')}">
-      <span class="h-m">See all projects <span aria-hidden="true">→</span></span>
-      <p>Different industries, one approach: brand systems that work.</p>
+    <a class="slide slide-end" href="${link('work/index.html')}">
+      <span class="h-m">${esc(t.slideEnd)} <span aria-hidden="true">→</span></span>
+      <p>${esc(t.slideEndText)}</p>
     </a>`;
 
   const slider = document.querySelector('.slider');

@@ -8,6 +8,10 @@
   const status = form.querySelector('.form-status');
   const submit = form.querySelector('.form-submit');
   const required = [...form.querySelectorAll('[required]')];
+  const de = (document.documentElement.lang || '').startsWith('de');
+  const L = de
+    ? { sending: 'Wird gesendet…', send: 'Nachricht senden', error: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.' }
+    : { sending: 'Sending…', send: 'Send message', error: 'Something went wrong. Please try again or email us directly.' };
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
   const check = el => {
@@ -32,7 +36,7 @@
     data.botcheck = form.botcheck.checked;
 
     submit.disabled = true;
-    submit.querySelector('span').textContent = 'Sending…';
+    submit.querySelector('span').textContent = L.sending;
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -46,10 +50,10 @@
       success.focus();
       form.reset();
     } catch (err) {
-      status.textContent = 'Something went wrong. Please try again or email us directly.';
+      status.textContent = L.error;
     } finally {
       submit.disabled = false;
-      submit.querySelector('span').textContent = 'Send message';
+      submit.querySelector('span').textContent = L.send;
     }
   });
 })();

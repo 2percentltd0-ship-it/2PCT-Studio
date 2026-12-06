@@ -1,7 +1,7 @@
 /* Projects page, discipline pages and project pages — built from content.js.
    Projects whose cover is still a placeholder SVG are left out. */
 (() => {
-  const { config, esc, local, real, projects, observe } = window.Site;
+  const { config, esc, local, link, t, real, projects, observe } = window.Site;
   const main = document.querySelector('#portfolio-content');
   const categories = config.categories;
   const isPlaceholder = src => !src || /\/0[1-6]\.svg$/i.test(src);
@@ -22,24 +22,24 @@
     const list = category ? [...real.filter(p => p.key === key), ...real.filter(p => p.key !== key && inKey(p, key))]
       : [...real.filter(p => p.project.featured).sort((a, b) => a.project.featured - b.project.featured), ...real.filter(p => !p.project.featured)];
     const counts = Object.fromEntries(Object.keys(categories).map(k => [k, real.filter(p => inKey(p, k)).length]));
-    const tab = (k, title, count) => `<a href="${local(k ? `work/${k}/index.html` : 'work/index.html')}" data-key="${k}" class="${(k || '') === (key || '') ? 'is-active' : ''}">${esc(title)} <small>${count}</small></a>`;
-    const tabs = [tab('', 'All', real.length),
+    const tab = (k, title, count) => `<a href="${link(k ? `work/${k}/index.html` : 'work/index.html')}" data-key="${k}" class="${(k || '') === (key || '') ? 'is-active' : ''}">${esc(title)} <small>${count}</small></a>`;
+    const tabs = [tab('', t.all, real.length),
       ...Object.entries(categories).filter(([k]) => counts[k] > 0 || k === key).map(([k, c]) => tab(k, c.title, counts[k]))];
-    document.title = category ? `${category.title} — 2percent` : 'Projects — 2percent';
+    document.title = category ? `${category.title} — 2percent` : `${t.projects} — 2percent`;
     document.body.classList.add('has-filters');
     main.innerHTML = `
       <section class="page-head">
         <div class="page-head-grid">
           <div>
-            <h1 class="h-l">${category ? esc(category.title) : 'Design that does a job.'}</h1>
-            <p class="lede">${category ? esc(category.lead) : 'We build connected brand systems that work everywhere your business shows up: on the shelf, on screen and at the event. Everything stays consistent, scales easily and keeps working long after launch.'}</p>
+            <h1 class="h-l">${category ? esc(category.title) : esc(t.listTitle)}</h1>
+            <p class="lede">${category ? esc(category.lead) : esc(t.listLead)}</p>
           </div>
           ${category ? `<ul class="capabilities">${category.capabilities.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
         </div>
       </section>
-      <nav class="filters" aria-label="Filter by discipline">${tabs.join('')}</nav>
-      <section class="work-grid" aria-label="Projects">
-        ${list.length ? list.map(card).join('') : `<p class="empty-note">We're adding projects to this discipline. <a class="arrow-link" href="${local('work/index.html')}" data-key="">See all projects <span>→</span></a></p>`}
+      <nav class="filters" aria-label="${esc(t.filterLabel)}">${tabs.join('')}</nav>
+      <section class="work-grid" aria-label="${esc(t.projectsLabel)}">
+        ${list.length ? list.map(card).join('') : `<p class="empty-note">${esc(t.empty)} <a class="arrow-link" href="${link('work/index.html')}" data-key="">${esc(t.seeAll)} <span>→</span></a></p>`}
       </section>`;
     // instant filtering: no reload, jump to the top, keep a shareable address
     main.querySelectorAll('a[data-key]').forEach(a => a.addEventListener('click', e => {
@@ -65,18 +65,17 @@
   // ── Project page ────────────────────────────────────────────────────
   function projectPage(entry) {
     const { project, category, key } = entry;
-    const back = `<a class="back-link" href="${local(`work/${key}/index.html`)}"><span>←</span> ${esc(category.title)}</a>`;
+    const back = `<a class="back-link" href="${link(`work/${key}/index.html`)}"><span>←</span> ${esc(category.title)}</a>`;
     document.title = `${entry.title} — ${category.title} — 2percent`;
     if (!entry.real) {
-      main.innerHTML = `<section class="page-head">${back}<h1 class="h-l" style="margin-top:2rem">${esc(entry.title)}</h1><p class="lede">Images for this project are on their way. <a class="arrow-link" href="${local(`work/${key}/index.html`)}">See ${esc(category.title)} <span>→</span></a></p></section>`;
+      main.innerHTML = `<section class="page-head">${back}<h1 class="h-l" style="margin-top:2rem">${esc(entry.title)}</h1><p class="lede">${esc(t.pending)} <a class="arrow-link" href="${link(`work/${key}/index.html`)}">${esc(t.see)} ${esc(category.title)} <span>→</span></a></p></section>`;
       return;
     }
     const meta = [
-      project.company && project.company !== entry.title && ['Client', project.company],
-      ['Discipline', entry.keys.map(k => categories[k].title).join(' · ')],
-      project.sector && ['Sector', project.sector],
-      project.country && ['Country', project.country],
-      project.year && ['Year', project.year],
+      project.company && project.company !== entry.title && [t.client, project.company],
+      [t.discipline, entry.keys.map(k => categories[k].title).join(' · ')],
+      project.sector && [t.sector, project.sector],
+      project.country && [t.country, project.country],
     ].filter(Boolean);
     const images = [{ src: project.src, alt: entry.title }, ...(project.gallery || [])].filter(img => !isPlaceholder(img.src));
 
@@ -102,16 +101,16 @@
       <div class="after-case">
       ${more.length ? `
       <section class="more">
-        <div class="more-head"><h2 class="h-m">${more.every(p => p.key === key) ? `More ${esc(category.title)}` : 'More projects'}</h2><a class="arrow-link" href="${local('work/index.html')}">All projects <span>→</span></a></div>
+        <div class="more-head"><h2 class="h-m">${more.every(p => p.key === key) ? `${esc(t.moreIn)} ${esc(category.title)}` : esc(t.moreProjects)}</h2><a class="arrow-link" href="${link('work/index.html')}">${esc(t.allProjects)} <span>→</span></a></div>
         <div class="more-grid">${more.map(card).join('')}</div>
-        ${prev ? `<nav class="pager" aria-label="Project navigation">
-          <a href="${prev.url}"><span>← Previous</span><b>${esc(prev.title)}</b></a>
-          <a href="${next.url}"><span>Next →</span><b>${esc(next.title)}</b></a>
+        ${prev ? `<nav class="pager" aria-label="${esc(t.navLabel)}">
+          <a href="${prev.url}"><span>${esc(t.prev)}</span><b>${esc(prev.title)}</b></a>
+          <a href="${next.url}"><span>${esc(t.next)}</span><b>${esc(next.title)}</b></a>
         </nav>` : ''}
       </section>` : ''}
       <section class="cta-band">
-        <p>Facing a similar challenge?</p>
-        <a class="button" href="${local('index.html#contact')}"><span>Tell us what's not working</span></a>
+        <p>${esc(t.ctaQ)}</p>
+        <a class="button" href="${link('index.html#contact')}"><span>${esc(t.ctaBtn)}</span></a>
       </section>
       </div>`;
     observe(main);

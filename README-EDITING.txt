@@ -7,6 +7,7 @@ OFFLINE USE
 
 THE FILES
 - content.js     all portfolio content: categories, projects, images, email
+- content.de.js  German texts for the /de/ version (categories, projects, countries)
 - index.html     homepage texts (hero, section headings, How we work, contact)
 - styles.css     all colours, spacing, typography and layouts (one file for every page)
 - site.js        shared behaviour: header, menu, colour transitions, reveals, email copy
@@ -27,11 +28,13 @@ Required fields:
   title, company, slug, sector, summary, cover, image1, image2, image3
 Optional fields:
   country: 'Australia'        shown on cards and on the project page
-  year: '2025'                shown on the project page when filled in
   featured: 1                 puts the project in the homepage slider.
                               Use 1 to 6 for the order. Remove it to take it off.
   more: ['images/packaging/west-winds-04.webp', 'images/packaging/west-winds-05.webp']
                               any number of extra images under image3
+
+Then add the German text for the same slug in content.de.js
+(title only if the German name differs, sector, summary).
 
 After adding a project or changing a slug, run:  node tools/generate-pages.mjs
 
@@ -61,6 +64,16 @@ RECOMMENDED IMAGE SIZES
 - Covers: 1600 × 1200 px (4:3). Covers are cropped to 4:3 on cards, so keep the
   product roughly centred.
 - Project images: 1600–2400 px wide; their natural proportions are kept.
+
+LANGUAGES (English and German)
+- English is the default and lives at the site root. German lives under /de/.
+- EN / DE in the header switches to the same page in the other language.
+- Homepage texts: index.html (English) and de/index.html (German). Change both.
+- Projects, disciplines and project pages for both languages are created by
+  node tools/generate-pages.mjs (from content.js and content.de.js).
+- Privacy: tools/privacy-content.html (EN) and tools/privacy-content-de.html (DE)
+  Legal notice / Impressum: tools/legal-en.html and tools/legal-de.html
+- German addresses: /de/work/…, /de/datenschutz/, /de/impressum/
 
 SHAREABLE LINKS
 - Projects: https://www.2pctstudio.com/work/

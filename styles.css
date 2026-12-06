@@ -100,6 +100,11 @@ body.has-filters .site-header { border-bottom-color: transparent; background: va
 .main-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 .main-nav a:hover::after, .main-nav a.is-active::after { transform: scaleX(1); }
 .site-header .button { justify-self: end; }
+.header-end { justify-self: end; display: flex; align-items: center; gap: 1.75rem; }
+.lang-switch { display: flex; gap: .15rem; font-size: .78rem; font-weight: 600; letter-spacing: .12em; }
+.lang-switch a { padding: .4rem .35rem; opacity: .45; transition: opacity .2s; }
+.lang-switch a:hover, .lang-switch a[aria-current] { opacity: 1; }
+.lang-switch a + a::before { content: "/"; margin-right: .5rem; opacity: .45; }
 .menu-toggle { display: none; }
 
 /* ── homepage: hero ───────────────────────────────────────────────── */
@@ -363,6 +368,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .site-header.menu-open .menu-toggle { border-color: rgba(255,255,255,.3); }
   .brand { position: relative; z-index: 2; }
   .site-header .button { display: none; }
+  .site-header { grid-template-columns: 1fr auto auto; }
+  .header-end { position: relative; z-index: 2; margin-right: .5rem; }
   .menu-toggle { position: relative; z-index: 2; display: grid; width: 44px; height: 44px; place-content: center; gap: 7px; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; cursor: pointer; }
   .menu-toggle span { width: 20px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4.25px) rotate(45deg); }
