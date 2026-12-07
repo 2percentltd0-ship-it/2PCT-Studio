@@ -49,6 +49,7 @@
       success.hidden = false;
       success.focus();
       form.reset();
+      window.Picks?.clear();
     } catch (err) {
       status.textContent = L.error;
     } finally {

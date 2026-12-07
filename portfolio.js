@@ -19,12 +19,20 @@
   const mosaic = p => `
       <figure class="mosaic">${p.project.logos.slice(0, 5).map(l => `<span><img src="${esc(tileSrc(l))}" alt="" loading="lazy"></span>`).join('')}<span class="mosaic-count"><b>${p.project.logos.length}</b>${esc(t.logos)}</span></figure>`;
 
+  // ♡ (shortlist.js): one item per project or logo
+  const pick = (item, wide) => window.Site.pickButton ? window.Site.pickButton(item, wide) : '';
+  const projectPick = p => ({ id: `p:${p.key}/${p.slug}`, title: p.title, sub: label(p), img: p.project.coverSrc, path: `work/${p.key}/${p.slug}/index.html` });
+  const logoPick = (entry, l) => ({ id: `l:${entry.key}/${entry.slug}/${l.slug}`, title: l.name, sub: entry.title, img: `images/logos/${l.slug}-tile.webp`, path: `work/${entry.key}/${entry.slug}/${l.slug}/index.html` });
+
   const card = p => `
-    <a class="work-card reveal" href="${p.url}">
-      ${p.project.logos ? mosaic(p) : `<figure><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy"></figure>`}
-      <h2>${esc(p.title)}</h2>
-      <p>${esc(label(p))}</p>
-    </a>`;
+    <div class="work-card-wrap reveal">
+      <a class="work-card" href="${p.url}">
+        ${p.project.logos ? mosaic(p) : `<figure><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy"></figure>`}
+        <h2>${esc(p.title)}</h2>
+        <p>${esc(label(p))}</p>
+      </a>
+      ${p.project.logos ? '' : pick(projectPick(p))}
+    </div>`;
 
   // ── Projects list (all, or one discipline) ──────────────────────────
   function listPage(key, { push = false } = {}) {
@@ -123,6 +131,7 @@
         <aside class="case-info">
           ${back}
           <h1 class="h-l">${esc(entry.title)}</h1>
+          ${pick(projectPick(entry), true)}
           <p class="case-summary">${esc(project.summary || category.lead)}</p>
           <dl class="case-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </aside>
@@ -145,6 +154,7 @@
         <span class="logo-num">${num(entry, l)}</span>
         <img src="${esc(tileSrc(l))}" alt="${esc(l.name)} logo" width="1200" height="1200" loading="lazy">
       </a>
+      ${pick(logoPick(entry, l))}
       <h2><a href="${logoUrl(entry, l)}">${esc(l.name)}</a></h2>
       <p>${esc(logoMeta(l))}</p>
     </li>`;
@@ -253,6 +263,7 @@
         <aside class="case-info">
           ${back}
           <h1 class="h-l">${esc(l.name)}</h1>
+          ${pick(logoPick(entry, l), true)}
           ${l.story ? `<p class="case-summary">${esc(l.story)}</p>` : ''}
           <dl class="case-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </aside>

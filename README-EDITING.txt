@@ -55,6 +55,15 @@ LOGO COLLECTIONS (Logo Marks, Mascots & Characters)
   so a new logo needs no new cover. After adding a logo, run node tools/generate-pages.mjs
   (as for projects) so its page is created.
 
+MY PICKS (♡)
+- Visitors tap ♡ on any project or logo (on the cards and on the pages). A small
+  ♡ counter appears in the header and leads to the contact form, where the picks are
+  listed with pictures; they can remove any with ×.
+- The picks are kept in the visitor's own browser (nothing is stored on a server).
+  When the form is sent, they arrive in your email as "liked_projects": one line per
+  pick with its name and link. After sending, the list is cleared.
+- Code: shortlist.js (loaded on every page after site.js).
+
 PLACEHOLDER IMAGES
 - Projects whose cover is still a numbered placeholder (01.svg … 06.svg) are hidden
   everywhere: homepage, Projects page, filters and "next project" links.

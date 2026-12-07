@@ -400,6 +400,39 @@ footer p { margin: 0; color: #9fb0b6; text-align: right; }
 }
 @media (max-width: 380px) { .logo-grid { gap: 1.5rem .6rem; } .logo-grid p { font-size: .76rem; } }
 
+/* ── my picks (♡) ─────────────────────────────────────────────────── */
+.work-card-wrap { position: relative; }
+.logo-grid li { position: relative; }
+.pick { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--ink); background: rgba(255,255,255,.92); transition: color .2s, background .2s, transform .2s; }
+.pick svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.pick[aria-pressed="true"] { color: var(--signal); }
+.pick[aria-pressed="true"] svg { fill: currentColor; }
+.pick:hover { color: var(--signal); }
+.pick:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.pick.pop { animation: pick-pop .35s var(--ease); }
+@keyframes pick-pop { 40% { transform: scale(1.25); } }
+.work-card-wrap > .pick, .logo-grid li > .pick { position: absolute; z-index: 2; top: .7rem; right: .7rem; }
+.pick-wide { width: auto; height: auto; justify-self: start; gap: .5rem; grid-auto-flow: column; padding: .6rem 1rem .6rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; font: 600 .78rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.pick-wide[aria-pressed="true"] { border-color: var(--signal); }
+.picks-link { display: inline-flex; align-items: center; gap: .35rem; margin-right: .75rem; color: var(--tone-accent); font: 700 .85rem/1 var(--display); }
+.picks-link svg { width: 18px; height: 18px; fill: currentColor; }
+.picks-link[hidden] { display: none; }
+.picks-field { padding: 1rem; border-radius: var(--radius); background: #f4f6f7; }
+.picks-label { display: flex; align-items: center; gap: .45rem; margin: 0 0 .75rem; font-size: .95rem; font-weight: 600; }
+.picks-label svg { width: 17px; height: 17px; fill: var(--signal); }
+.picks-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.picks-list li { display: flex; align-items: center; gap: .5rem; padding: .4rem; border-radius: var(--radius); background: #fff; }
+.picks-list a { display: flex; align-items: center; gap: .75rem; flex: 1; min-width: 0; color: inherit; }
+.picks-list img { width: 52px; height: 52px; flex: none; object-fit: cover; border-radius: 3px; background: #eef1f2; }
+.picks-list span { display: grid; min-width: 0; }
+.picks-list b { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picks-list small { font-size: .78rem; color: #6b767b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picks-list button { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: #6b767b; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.picks-list button:hover { background: #eef1f2; color: var(--signal); }
+.picks-hint { margin: .6rem 0 0; font-size: .78rem; color: #6b767b; }
+@media (max-width: 860px) { .picks-link { margin-right: -.6rem; } }
+
 /* reveals */
 html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .9s var(--ease); }
 html.js .reveal.in { opacity: 1; transform: none; }
