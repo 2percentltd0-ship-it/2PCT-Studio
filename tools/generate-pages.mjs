@@ -100,7 +100,7 @@ const page=(lang,rel,{title,description,category='',project='',logo='',ogImage=D
     .replaceAll('%%CANONICAL%%',lang==='de'?urlDE:urlEN).replaceAll('%%URL_EN%%',urlEN).replaceAll('%%URL_DE%%',urlDE)
     .replaceAll('%%LANG%%',lang).replaceAll('%%OGLOCALE%%',L.ogLocale).replaceAll('%%LANGSWITCH%%',sw)
     .replaceAll('%%HOME%%',ROOT+L.dir).replaceAll('%%PRIVACYPATH%%',L.privacy+'index.html').replaceAll('%%LEGALPATH%%',L.legal+'index.html')
-    .replaceAll('%%DE_SCRIPT%%',lang==='de'?`<script src="${ROOT}content.de.js?v=36"></script>`:'')
+    .replaceAll('%%DE_SCRIPT%%',lang==='de'?`<script src="${ROOT}content.de.js?v=38"></script>`:'')
     .replaceAll('%%ROOT%%',ROOT).replaceAll('%%CATEGORY%%',escape(category)).replaceAll('%%PROJECT%%',escape(project)).replaceAll('%%LOGO%%',escape(logo));
   for(const [k,v] of Object.entries(L.t)) html=html.replaceAll(`%%T_${k}%%`,escape(v));
   return html;
