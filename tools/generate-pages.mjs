@@ -87,7 +87,7 @@ const localize=(lang)=>{
 };
 
 // rel = the page's English path from the site root, e.g. 'work/print/' ('' = homepage)
-const page=(lang,rel,{title,description,category='',project='',ogImage=DEFAULT_OG})=>{
+const page=(lang,rel,{title,description,category='',project='',logo='',ogImage=DEFAULT_OG})=>{
   const L=LANGS[lang];
   const ownRel=lang==='de'?deOf(rel):rel;
   const depth=ownRel.split('/').filter(Boolean).length;
@@ -100,8 +100,8 @@ const page=(lang,rel,{title,description,category='',project='',ogImage=DEFAULT_O
     .replaceAll('%%CANONICAL%%',lang==='de'?urlDE:urlEN).replaceAll('%%URL_EN%%',urlEN).replaceAll('%%URL_DE%%',urlDE)
     .replaceAll('%%LANG%%',lang).replaceAll('%%OGLOCALE%%',L.ogLocale).replaceAll('%%LANGSWITCH%%',sw)
     .replaceAll('%%HOME%%',ROOT+L.dir).replaceAll('%%PRIVACYPATH%%',L.privacy+'index.html').replaceAll('%%LEGALPATH%%',L.legal+'index.html')
-    .replaceAll('%%DE_SCRIPT%%',lang==='de'?`<script src="${ROOT}content.de.js?v=32"></script>`:'')
-    .replaceAll('%%ROOT%%',ROOT).replaceAll('%%CATEGORY%%',escape(category)).replaceAll('%%PROJECT%%',escape(project));
+    .replaceAll('%%DE_SCRIPT%%',lang==='de'?`<script src="${ROOT}content.de.js?v=36"></script>`:'')
+    .replaceAll('%%ROOT%%',ROOT).replaceAll('%%CATEGORY%%',escape(category)).replaceAll('%%PROJECT%%',escape(project)).replaceAll('%%LOGO%%',escape(logo));
   for(const [k,v] of Object.entries(L.t)) html=html.replaceAll(`%%T_${k}%%`,escape(v));
   return html;
 };
@@ -137,6 +137,11 @@ for(const lang of ['en','de']){
       const title=project.title||project.company||`Project ${index+1}`;
       const ogCover=project.coverSrc||project.src;
       write(lang,`work/${key}/${slug}/`,page(lang,`work/${key}/${slug}/`,{title:`${title} — ${category.title} — 2percent`,description:project.summary||category.lead,category:key,project:slug,ogImage:ogCover?SITE+ogCover:DEFAULT_OG}));
+      // logo collections: one page per logo, inside the collection's folder
+      (project.logos||[]).filter(l=>!l.hidden).forEach(l=>{
+        const story=(lang==='de'&&l.storyDe)||l.story||project.summary||category.lead;
+        write(lang,`work/${key}/${slug}/${l.slug}/`,page(lang,`work/${key}/${slug}/${l.slug}/`,{title:`${l.name} — ${title} — 2percent`,description:story,category:key,project:slug,logo:l.slug,ogImage:`${SITE}images/logos/${l.slug}-01.webp`}));
+      });
     });
   }
   legalPage(lang,'privacy/',L.privacyTitle,L.privacyDesc,L.privacyFile);
@@ -145,7 +150,11 @@ for(const lang of ['en','de']){
 addUrl('work/');
 for(const [key,category] of Object.entries(categoriesEN)){
   addUrl(`work/${key}/`);
-  category.images.forEach((project,index)=>addUrl(`work/${key}/${project.slug||`${slugify(project.title||project.company||'project')}-${index+1}`}/`));
+  category.images.forEach((project,index)=>{
+    const slug=project.slug||`${slugify(project.title||project.company||'project')}-${index+1}`;
+    addUrl(`work/${key}/${slug}/`);
+    (project.logos||[]).filter(l=>!l.hidden).forEach(l=>addUrl(`work/${key}/${slug}/${l.slug}/`));
+  });
 }
 addUrl('privacy/'); addUrl('legal-notice/');
 

@@ -114,7 +114,7 @@
       </div>`;
 
     if (project.logos) {
-      collectionPage(entry, back, after);
+      collectionPage(entry, back);
       return;
     }
     main.innerHTML = `
@@ -133,9 +133,25 @@
     observe(main);
   }
 
-  // ── Logo collection page: a grid of tiles, each opens a short presentation
-  function collectionPage(entry, back, after) {
+  // ── Logo collections: the collection page is a grid; every logo has its own
+  //    page in the same layout as a project, kept inside its collection ─────
+  const logoUrl = (entry, l) => link(`work/${entry.key}/${entry.slug}/${l.slug}/index.html`);
+  const num = (entry, l) => String(entry.project.logos.indexOf(l) + 1).padStart(2, '0');
+  const logoCard = (entry, l) => `
+    <li class="reveal">
+      <a class="logo-tile" href="${logoUrl(entry, l)}">
+        <span class="logo-num">${num(entry, l)}</span>
+        <img src="${esc(tileSrc(l))}" alt="${esc(l.name)} logo" width="1200" height="1200" loading="lazy">
+      </a>
+      <h2><a href="${logoUrl(entry, l)}">${esc(l.name)}</a></h2>
+      <p>${esc(logoMeta(l))}</p>
+    </li>`;
+
+  function collectionPage(entry, back) {
     const logos = entry.project.logos;
+    // old shared links (…/logo-marks/#getyourdrive) go to the logo's own page
+    const fromHash = logos.find(l => '#' + l.slug === location.hash);
+    if (fromHash) { location.replace(logoUrl(entry, fromHash)); return; }
     main.innerHTML = `
       <section class="collection">
         <div class="collection-head">
@@ -144,108 +160,108 @@
           <p class="lede">${esc(entry.project.summary || '')}</p>
           <p class="collection-count">${logos.length} ${esc(t.logos)}</p>
         </div>
-        <ul class="logo-grid">
-          ${logos.map((l, i) => `
-          <li class="reveal">
-            <button class="logo-tile" type="button" data-i="${i}" aria-label="${esc(l.name)}: ${esc(t.openLogo)}">
-              <img src="${esc(tileSrc(l))}" alt="${esc(l.name)} logo" width="1200" height="1200" loading="${i < 8 ? 'eager' : 'lazy'}">
-            </button>
-            <h2>${esc(l.name)}</h2>
-            <p>${esc(logoMeta(l))}</p>
-          </li>`).join('')}
-        </ul>
+        <div class="strip">
+          <div class="strip-bar">
+            <span class="strip-count" aria-live="polite"><b>01</b> / ${String(logos.length).padStart(2, '0')}</span>
+            <div class="strip-nav">
+              <button type="button" class="strip-prev" aria-label="${esc(t.prevLogo)}"><span>←</span></button>
+              <button type="button" class="strip-next" aria-label="${esc(t.nextLogo)}"><span>→</span></button>
+            </div>
+          </div>
+          <ul class="logo-grid logo-strip" data-strip>${logos.map(l => logoCard(entry, l)).join('')}</ul>
+        </div>
       </section>
-      ${after}`;
-    const box = lightbox(logos);
-    main.querySelectorAll('.logo-tile').forEach(b => b.addEventListener('click', () => box.open(+b.dataset.i, b)));
-    const fromHash = logos.findIndex(l => '#' + l.slug === location.hash);
-    if (fromHash > -1) box.open(fromHash, main.querySelector(`.logo-tile[data-i="${fromHash}"]`));
+      <div class="after-case">
+        <section class="cta-band">
+          <p>${esc(t.ctaQ)}</p>
+          <a class="button" href="${link('index.html#contact')}"><span>${esc(t.ctaBtn)}</span></a>
+        </section>
+      </div>`;
     observe(main);
+    strip(main.querySelector('.strip'), logos.length);
   }
 
-  function lightbox(logos) {
-    document.querySelector('.lightbox')?.remove();
-    const n = logos.length;
-    const box = document.createElement('div');
-    box.className = 'lightbox';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-modal', 'true');
-    box.inert = true;
-    const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    box.innerHTML = `
-      <div class="lb-bar">
-        <div class="lb-title"><b></b><span></span></div>
-        <span class="lb-count" aria-live="polite"></span>
-        <button class="lb-close" type="button" aria-label="${esc(t.close)}">${arrow('M6 6l12 12M18 6L6 18')}</button>
-      </div>
-      <div class="lb-scroll"><p class="lb-story"></p><div class="lb-slides"></div></div>
-      <button class="lb-nav lb-prev" type="button" aria-label="${esc(t.prevLogo)}">${arrow('M15 5l-7 7 7 7')}</button>
-      <button class="lb-nav lb-next" type="button" aria-label="${esc(t.nextLogo)}">${arrow('M9 5l7 7-7 7')}</button>`;
-    document.body.appendChild(box);
-    const $ = sel => box.querySelector(sel);
-    const scroller = $('.lb-scroll');
-    let cur = -1, opener = null;
+  // sideways strip: arrows move one logo, the counter follows the scroll
+  function strip(box, total) {
+    const row = box.querySelector('[data-strip]');
+    const count = box.querySelector('.strip-count b');
+    const prev = box.querySelector('.strip-prev'), next = box.querySelector('.strip-next');
+    const step = () => { const li = row.children[0]; return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0) : 300; };
+    const update = () => {
+      const i = Math.min(total, Math.round(row.scrollLeft / step()) + 1);
+      count.textContent = String(i).padStart(2, '0');
+      const end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      prev.disabled = row.scrollLeft <= 4;
+      next.disabled = end;
+      box.classList.toggle('at-end', end);
+    };
+    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+    row.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('resize', update);
+    // on phones the cards sit side by side, so they all show at once
+    if (matchMedia('(max-width: 860px)').matches) row.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    update();
+  }
 
-    const show = i => {
-      cur = (i + n) % n;
-      const l = logos[cur];
-      $('.lb-title b').textContent = l.name;
-      $('.lb-title span').textContent = logoMeta(l);
-      $('.lb-count').textContent = `${cur + 1} / ${n}`;
-      $('.lb-story').textContent = l.story || '';
-      $('.lb-story').hidden = !l.story;
-      $('.lb-slides').innerHTML = slideSrcs(l).map((src, k) =>
-        `<figure><img src="${esc(src)}" alt="${esc(l.name)} — ${k + 1}" width="1600" height="1200" ${k ? 'loading="lazy"' : ''}></figure>`).join('');
-      scroller.scrollTop = 0;
-      history.replaceState(history.state, '', '#' + l.slug);
-      // warm up the neighbours so arrows feel instant
-      [cur + 1, cur - 1].forEach(j => { const im = new Image(); im.src = slideSrcs(logos[(j + n) % n])[0]; });
-    };
-    const open = (i, from) => {
-      opener = from || null;
-      show(i);
-      box.inert = false;
-      box.classList.add('open');
-      document.documentElement.classList.add('lb-lock');
-      $('.lb-close').focus({ preventScroll: true });
-    };
-    const close = () => {
-      if (cur < 0) return;
-      box.classList.remove('open');
-      box.inert = true;
-      document.documentElement.classList.remove('lb-lock');
-      history.replaceState(history.state, '', location.pathname + location.search);
-      opener?.focus({ preventScroll: true });
-      cur = -1;
-    };
-
-    $('.lb-close').addEventListener('click', close);
-    $('.lb-prev').addEventListener('click', () => show(cur - 1));
-    $('.lb-next').addEventListener('click', () => show(cur + 1));
-    // a click on the dark area around the slides closes
-    scroller.addEventListener('click', e => { if (!e.target.closest('figure, .lb-story')) close(); });
-    addEventListener('keydown', e => {
-      if (cur < 0) return;
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') show(cur - 1);
-      else if (e.key === 'ArrowRight') show(cur + 1);
-    });
-    // phones: swipe sideways for the next logo, scroll down for its slides
-    let sx = 0, sy = 0;
-    scroller.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    scroller.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
-    }, { passive: true });
-    return { open };
+  function logoPage(entry, slug) {
+    const logos = entry.project.logos;
+    const i = logos.findIndex(l => l.slug === slug);
+    if (i < 0) { collectionPage(entry, ''); return; }
+    const l = logos[i];
+    const back = `<a class="back-link" href="${entry.url}"><span>←</span> ${esc(entry.title)}</a>`;
+    document.title = `${l.name} — ${entry.title} — 2percent`;
+    const meta = [[t.collection, entry.title], l.sector && [t.sector, l.sector], l.country && [t.country, l.country]].filter(Boolean);
+    const prev = logos[(i - 1 + logos.length) % logos.length];
+    const next = logos[(i + 1) % logos.length];
+    const more = [...logos.slice(i + 1), ...logos.slice(0, i)].slice(0, 4);
+    main.innerHTML = `
+      <article class="case">
+        <aside class="case-info">
+          ${back}
+          <h1 class="h-l">${esc(l.name)}</h1>
+          ${l.story ? `<p class="case-summary">${esc(l.story)}</p>` : ''}
+          <dl class="case-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        </aside>
+        <div class="strip slide-strip">
+          <div class="strip-bar">
+            <span class="strip-count" aria-live="polite"><b>01</b> / ${String(slideSrcs(l).length).padStart(2, '0')}</span>
+            <div class="strip-nav">
+              <button type="button" class="strip-prev" aria-label="${esc(t.prev)}"><span>←</span></button>
+              <button type="button" class="strip-next" aria-label="${esc(t.next)}"><span>→</span></button>
+            </div>
+          </div>
+          <div class="case-images" data-strip>
+            ${slideSrcs(l).map((src, n) => `<figure class="reveal"><img src="${esc(src)}" alt="${esc(l.name)} — ${n + 1}" width="1600" height="1200" loading="${n ? 'lazy' : 'eager'}"></figure>`).join('')}
+          </div>
+        </div>
+      </article>
+      <div class="after-case">
+        <section class="more">
+          <div class="more-head"><h2 class="h-m">${esc(t.moreIn)} ${esc(entry.title)}</h2><a class="arrow-link" href="${entry.url}">${esc(entry.title)} <span>→</span></a></div>
+          <ul class="logo-grid logo-grid-more">${more.map(m => logoCard(entry, m)).join('')}</ul>
+          <nav class="pager" aria-label="${esc(t.navLabel)}">
+            <a href="${logoUrl(entry, prev)}"><span>${esc(t.prev)}</span><b>${esc(prev.name)}</b></a>
+            <a href="${logoUrl(entry, next)}"><span>${esc(t.next)}</span><b>${esc(next.name)}</b></a>
+          </nav>
+        </section>
+        <section class="cta-band">
+          <p>${esc(t.ctaQ)}</p>
+          <a class="button" href="${link('index.html#contact')}"><span>${esc(t.ctaBtn)}</span></a>
+        </section>
+      </div>`;
+    observe(main);
+    strip(main.querySelector('.slide-strip'), slideSrcs(l).length);
   }
 
   // ── route ───────────────────────────────────────────────────────────
   const categoryKey = document.body.dataset.category || '';
   const projectSlug = document.body.dataset.project || '';
+  const logoSlug = document.body.dataset.logo || '';
   if (categoryKey && projectSlug) {
     const entry = projects.find(p => p.key === categoryKey && p.slug === projectSlug);
-    if (entry) projectPage(entry); else listPage(categoryKey);
+    if (entry && logoSlug && entry.project.logos) logoPage(entry, logoSlug);
+    else if (entry) projectPage(entry); else listPage(categoryKey);
   } else {
     listPage(categoryKey);
     addEventListener('popstate', () => {

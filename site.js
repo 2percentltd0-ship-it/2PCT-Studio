@@ -72,7 +72,7 @@
       slideEnd: 'See all projects', slideEndText: 'Different industries, one approach: brand systems that work.',
       openMenu: 'Open menu', closeMenu: 'Close menu', copied: 'copied', mailSubject: 'New project inquiry',
       image: 'project image',
-      logos: 'logos', close: 'Close', prevLogo: 'Previous logo', nextLogo: 'Next logo', openLogo: 'Open presentation'
+      logos: 'logos', collection: 'Collection', close: 'Close', prevLogo: 'Previous logo', nextLogo: 'Next logo', openLogo: 'Open presentation'
     },
     de: {
       all: 'Alle', projects: 'Projekte', filterLabel: 'Nach Disziplin filtern', projectsLabel: 'Projekte',
@@ -87,7 +87,7 @@
       slideEnd: 'Alle Projekte ansehen', slideEndText: 'Verschiedene Branchen, ein Ansatz: Markensysteme, die funktionieren.',
       openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', copied: 'kopiert', mailSubject: 'Neue Projektanfrage',
       image: 'Projektbild',
-      logos: 'Logos', close: 'Schließen', prevLogo: 'Vorheriges Logo', nextLogo: 'Nächstes Logo', openLogo: 'Präsentation öffnen'
+      logos: 'Logos', collection: 'Kollektion', close: 'Schließen', prevLogo: 'Vorheriges Logo', nextLogo: 'Nächstes Logo', openLogo: 'Präsentation öffnen'
     }
   };
   const t = STRINGS[lang];

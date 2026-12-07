@@ -40,9 +40,10 @@ After adding a project or changing a slug, run:  node tools/generate-pages.mjs
 
 LOGO COLLECTIONS (Logo Marks, Mascots & Characters)
 - Both live under Brand & Identity in content.js as projects with a `logos` list.
-- The page shows a grid of tiles; a click opens the logo's presentation
-  (arrows / swipe for the next logo, Esc or × to close). Each logo has its own
-  shareable link, e.g. /work/branding/logo-marks/#getyourdrive
+- Only the two collection cards show on the Projects page. Inside, a grid of tiles;
+  each tile opens the logo's own page (same layout as a project: text left, slides
+  right, more logos from the same collection below). Address, e.g.
+  /work/branding/logo-marks/getyourdrive/
 - Adding a logo: put its images in images/logos/ and add ONE line to the list:
     { name: 'GetYourDrive', slug: 'getyourdrive', sector: 'Automotive marketplace', sectorDe: 'Automobil-Marktplatz' },
   Images, named after the slug:
@@ -51,7 +52,8 @@ LOGO COLLECTIONS (Logo Marks, Mascots & Characters)
                                                  2 light | reverse, 3 symbol + colours
   Optional: country: 'Austria', slides: 4 (more or fewer slides), hidden: true
 - The card on the Projects page builds itself from the first five tiles plus the count,
-  so a new logo needs no new cover. No need to run generate-pages.mjs for a new logo.
+  so a new logo needs no new cover. After adding a logo, run node tools/generate-pages.mjs
+  (as for projects) so its page is created.
 
 PLACEHOLDER IMAGES
 - Projects whose cover is still a numbered placeholder (01.svg … 06.svg) are hidden
