@@ -46,6 +46,16 @@ window.SITE_CONTENT_DE = {
   },
 
   projects: {
+    'logo-marks': {
+      title: 'Logos',
+      sector: 'Logodesign · Verschiedene Branchen',
+      summary: 'Eine Auswahl von Logos, die wir für Start-ups, Shops, Plattformen und Communities in Deutschland, Österreich und der Schweiz entworfen haben. Jedes löst die Aufgabe eines echten Unternehmens und wird gleich gezeigt: das Zeichen in seinen Markenfarben, auf hellem und dunklem Grund und mit seiner benannten Farbpalette.'
+    },
+    'mascots': {
+      title: 'Maskottchen & Charaktere',
+      sector: 'Maskottchen-Design · Charakter-Marken',
+      summary: 'Figuren, die eine Marke tragen: Maskottchen für Teams, Shops, Gastronomie und Gaming, von uns gezeichnet von der ersten Skizze bis zum fertigen Logo. Ein gutes Maskottchen gibt einer Marke ein Gesicht, das man sich merkt, und funktioniert auf Shirts, Stickern, Verpackungen und in Social Media.'
+    },
     // ── Branding & Corporate Design ────────────────────────────────────
     'rosenstein': {
       sector: 'Edelmetalle · Gold- & Barrenhandel',

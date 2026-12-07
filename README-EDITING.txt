@@ -38,6 +38,21 @@ Then add the German text for the same slug in content.de.js
 
 After adding a project or changing a slug, run:  node tools/generate-pages.mjs
 
+LOGO COLLECTIONS (Logo Marks, Mascots & Characters)
+- Both live under Brand & Identity in content.js as projects with a `logos` list.
+- The page shows a grid of tiles; a click opens the logo's presentation
+  (arrows / swipe for the next logo, Esc or × to close). Each logo has its own
+  shareable link, e.g. /work/branding/logo-marks/#getyourdrive
+- Adding a logo: put its images in images/logos/ and add ONE line to the list:
+    { name: 'GetYourDrive', slug: 'getyourdrive', sector: 'Automotive marketplace', sectorDe: 'Automobil-Marktplatz' },
+  Images, named after the slug:
+    getyourdrive-tile.webp          1200 × 1200  grid tile (logo on #F1F4F5)
+    getyourdrive-01/02/03.webp      1600 × 1200  1 hero on brand colour,
+                                                 2 light | reverse, 3 symbol + colours
+  Optional: country: 'Austria', slides: 4 (more or fewer slides), hidden: true
+- The card on the Projects page builds itself from the first five tiles plus the count,
+  so a new logo needs no new cover. No need to run generate-pages.mjs for a new logo.
+
 PLACEHOLDER IMAGES
 - Projects whose cover is still a numbered placeholder (01.svg … 06.svg) are hidden
   everywhere: homepage, Projects page, filters and "next project" links.
