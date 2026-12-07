@@ -372,25 +372,25 @@ footer p { margin: 0; color: #9fb0b6; text-align: right; }
 
 /* collection: a grid on wide screens; on phones the numbered logos sit in one row that slides sideways */
 .strip-bar { display: none; }
+.case.swipeable { touch-action: pan-y; will-change: transform; }
+.swipe-edge { display: none; }
+@media (pointer: coarse) and (max-width: 860px) {
+  .swipe-edge { display: block; position: fixed; z-index: 20; top: 50%; width: 3px; height: 44px; margin-top: -22px; border-radius: 3px; background: var(--signal); opacity: .14; pointer-events: none;
+    animation: edge-blink 1.6s ease-in-out .8s 3; }
+  .swipe-edge-prev { left: 4px; }
+  .swipe-edge-next { right: 4px; animation-delay: 1s; }
+  @keyframes edge-blink { 0%, 100% { opacity: .14; transform: scaleY(1); } 50% { opacity: .75; transform: scaleY(1.25); } }
+}
+@media (prefers-reduced-motion: reduce) { .swipe-edge { animation: none; } }
 @media (max-width: 860px) {
   .strip { margin-right: calc(var(--pad) * -1); }
   .strip-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 var(--pad) 1rem 0; padding-top: 1rem; border-top: 1px solid var(--line); }
   .strip-count { font: 600 .8rem/1 var(--display); letter-spacing: .12em; color: var(--muted); font-variant-numeric: tabular-nums; }
   .strip-count b { color: var(--tone-fg); font-weight: 700; }
-  .strip-nav { display: flex; gap: .5rem; }
-  .strip-nav button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--tone-fg); font-size: 1rem; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
-  .strip-nav button:active:not(:disabled) { background: var(--signal); border-color: var(--signal); color: #fff; }
-  .strip-nav button:disabled { opacity: .3; cursor: default; }
   .logo-grid.logo-strip { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74vw; gap: .75rem;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 0 var(--pad) 1rem 0; scrollbar-width: none; }
   .logo-grid.logo-strip::-webkit-scrollbar { display: none; }
   .logo-strip > li { scroll-snap-align: start; }
-  /* a logo's own slides on phones: one at a time, swipe for the next */
-  .case .slide-strip { margin-right: calc(var(--pad) * -1); min-width: 0; }
-  .case .slide-strip .case-images { min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc(100vw - var(--pad) * 2); gap: .6rem;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-right: var(--pad); scrollbar-width: none; }
-  .case .slide-strip .case-images::-webkit-scrollbar { display: none; }
-  .case .slide-strip figure { scroll-snap-align: start; }
 }
 .logo-grid-more { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 

@@ -2,6 +2,7 @@
    Projects whose cover is still a placeholder SVG are left out. */
 (() => {
   const { config, esc, local, link, t, real, projects, observe } = window.Site;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const main = document.querySelector('#portfolio-content');
   const categories = config.categories;
   const isPlaceholder = src => !src || /\/0[1-6]\.svg$/i.test(src);
@@ -131,6 +132,7 @@
       </article>
       ${after}`;
     observe(main);
+    if (prev) swipeNav(main.querySelector('.case'), prev.url, next.url);
   }
 
   // ── Logo collections: the collection page is a grid; every logo has its own
@@ -163,10 +165,6 @@
         <div class="strip">
           <div class="strip-bar">
             <span class="strip-count" aria-live="polite"><b>01</b> / ${String(logos.length).padStart(2, '0')}</span>
-            <div class="strip-nav">
-              <button type="button" class="strip-prev" aria-label="${esc(t.prevLogo)}"><span>←</span></button>
-              <button type="button" class="strip-next" aria-label="${esc(t.nextLogo)}"><span>→</span></button>
-            </div>
           </div>
           <ul class="logo-grid logo-strip" data-strip>${logos.map(l => logoCard(entry, l)).join('')}</ul>
         </div>
@@ -181,22 +179,57 @@
     strip(main.querySelector('.strip'), logos.length);
   }
 
-  // sideways strip: arrows move one logo, the counter follows the scroll
+  // phones: swipe the page sideways to go to the previous / next project or logo.
+  // Vertical scrolling stays with the browser (touch-action: pan-y).
+  function swipeNav(el, prevUrl, nextUrl) {
+    if (!el || !matchMedia('(pointer: coarse)').matches || reducedMotion) return;
+    el.classList.add('swipeable');
+    // two thin marks on the screen edges blink softly: there is more to either side
+    document.querySelectorAll('.swipe-edge').forEach(n => n.remove());
+    ['prev', 'next'].forEach(side => {
+      const mark = document.createElement('span');
+      mark.className = `swipe-edge swipe-edge-${side}`;
+      mark.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(mark);
+    });
+    let x0 = null, y0 = 0, dx = 0, mode = null;
+    const reset = () => { el.style.transition = 'transform .3s var(--ease), opacity .3s'; el.style.transform = ''; el.style.opacity = ''; };
+    el.addEventListener('touchstart', e => {
+      if (e.touches.length > 1) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = null; el.style.transition = 'none';
+    }, { passive: true });
+    el.addEventListener('touchmove', e => {
+      if (x0 === null) return;
+      const ddx = e.touches[0].clientX - x0, ddy = e.touches[0].clientY - y0;
+      if (!mode && (Math.abs(ddx) > 10 || Math.abs(ddy) > 10)) mode = Math.abs(ddx) > Math.abs(ddy) * 1.3 ? 'x' : 'y';
+      if (mode === 'x') {
+        dx = ddx;
+        el.style.transform = `translateX(${dx * 0.55}px)`;
+        el.style.opacity = String(1 - Math.min(Math.abs(dx) / 700, 0.35));
+      }
+    }, { passive: true });
+    el.addEventListener('touchend', () => {
+      if (mode === 'x' && Math.abs(dx) > 80) {
+        el.style.transition = 'transform .25s ease-in, opacity .25s';
+        el.style.transform = `translateX(${dx < 0 ? -60 : 60}vw)`;
+        el.style.opacity = '0';
+        setTimeout(() => { location.href = dx < 0 ? nextUrl : prevUrl; }, 180);
+      } else reset();
+      x0 = null; mode = null;
+    });
+    // coming back with the browser's back button shows the page as it was
+    addEventListener('pageshow', e => { if (e.persisted) reset(); });
+  }
+
+  // sideways strip on phones: the counter follows the scroll
   function strip(box, total) {
     const row = box.querySelector('[data-strip]');
     const count = box.querySelector('.strip-count b');
-    const prev = box.querySelector('.strip-prev'), next = box.querySelector('.strip-next');
     const step = () => { const li = row.children[0]; return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0) : 300; };
     const update = () => {
       const i = Math.min(total, Math.round(row.scrollLeft / step()) + 1);
       count.textContent = String(i).padStart(2, '0');
-      const end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-      prev.disabled = row.scrollLeft <= 4;
-      next.disabled = end;
-      box.classList.toggle('at-end', end);
     };
-    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
     row.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
     addEventListener('resize', update);
     // on phones the cards sit side by side, so they all show at once
@@ -223,17 +256,8 @@
           ${l.story ? `<p class="case-summary">${esc(l.story)}</p>` : ''}
           <dl class="case-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </aside>
-        <div class="strip slide-strip">
-          <div class="strip-bar">
-            <span class="strip-count" aria-live="polite"><b>01</b> / ${String(slideSrcs(l).length).padStart(2, '0')}</span>
-            <div class="strip-nav">
-              <button type="button" class="strip-prev" aria-label="${esc(t.prev)}"><span>←</span></button>
-              <button type="button" class="strip-next" aria-label="${esc(t.next)}"><span>→</span></button>
-            </div>
-          </div>
-          <div class="case-images" data-strip>
-            ${slideSrcs(l).map((src, n) => `<figure class="reveal"><img src="${esc(src)}" alt="${esc(l.name)} — ${n + 1}" width="1600" height="1200" loading="${n ? 'lazy' : 'eager'}"></figure>`).join('')}
-          </div>
+        <div class="case-images">
+          ${slideSrcs(l).map((src, n) => `<figure class="reveal"><img src="${esc(src)}" alt="${esc(l.name)} — ${n + 1}" width="1600" height="1200" loading="${n ? 'lazy' : 'eager'}"></figure>`).join('')}
         </div>
       </article>
       <div class="after-case">
@@ -251,7 +275,7 @@
         </section>
       </div>`;
     observe(main);
-    strip(main.querySelector('.slide-strip'), slideSrcs(l).length);
+    swipeNav(main.querySelector('.case'), logoUrl(entry, prev), logoUrl(entry, next));
   }
 
   // ── route ───────────────────────────────────────────────────────────
