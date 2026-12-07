@@ -109,7 +109,7 @@ window.SITE_CONTENT = {
             image1: 'images/branding/hfp-01.webp',
             image2: 'images/branding/hfp-02.webp',
             image3: 'images/branding/hfp-03.webp',
-            more: ['images/branding/hfp-04.webp', 'images/branding/hfp-05.webp', 'images/branding/hfp-06.webp', 'images/branding/hfp-07.webp', 'images/branding/hfp-08.webp', 'images/branding/hfp-09.webp', 'images/branding/hfp-10.webp', 'images/branding/hfp-11.webp']
+            more: ['images/branding/hfp-04.webp', 'images/branding/hfp-05.webp', 'images/branding/hfp-07.webp', 'images/branding/hfp-08.webp', 'images/branding/hfp-09.webp', 'images/branding/hfp-10.webp', 'images/branding/hfp-11.webp']
         }),
         portfolioProject({
           title: 'quop', company: 'quop', slug: 'quop', also: ['events'], country: 'Germany',
