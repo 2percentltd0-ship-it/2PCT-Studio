@@ -19,7 +19,8 @@ const REDIRECTS={
   'packaging/tea-label-collection':'packaging/green-valley-herbal-tea',
   'packaging/artisan-tea-packaging':'packaging/west-winds-single-malt',
   'packaging/limited-edition-product':'packaging/everton-hills-nebbiolo',
-  'web/geopatra-launch-campaign':'web/geopatra',
+  'web/geopatra-launch-campaign':'campaigns/geopatra',
+  'web/geopatra':'campaigns/geopatra',
   'web/corporate-website':'web/touchstone-homes',
   'web/campaign-landing-page':'web/xfloow',
   'web/ecommerce-experience':'web/firecircle',
@@ -67,7 +68,7 @@ const LANGS={
   de:{dir:'de/',ogLocale:'de_DE',privacy:'datenschutz/',legal:'impressum/',t:{
     HOME:'2percent Startseite',MAINNAV:'Hauptnavigation',PROJECTS:'Projekte',HOW:'So arbeiten wir',CONTACT:'Kontakt',TALK:'Sprechen wir',
     LANGUAGE:'Sprache',OPENMENU:'Menü öffnen',VAT:'USt-IdNr.',PRIVACY:'Datenschutz',LEGAL:'Impressum'},
-    projectsTitle:'Projekte — 2percent',projectsDesc:'Vernetzte Markensysteme von 2percent: Identität, Verpackung, Digital und Events, die für Ihr Unternehmen arbeiten.',
+    projectsTitle:'Projekte — 2percent',projectsDesc:'Vernetzte Markensysteme von 2percent: Corporate Design, Verpackung, Web und Events, die Ihr Unternehmen voranbringen.',
     privacyTitle:'Datenschutzerklärung — 2percent',privacyDesc:'Wie 2percent mit den personenbezogenen Daten umgeht, die Sie über diese Website senden.',privacyFile:'privacy-content-de.html',
     legalTitle:'Impressum — 2percent',legalDesc:'Anbieterkennzeichnung der 2percent LTD, Sofia, Bulgarien.',legalFile:'legal-de.html'}
 };
@@ -158,6 +159,16 @@ for(const [from,to] of Object.entries(REDIRECTS)){
   const rel='../'.repeat(depth)+'work/'+to+'/index.html';
   const abs=`https://www.2pctstudio.com/work/${to}/`;
   fs.writeFileSync(path.join(dir,'index.html'),`<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Moved — 2percent</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs}"><meta http-equiv="refresh" content="0; url=${rel}"><script>location.replace(${JSON.stringify(rel)}+location.hash)</script></head><body><a href="${rel}">This page has moved.</a></body></html>\n`);
+}
+// German project addresses that moved to another discipline
+const REDIRECTS_DE={'web/geopatra':'campaigns/geopatra'};
+for(const [from,to] of Object.entries(REDIRECTS_DE)){
+  const dir=path.join(root,'de/work',from);
+  if(fs.existsSync(path.join(dir,'index.html'))) continue;
+  fs.mkdirSync(dir,{recursive:true});
+  const rel='../'.repeat(from.split('/').length+1)+'work/'+to+'/index.html';
+  const abs=`https://www.2pctstudio.com/de/work/${to}/`;
+  fs.writeFileSync(path.join(dir,'index.html'),`<!doctype html><html lang="de"><head><meta charset="UTF-8"><title>Umgezogen — 2percent</title><meta name="robots" content="noindex"><link rel="canonical" href="${abs}"><meta http-equiv="refresh" content="0; url=${rel}"><script>location.replace(${JSON.stringify(rel)}+location.hash)</script></head><body><a href="${rel}">Diese Seite ist umgezogen.</a></body></html>\n`);
 }
 
 // sitemap: every page in both languages, each pointing to its translation

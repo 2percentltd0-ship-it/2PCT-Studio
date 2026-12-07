@@ -105,7 +105,7 @@ window.SITE_CONTENT_DE = {
       summary: 'Ein vollständiges Verpackungskonzept für das Bio-Tee-Probierset der Green Valley Herbal Tea Company. Das Design verbindet zarte botanische Details, Berglandschaften in Aquarell und eine warme, natürliche Farbpalette, inspiriert von der Herkunft der Tees aus Colorado. Farbcodierte Einzelumschläge machen jede Mischung leicht erkennbar, während die hochwertige Geschenkbox die Kollektion zu einer ruhigen, edlen und stimmigen Präsentation zusammenführt.'
     },
     'west-winds-single-malt': {
-      title: 'West Winds 12 Jahre Single Malt Whisky',
+      title: 'West Winds Single Malt Whisky, 12 Jahre',
       sector: 'Lebensmittel & Getränke',
       summary: 'Ein hochwertiges Etikettendesign für einen limitierten australischen Single Malt Whisky, zwölf Jahre in Bourbonfässern gereift. Die filigrane, gestanzte Komposition verbindet satte Anthrazittöne, Kupferdetails und ausdrucksstarke Typografie und vermittelt Seltenheit, Handwerkskunst und Herkunft. Prägungen, Metallic-Veredelungen und einzeln nummerierte Details schaffen eine haptische Präsentation mit Sammlerwert und lassen dennoch dem Whisky selbst den Vortritt.'
     },
