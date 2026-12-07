@@ -274,7 +274,7 @@ window.SITE_CONTENT = {
     events: {
       index: '06 / 06',
       title: 'Events & Large Format',
-      companies: ['Al Ain Equestrian Festival', 'EasyFirma', 'Schubert System Elektronik'],
+      companies: ['Al Ain Equestrian Festival', 'EasyFirma', 'Schubert System Elektronik', 'Endless Summer Cruisin’'],
       lead: 'We create a clear and coordinated visual presence across events, exhibitions and the physical spaces around them.',
       capabilities: ['Event visual systems', 'Exhibition & spatial graphics', 'Signage & LED screens', 'Invitations & large-format production'],
         cover: { src: 'images/category-covers/events.webp', alt: 'Events & Large Format category cover', position: 'center', fit: 'cover' },
@@ -289,6 +289,15 @@ window.SITE_CONTENT = {
             image2: 'images/events/al-ain-festival-02.webp',
             image3: 'images/events/al-ain-festival-03.webp',
             more: ['images/events/al-ain-festival-04.webp', 'images/events/al-ain-festival-05.webp', 'images/events/al-ain-festival-06.webp', 'images/events/al-ain-festival-07.webp']
+        }),
+        portfolioProject({
+          title: 'Endless Summer Cruisin’', company: 'Endless Summer Cruisin’', slug: 'endless-summer-cruisin', name: 'Endless Summer', also: ['print'], country: 'United States',
+          sector: 'Classic Car Event · Event Merchandise · Apparel Design',
+          summary: 'Event T-shirt for the 30th Endless Summer Cruisin’, the classic car weekend in Ocean City, Maryland. A setting sun, palm trees and a surfboard frame the flowing script, with a turquoise convertible cruising past and a bold, compact block for the date and place. The limited palette of black, sunset orange and turquoise keeps it clear from a distance and easy to screen print. The result is a souvenir people actually want to wear long after the weekend is over.',
+          cover: 'images/events/endless-summer-cover.webp',
+            image1: 'images/events/endless-summer-01.webp',
+            image2: 'images/events/endless-summer-02.webp',
+            image3: 'images/events/endless-summer-03.webp'
         }),
       ]
     }

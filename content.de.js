@@ -187,6 +187,10 @@ window.SITE_CONTENT_DE = {
     'al-ain-equestrian-festival': {
       sector: 'Pferdesport · Internationale Events · Event-Branding',
       summary: 'Eine vollständige Eventidentität für das Al Ain Equestrian Festival im Al Mubazzarah Park am Fuße des Jebel Hafeet. Ein goldenes Emblem aus Pferd und Festung, ein tiefes Festival-Lila und ein Zinnenmuster nach dem Vorbild der historischen Forts von Al Ain tragen das Festival über jeden Kontaktpunkt: Eingangsflaggen, Leitsystem, Akkreditierungen, Bekleidung für das Personal und Merchandise sowie eine wöchentliche Social-Media-Kampagne.'
+    },
+    'endless-summer-cruisin': {
+      sector: 'Oldtimer-Event · Event-Merchandise · Bekleidungsdesign',
+      summary: 'Event-T-Shirt für das 30. Endless Summer Cruisin’, das Oldtimer-Wochenende in Ocean City, Maryland. Untergehende Sonne, Palmen und ein Surfboard rahmen den geschwungenen Schriftzug, ein türkisfarbenes Cabrio rollt vorbei, und ein kompakter, kräftiger Block hält Datum und Ort fest. Die reduzierte Palette aus Schwarz, Sonnenuntergangsorange und Türkis bleibt auch aus der Entfernung klar und lässt sich einfach im Siebdruck umsetzen. So entsteht ein Andenken, das man auch lange nach dem Wochenende gern trägt.'
     }
   },
 
