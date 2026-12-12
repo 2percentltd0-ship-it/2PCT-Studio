@@ -204,7 +204,7 @@ window.SITE_CONTENT = {
     packaging: {
       index: '03 / 06',
       title: 'Packaging',
-        companies: ['MTEXX', 'TruNuzzle', 'Nourish & Purr', 'Soma Functionals', 'Energized Health', 'Green Valley Herbal Tea', 'The West Winds Distillers', 'Everton Hills Estate'],
+        companies: ['MTEXX', 'TruNuzzle', 'Burning Bernd', 'Nourish & Purr', 'Soma Functionals', 'Energized Health', 'Green Valley Herbal Tea', 'The West Winds Distillers', 'Everton Hills Estate'],
       lead: 'We help products communicate their value, stand out in the right way and remain consistent across the entire range.',
       capabilities: ['Packaging concepts', 'Label systems', 'Product ranges', 'Production-ready artwork'],
         cover: { src: 'images/category-covers/packaging.webp', alt: 'Packaging category cover', position: 'center', fit: 'cover' },
@@ -225,6 +225,15 @@ window.SITE_CONTENT = {
             image2: 'images/packaging/trunuzzle-02.webp',
             image3: 'images/packaging/trunuzzle-03.webp',
             more: ['images/packaging/trunuzzle-04.webp', 'images/packaging/trunuzzle-05.webp', 'images/packaging/trunuzzle-06.webp']
+        }),
+        portfolioProject({
+            title: 'Burning Bernd Ketchup', company: 'Burning Bernd', slug: 'burning-bernd-ketchup', name: 'Burning Bernd', country: 'Germany',
+            sector: 'Food & Sauces · Gift Box Packaging',
+            summary: 'A gift box for Burning Bernd, the first “burning” ketchup: a whisky-flavoured BBQ ketchup with a flambé sauce that is poured over the meat and set alight. The front splits into black and red, with a glossy ketchup splash on one side and rising flames on the other, framed in gold around a window that shows the bottle inside. The sides tell the founder’s story of a world trip through 34 countries and carry a full Short Ribs recipe, so the box works as a gift that explains the product on its own. Prepared as a single print-ready dieline with the window cut-out.',
+            cover: 'images/packaging/burning-bernd-cover.webp',
+            image1: 'images/packaging/burning-bernd-01.webp',
+            image2: 'images/packaging/burning-bernd-02.webp',
+            image3: 'images/packaging/burning-bernd-03.webp'
         }),
         portfolioProject({
             title: 'Daily Vitality', company: 'Nourish & Purr', slug: 'nourish-purr-daily-vitality', country: 'United States',
@@ -286,7 +295,7 @@ window.SITE_CONTENT = {
     print: {
       index: '05 / 06',
       title: 'Editorial & Print',
-        companies: ['Katja Holzhey', 'Schubert System Elektronik', 'Marienfelder Grill Haus', 'Heinze', 'Fonte Drinks', 'Kunstrasen König', 'The Road Assistor', 'Disruptive Production', 'Maverick Property Group'],
+        companies: ['Katja Holzhey', 'Schubert System Elektronik', 'SIFK', 'SOVADIS', 'Ruckstuhl Gruppe', 'CannadryGIN', 'Marienfelder Grill Haus', 'Heinze', 'Fonte Drinks', 'Kunstrasen König', 'The Road Assistor', 'Disruptive Production', 'Maverick Property Group'],
       lead: 'We transform complex information into clear, structured communication that people can understand and act on.',
         capabilities: ['Publications, brochures & catalogues', 'Brochures & sales materials', 'Presentations & pitch decks', 'Editorial systems & templates', 'Print production & artwork'],
         cover: { src: 'images/category-covers/print.webp', alt: 'Editorial & Print category cover', position: 'center', fit: 'cover' },
@@ -313,6 +322,43 @@ window.SITE_CONTENT = {
             more: ['images/print/schubert-04.webp']
         }),
           portfolioProject({
+            title: 'SIFK — Africa is Growing', company: 'SIFK GmbH', slug: 'sifk-africa-brochure', name: 'SIFK', country: 'Germany',
+            sector: 'International Business Consulting · Brochure Design',
+            summary: 'An eight-page A4 brochure for SIFK, a German consultancy that helps small and mid-sized companies enter African markets through its own offices in nine African countries. Under the headline “Africa is growing”, SIFK blue, warm cream and a terracotta accent lead the reader from opportunity to action: trade figures turned into a clear timeline and 2024 overview, a map of the offices, the industries Germany supplies, the government-funded Africa Consulting Vouchers and the full range of services. Dotted maps, soft glass panels and real city photography keep the facts easy to read and the tone confident, ending with one clear invitation to get in touch.',
+            cover: 'images/print/sifk-cover.webp',
+            image1: 'images/print/sifk-01.webp',
+            image2: 'images/print/sifk-02.webp',
+            image3: 'images/print/sifk-03.webp',
+            more: ['images/print/sifk-04.webp']
+        }),
+          portfolioProject({
+            title: 'SOVADIS', company: 'SOVADIS GmbH', slug: 'sovadis-brochure', name: 'SOVADIS', country: 'Switzerland',
+            sector: 'Business Sale Advisory · Brochure Design',
+            summary: 'A four-panel folded A5 brochure for SOVADIS, a Swiss advisory firm that prepares owner-led companies for sale so they reach the price they deserve. Under the promise “Mehr Wert. Weniger Risiko.”, deep blue, warm gold and clean white carry the reader from the problem to the plan: why preparation decides the price, the four-step approach from first assessment to the sale itself, the levers that raise a company’s value with real examples, the right moment to start and the owner behind the service. A modular grid of photos and colour blocks, short scannable lists and clear icons keep a serious subject calm and easy to follow.',
+            cover: 'images/print/sovadis-cover.webp',
+            image1: 'images/print/sovadis-01.webp',
+            image2: 'images/print/sovadis-02.webp',
+            image3: 'images/print/sovadis-03.webp'
+        }),
+          portfolioProject({
+            title: 'RADIX für KMU', company: 'Ruckstuhl Gruppe AG', slug: 'radix-fuer-kmu', name: 'RADIX', country: 'Switzerland',
+            sector: 'Business Outsourcing · Brochure Design',
+            summary: 'A four-page A4 brochure for RADIX für KMU, the back-office service of the Swiss Ruckstuhl Gruppe that takes finance, HR, administration, IT and marketing off the hands of small and mid-sized companies. Under the promise “Mehr Zeit für Ihr Kerngeschäft”, a clear blue-and-graphite palette leads from the cover to a single, open inside spread: why outsourcing in Switzerland pays off, a word cloud that shows the whole range at a glance, and a service overview that sets the starter package against optional add-ons. The back introduces the team in person, so the offer ends with real faces and a direct way to get in touch.',
+            cover: 'images/print/radix-cover.webp',
+            image1: 'images/print/radix-01.webp',
+            image2: 'images/print/radix-02.webp',
+            image3: 'images/print/radix-03.webp'
+        }),
+          portfolioProject({
+            title: 'CannaGIN', company: 'CannadryGIN', slug: 'cannagin-flyer', name: 'CannaGIN', country: 'Germany',
+            sector: 'Spirits · Flyer Design',
+            summary: 'A gate-fold flyer for CannaGIN, an award-winning CBD-infused dry gin made in Germany that relaxes without getting you high. The big gold “CannaGIN” is split across the two front flaps, so opening the flyer literally opens the name. Inside, matte black and soft gold carry the reader through three short chapters: the motivation behind the gin, the botanicals from Austrian CBD and Croatian juniper to lavender and vanilla, and the distilling process. Dark product photography, the medals and a clear “100% legal, no THC” message keep a sensitive product premium, calm and easy to trust.',
+            cover: 'images/print/cannagin-cover.webp',
+            image1: 'images/print/cannagin-01.webp',
+            image2: 'images/print/cannagin-02.webp',
+            image3: 'images/print/cannagin-03.webp'
+        }),
+          portfolioProject({
             title: 'Marienfelder Grill Haus', company: 'Marienfelder Grill Haus', slug: 'marienfelder-grill-haus', name: 'Marienfelder', country: 'Germany',
             sector: 'Gastronomy · Restaurant Print',
             summary: 'A print system for Marienfelder Grill Haus, a döner and grill restaurant in Berlin. One bold look in deep purple and warm gold, on a natural paper texture, runs through every piece a guest picks up: a two-sided A3 menu with clear food categories and allergen information, an A6 loyalty card that rewards every tenth döner, and a DIN-long flyer for weekly offers. Together they make the restaurant easy to recognise, easy to order from and easy to come back to.',
@@ -333,7 +379,7 @@ window.SITE_CONTENT = {
     events: {
       index: '06 / 06',
       title: 'Events & Large Format',
-      companies: ['Al Ain Equestrian Festival', 'EasyFirma', 'Schubert System Elektronik', 'Endless Summer Cruisin’'],
+      companies: ['Al Ain Equestrian Festival', 'EasyFirma', 'Schubert System Elektronik', 'Teig & Füllung', 'Endless Summer Cruisin’'],
       lead: 'We create a clear and coordinated visual presence across events, exhibitions and the physical spaces around them.',
       capabilities: ['Event visual systems', 'Exhibition & spatial graphics', 'Signage & LED screens', 'Invitations & large-format production'],
         cover: { src: 'images/category-covers/events.webp', alt: 'Events & Large Format category cover', position: 'center', fit: 'cover' },
@@ -348,6 +394,15 @@ window.SITE_CONTENT = {
             image2: 'images/events/al-ain-festival-02.webp',
             image3: 'images/events/al-ain-festival-03.webp',
             more: ['images/events/al-ain-festival-04.webp', 'images/events/al-ain-festival-05.webp', 'images/events/al-ain-festival-06.webp', 'images/events/al-ain-festival-07.webp']
+        }),
+        portfolioProject({
+          title: 'Teig & Füllung', company: 'Teig & Füllung', slug: 'teig-und-fuellung', name: 'Teig & Füllung', also: ['print'], country: 'Germany',
+          sector: 'Regional Food · Vending Machine Wrap',
+          summary: 'A full wrap for the 24/7 vending machine of Teig & Füllung, a maker of Swabian delicacies. Working with the client’s hand-drawn logo, we built the look on bright yellow, black brush strokes and hand-lettered type, so the machine stands out from across the street. Both sides carry “Schwäbische Feinkost” and the line “Hier kommt Heimat raus” in large letters, the front frames the product window, an arrow points to the dispensing flap, and a 24/7 badge and the contact details appear on every face. The wrap was prepared as separate print files for each side, the front, the payment module and the flap.',
+          cover: 'images/events/teig-fuellung-cover.webp',
+            image1: 'images/events/teig-fuellung-01.webp',
+            image2: 'images/events/teig-fuellung-02.webp',
+            image3: 'images/events/teig-fuellung-03.webp'
         }),
         portfolioProject({
           title: 'Endless Summer Cruisin’', company: 'Endless Summer Cruisin’', slug: 'endless-summer-cruisin', name: 'Endless Summer', also: ['print'], country: 'United States',

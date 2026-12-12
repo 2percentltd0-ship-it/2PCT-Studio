@@ -164,6 +164,30 @@ window.SITE_CONTENT_DE = {
       sector: 'Industrieelektronik · Broschüren- & Messedesign',
       summary: 'Launch-Materialien für Power Monitoring, ein Industriesystem, das Werkzeugmaschinen während der Bearbeitung überwacht und Verschleiß, Werkzeugbruch und Prozessfehler in Echtzeit erkennt. Innerhalb des Corporate Designs von Schubert mit tiefem Navy, Schubert-Blau und Helvetica Neue haben wir einen Wickelfalzflyer im Format DIN lang gestaltet, der das Produkt in einfachen Schritten erklärt – von der Funktionsweise bis zur Anbindung des DPU-Systems an die Maschine. Für die Produktreihe Embedded HMI Computing entstanden eine hinterleuchtete Messewand und eine passende Promotion-Theke, die Komponenten, Industriecomputer und kundenspezifische Systeme als durchgängigen, klaren Weg präsentieren.'
     },
+    'sifk-africa-brochure': {
+      sector: 'Internationale Unternehmensberatung · Broschürendesign',
+      summary: 'Eine achtseitige A4-Broschüre für SIFK, eine deutsche Beratung, die kleine und mittlere Unternehmen mit eigenen Büros in neun afrikanischen Ländern beim Markteintritt in Afrika begleitet. Unter der Headline „Africa is growing“ führen SIFK-Blau, warmes Creme und ein Terrakotta-Akzent von der Chance zur Umsetzung: Handelszahlen als klare Zeitleiste und Überblick für 2024, eine Karte der Büros, die Branchen, die Deutschland liefert, die staatlich geförderten Africa Consulting Vouchers und das gesamte Leistungsangebot. Gepunktete Karten, weiche Glasflächen und echte Stadtfotografie machen die Fakten leicht lesbar und den Ton selbstbewusst – bis zur klaren Einladung, Kontakt aufzunehmen.'
+    },
+    'teig-und-fuellung': {
+      sector: 'Regionale Lebensmittel · Automatenfolierung',
+      summary: 'Eine Komplettfolierung für den 24/7-Verkaufsautomaten von Teig & Füllung, einem Hersteller schwäbischer Feinkost. Auf Basis des handgezeichneten Logos des Kunden haben wir den Look aus kräftigem Gelb, schwarzen Pinselstrichen und handgeschriebener Typografie entwickelt, damit der Automat schon von der anderen Straßenseite auffällt. Beide Seiten tragen „Schwäbische Feinkost“ und den Satz „Hier kommt Heimat raus“ in großen Buchstaben, die Front rahmt das Sichtfenster, ein Pfeil zeigt auf die Ausgabeklappe, und ein 24/7-Badge sowie die Kontaktdaten stehen auf jeder Seite. Die Folierung wurde als getrennte Druckdaten für beide Seiten, die Front, das Bezahlmodul und die Klappe aufbereitet.'
+    },
+    'sovadis-brochure': {
+      sector: 'Beratung für Unternehmensverkauf · Broschürendesign',
+      summary: 'Eine vierteilige gefalzte Broschüre im Format A5 für SOVADIS, ein Schweizer Beratungsunternehmen, das inhabergeführte Firmen auf den Verkauf vorbereitet, damit sie den Preis erzielen, den sie verdienen. Unter dem Versprechen „Mehr Wert. Weniger Risiko.“ führen tiefes Blau, warmes Gold und klares Weiss vom Problem zum Plan: warum die Vorbereitung über den Preis entscheidet, der Ansatz in vier Schritten von der ersten Standortbestimmung bis zum Verkauf, die Hebel zur Wertsteigerung mit Praxisbeispielen, der richtige Zeitpunkt und der Inhaber hinter dem Angebot. Ein modulares Raster aus Fotos und Farbflächen, kurze, gut erfassbare Listen und klare Icons machen ein ernstes Thema ruhig und leicht verständlich.'
+    },
+    'radix-fuer-kmu': {
+      sector: 'Business-Outsourcing · Broschürendesign',
+      summary: 'Eine vierseitige A4-Broschüre für RADIX für KMU, den Backoffice-Service der Schweizer Ruckstuhl Gruppe, der kleinen und mittleren Unternehmen Finanzen, HR, Administration, IT und Marketing abnimmt. Unter dem Versprechen „Mehr Zeit für Ihr Kerngeschäft“ führt eine klare Palette aus Blau und Graphit vom Titel zu einer offenen Innendoppelseite: warum sich Outsourcing in der Schweiz lohnt, eine Wortwolke, die das ganze Angebot auf einen Blick zeigt, und eine Leistungsübersicht, die das Starterpaket den Optionen gegenüberstellt. Die Rückseite stellt das Team persönlich vor, damit das Angebot mit echten Gesichtern und einem direkten Kontakt endet.'
+    },
+    'cannagin-flyer': {
+      sector: 'Spirituosen · Flyerdesign',
+      summary: 'Ein Altarfalz-Flyer für CannaGIN, einen preisgekrönten Dry Gin mit CBD aus Deutschland, der entspannt, ohne high zu machen. Der große goldene Schriftzug „CannaGIN“ ist auf die beiden vorderen Klappen geteilt, sodass man beim Öffnen buchstäblich den Namen öffnet. Innen führen mattes Schwarz und sanftes Gold durch drei kurze Kapitel: die Motivation hinter dem Gin, die Botanicals von österreichischem CBD und kroatischem Wacholder bis zu Lavendel und Vanille, und den Destillationsprozess. Dunkle Produktfotografie, die Medaillen und die klare Botschaft „100% legal, kein THC“ lassen ein sensibles Produkt hochwertig, ruhig und vertrauenswürdig wirken.'
+    },
+    'burning-bernd-ketchup': {
+      sector: 'Lebensmittel & Saucen · Geschenkverpackung',
+      summary: 'Eine Geschenkbox für Burning Bernd, den ersten „brennenden“ Ketchup: ein BBQ-Ketchup mit Whisky-Aroma und eine Flambiersauce, die über das Fleisch gegossen und angezündet wird. Die Front teilt sich in Schwarz und Rot, auf der einen Seite ein glänzender Ketchup-Splash, auf der anderen aufsteigende Flammen, in Gold gerahmt um ein Sichtfenster, das die Flasche zeigt. Die Seiten erzählen die Geschichte des Gründers von seiner Weltreise durch 34 Länder und enthalten ein komplettes Short-Ribs-Rezept, sodass die Box als Geschenk das Produkt ganz von selbst erklärt. Umgesetzt als druckfertige Stanzform mit Fensterausschnitt.'
+    },
     'marienfelder-grill-haus': {
       sector: 'Gastronomie · Restaurant-Print',
       summary: 'Ein Printsystem für das Marienfelder Grill Haus, ein Döner- und Grillrestaurant in Berlin. Ein kräftiger Look in tiefem Lila und warmem Gold auf natürlicher Papierstruktur zieht sich durch alles, was Gäste in die Hand nehmen: eine beidseitige Speisekarte in A3 mit klaren Kategorien und Allergenangaben, eine Bonuskarte in A6, die jeden zehnten Döner belohnt, und ein Flyer im Format DIN lang für die Wochenangebote. Zusammen machen sie das Restaurant leicht wiedererkennbar, das Bestellen einfach und das Wiederkommen selbstverständlich.'
