@@ -72,6 +72,7 @@
       slideEnd: 'See all projects', slideEndText: 'Different industries, one approach: brand systems that work.',
       openMenu: 'Open menu', closeMenu: 'Close menu', copied: 'copied', mailSubject: 'New project inquiry',
       image: 'project image',
+      words: 'Kind words', wordsSee: 'See the project', wordsMore: 'All client testimonials', wordsPrev: 'Previous quote', wordsNext: 'Next quote',
       logos: 'logos', collection: 'Collection', close: 'Close', prevLogo: 'Previous logo', nextLogo: 'Next logo', openLogo: 'Open presentation'
     },
     de: {
@@ -87,6 +88,7 @@
       slideEnd: 'Alle Projekte ansehen', slideEndText: 'Verschiedene Branchen, ein Ansatz: Markensysteme, die funktionieren.',
       openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', copied: 'kopiert', mailSubject: 'Neue Projektanfrage',
       image: 'Projektbild',
+      words: 'Kundenstimmen', wordsSee: 'Zum Projekt', wordsMore: 'Alle Kundenstimmen', wordsPrev: 'Vorherige Stimme', wordsNext: 'Nächste Stimme',
       logos: 'Logos', collection: 'Kollektion', close: 'Schließen', prevLogo: 'Vorheriges Logo', nextLogo: 'Nächstes Logo', openLogo: 'Präsentation öffnen'
     }
   };
@@ -104,7 +106,41 @@
         cover: local(project.coverSrc),
       };
     }));
-  window.Site = { config, root, esc, local, link, lang, t, projects, real: projects.filter(p => p.real), reduced };
+  const realProjects = projects.filter(p => p.real);
+  // client quotes: linked to their project by slug, German text where given
+  const usedWordIds = new Set();
+  const words = (config.testimonials || []).filter(w => !w.hidden && w.quote).map((w, i) => {
+    const entries = [...(w.projects || []), w.project].filter(Boolean).map(slug => realProjects.find(p => p.slug === slug)).filter(Boolean);
+    const entry = entries[0] || null;
+    // a quote can also belong to one logo of a logo collection
+    const collection = w.logo ? realProjects.find(p => p.project.logos?.some(l => l.slug === w.logo)) : null;
+    const logo = collection?.project.logos.find(l => l.slug === w.logo);
+    const target = entry ? { url: entry.url, name: entry.project.name || entry.title }
+      : logo ? { url: link(`work/${collection.key}/${collection.slug}/${logo.slug}/index.html`), name: logo.name } : null;
+    let id = `words-${entry?.slug || logo?.slug || slugify(w.name) + '-' + (i + 1)}`;
+    // several quotes for the same project or logo: keep each id unique (…-2, …-3)
+    for (let n = 2, base = id; usedWordIds.has(id); n++) id = `${base}-${n}`;
+    usedWordIds.add(id);
+    const original = w.original || 'en';
+    return {
+      id, entry, entries, collection, logo, target,
+      quote: (lang === 'de' && w.quoteDe) || w.quote,
+      // quotes written in German: shown as written on /de/, translated on English pages
+      note: lang === 'en' && original === 'de' ? 'Translated from German' : '',
+      name: w.name,
+      role: (lang === 'de' && w.roleDe) || w.role,
+      company: w.company === false ? '' : [w.company || entry?.project.company || ''].filter(c => c && c !== w.name)[0] || '',
+      country: w.company === false ? '' : entry?.project.country || logo?.country || '',
+      url: link(`index.html#${id}`)
+    };
+  });
+  // the quote block shown under a project's or a logo's description
+  const wordBlock = (w, moreLabel) => `
+          <a class="case-word" href="${w.url}" aria-label="${esc(`${moreLabel} — ${w.name}`)}">
+            <blockquote><p>${esc(w.quote)}</p></blockquote>
+            <span class="word-cap"><b>${esc(w.name)}</b><span>${esc([w.role, w.company].filter(Boolean).join(', '))}</span>${w.note ? `<em>${esc(w.note)}</em>` : ''}</span>
+          </a>`;
+  window.Site = { config, root, esc, local, link, lang, t, projects, real: realProjects, words, wordBlock, reduced };
 
   // ── logo (mask image, works offline through studio-logo-data.js) ────
   const logo = window.STUDIO_LOGO_SVG ? `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(window.STUDIO_LOGO_SVG)}` : local(config.brand.logo);

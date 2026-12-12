@@ -34,6 +34,22 @@
   Projects whose cover is still a numbered placeholder SVG (01.svg … 06.svg)
   are hidden everywhere until a real image is added.
   After changing a slug or adding a project, run: node tools/generate-pages.mjs
+
+  TESTIMONIALS (bottom of SITE_CONTENT)
+  One entry per client quote. Shown in the "Kind words" band on the homepage and,
+  when `project` is filled in, under that project's description (with links both ways).
+  Fields:   quote, name, role
+  Optional: project: 'trunuzzle-dog-calming-chews'   slug of the project it belongs to
+            projects: ['al-shiraa', 'al-ain-equestrian-festival']
+                                    several projects: the quote shows under each of them;
+                                    the band links to the first one
+            company: 'hfp'          only if there is no project (otherwise taken from it)
+            logo: 'spacebrewery'    instead of a project: a logo from a logo collection
+            quoteDe, roleDe         German text for /de/ (falls back to English)
+            original: 'de'          the client wrote in German: /de/ shows quoteDe as written,
+                                    English pages show the translation with a small note
+            hidden: true            keeps the line but takes the quote off the site
+            company: false          credit only the name: no company or country (client privacy)
 */
 
 const portfolioProject = ({ title, name, company, slug, sector, summary, cover, image1, image2, image3, country, year, featured, also = [], more = [], logos }) => ({
@@ -344,5 +360,42 @@ window.SITE_CONTENT = {
         }),
       ]
     }
-  }
+  },
+
+  testimonials: [
+    { projects: ['al-shiraa', 'al-ain-equestrian-festival'], name: 'Samantha Kettle', role: '', company: "Al Shira'aa",
+      quote: 'It is always seamless working with Petar and 2percent. Great ideas, fast working and fantastic at graphics and design! I would recommend Petar to anyone who is developing a brand, needs guidance and help for all social media aspects!' },
+    { project: 'trunuzzle-dog-calming-chews', name: 'Founder of TruNuzzle™', role: '', company: false,
+      quote: '2percent is an incredibly talented studio that captured the exact heart and warmth I wanted for TruNuzzle. From the logo and custom dog illustrations to the final packaging, every detail was handled with care, creativity, and the most wonderful stories behind it. I am thrilled with how our brand looks and wholeheartedly recommend working with them!' },
+    { project: 'mtexx-advent-calendar', name: 'MTEXX', role: '', original: 'de',
+      quoteDe: 'Schnelle Korrekturen, schnelle Umsetzung und gute Ideen mit zusätzlichem Input. Alles ist einfach verständlich, und die Daten kommen sauber strukturiert.',
+      quote: 'Quick corrections, fast turnaround and good ideas with extra input. Everything is easy to understand, and the files arrive cleanly structured.' },
+    { logo: 'spacebrewery', name: 'Spacebrewery', role: '', original: 'de',
+      quoteDe: 'Sehr entgegenkommend und freundlich. Immer bereit, Änderungen schnell umzusetzen, und gibt sich jederzeit viel Mühe. Eine sehr angenehme Zusammenarbeit mit einem tollen, kreativen Ergebnis!',
+      quote: 'Very accommodating and friendly. Always ready to make changes quickly and always puts in real effort. A very pleasant collaboration with a great, creative result!' },
+    { logo: 'brothers-of-firemonkeys', name: 'Andree', role: '', company: 'Brothers of Firemonkeys', original: 'de',
+      quoteDe: 'Ich bin sehr zufrieden und kann ihn nur empfehlen, ein top Mann! Die Zusammenarbeit war unkompliziert und einfach.',
+      quote: 'I am very happy and can only recommend him, a top guy! Working together was straightforward and easy.' },
+    { project: 'brotlabor', name: 'Alex', role: '', original: 'de',
+      quoteDe: 'Die Zusammenarbeit mit 2percent war von Anfang bis Ende eine durchweg positive Erfahrung. Aus meinen Ideen entstand Schritt für Schritt ein durchdachtes Webdesign mit einer klaren visuellen Identität, viel Liebe zum Detail und einer ausgezeichneten Benutzerführung. Er hat Änderungen nicht einfach nur umgesetzt, sondern häufig durch eigene, durchdachte Lösungen sinnvoll verbessert. Für zukünftige Projekte ist er definitiv meine erste Anlaufstelle.',
+      quote: 'Working with 2percent was a thoroughly positive experience from start to finish. Step by step, my ideas became a well-thought-out web design with a clear visual identity, great attention to detail and excellent user guidance. Changes were not simply carried out but often improved with his own well-considered solutions. For future projects, he is definitely my first port of call.' },
+    { project: 'kunstrasen-konig', name: 'Erika Weber', role: '', original: 'de',
+      quoteDe: 'Die Zusammenarbeit mit 2percent kann ich nur empfehlen. Sehr sympathische Kommunikation, Änderungswünsche wurden treffsicher und in kürzester Zeit umgesetzt. Schnell. Sauber. Einwandfrei.',
+      quote: 'I can only recommend working with 2percent. Very friendly communication, and change requests were carried out accurately and in no time. Fast. Clean. Flawless.' },
+    { logo: 'fire-fox', name: 'Kerstin Ludwig-Schmidpeter', role: '', company: 'Mission Clever Kids', original: 'de',
+      quoteDe: 'Vielen lieben Dank für die tolle Arbeit! Ich freue mich wirklich sehr über das Ergebnis. Unser Fuchs passt wunderbar zu Mission Clever Kids. Nochmals vielen Dank für die wirklich angenehme Zusammenarbeit und Ihre kreativen Ideen.',
+      quote: 'Thank you so much for the great work! I am really delighted with the result. Our fox fits Mission Clever Kids perfectly. Thank you again for a truly pleasant collaboration and your creative ideas.' },
+    { project: 'architects-darling-2026', name: 'Heinze', role: '', original: 'de',
+      quoteDe: 'Die Entwürfe sind super, die Kommunikation unkompliziert und schnell. Die Daten haben eine hohe Qualität. Ein Profi! Gern wieder!',
+      quote: 'The designs are great, and communication was easy and fast. The files are of high quality. A pro! Happy to work together again!' },
+    { logo: 'getyourdrive', name: 'GetYourDrive', role: '', original: 'de',
+      quoteDe: 'Briefing sehr gut aufgenommen, weiterführende Fragen zum Geschäftszweck gestellt und daraufhin ein passendes Logo mit tieferem Sinn und gutem Design erstellt. Sehr schnelle Arbeit!',
+      quote: 'He took the briefing on board very well, asked follow-up questions about our business and then created a fitting logo with deeper meaning and good design. Very fast work!' },
+    { project: 'schubert-power-monitoring', name: 'Susanne', role: 'Marketing', original: 'de',
+      quoteDe: 'Vielen Dank für das klasse Design! Und vielen Dank, dass Sie die Unterlagen so vollständig und sauber aufbereitet haben.',
+      quote: 'Thank you for the great design! And thank you for preparing all the files so completely and cleanly.' },
+    { logo: 'ai-hub', name: 'AI Hub', role: '', original: 'de',
+      quoteDe: 'Vielen Dank, tolle Arbeit, sehr zuvorkommend und schnell in der Reaktion. Gerne wieder!',
+      quote: 'Thank you very much, great work, very obliging and quick to respond. Happy to work together again!' }
+  ]
 };

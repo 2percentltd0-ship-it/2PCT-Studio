@@ -143,6 +143,132 @@
     }
   }
 
+  // ── Kind words: client quotes in a sideways band, each linked to its project.
+  //    Arriving from a project page (index.html#words-<slug>) opens that quote.
+  const wordsBox = document.querySelector('.words');
+  const words = window.Site.words;
+  if (wordsBox && !words.length) wordsBox.remove();
+  if (wordsBox && words.length) {
+    const rail = wordsBox.querySelector('.words-track');
+    rail.innerHTML = words.map(w => {
+      const tag = w.target ? 'a' : 'div';
+      return `
+      <${tag} class="word${w.quote.length > 240 ? ' is-long' : ''}" id="${esc(w.id)}"${w.target ? ` href="${w.target.url}" aria-label="${esc(`${t.wordsSee}: ${w.target.name} — ${w.name}`)}"` : ''}>
+        <blockquote><p>${esc(w.quote)}</p></blockquote>
+        <span class="word-cap">
+          <b>${esc(w.name)}</b>
+          <span>${esc([w.role, w.company].filter(Boolean).join(', '))}${w.country ? `${w.role || w.company ? ' · ' : ''}${esc(w.country)}` : ''}</span>
+          ${w.note ? `<em>${esc(w.note)}</em>` : ''}
+        </span>
+      </${tag}>`;
+    }).join('');
+    const cards = [...rail.children];
+    const current = () => {
+      const left = rail.getBoundingClientRect().left;
+      let best = 0, dist = Infinity;
+      cards.forEach((c, i) => { const d = Math.abs(c.getBoundingClientRect().left - left - parseFloat(getComputedStyle(rail).paddingLeft)); if (d < dist) { dist = d; best = i; } });
+      // at the far end the last card counts as current
+      return rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4 ? cards.length - 1 : best;
+    };
+    // Wide screens: like Selected work, the section pins and the quotes move
+    // sideways while you scroll; a progress bar replaces the arrows.
+    // Phones and reduced motion: a normal swipeable row with arrows.
+    const pin = document.createElement('div');
+    pin.className = 'words-pin';
+    pin.append(...wordsBox.children);
+    wordsBox.append(pin);
+    const wbar = document.createElement('span');
+    wbar.className = 'slider-bar words-bar';
+    wbar.setAttribute('aria-hidden', 'true');
+    wbar.innerHTML = '<i></i>';
+    wordsBox.querySelector('.words-nav').append(wbar);
+    const ws = { pinned: false, travel: 0, x: 0 };
+    const SPEED = 1.5; // quotes move 1.5px sideways per 1px of page scroll
+
+    const go = (i, smooth = true) => {
+      const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+      const left = c.offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft);
+      if (ws.pinned) {
+        // pinned: move the page so the scroll position shows this quote
+        const x = Math.min(ws.travel, Math.max(0, left));
+        pin.scrollLeft = 0;
+        scrollTo({ top: wordsBox.getBoundingClientRect().top + scrollY + x / SPEED, behavior: smooth && !reduced ? 'smooth' : 'instant' });
+        if (!smooth) ws.x = -x;
+        return;
+      }
+      rail.scrollTo({ left, behavior: smooth && !reduced ? 'smooth' : 'instant' });
+    };
+    const sync = () => {
+      if (ws.pinned) { wordsBox.classList.remove('is-single'); return; }
+      // nothing to slide when every quote fits on screen: hide the arrows
+      wordsBox.classList.toggle('is-single', rail.scrollWidth <= rail.clientWidth + 4);
+      wordsBox.querySelector('[data-dir="-1"]').disabled = rail.scrollLeft <= 4;
+      wordsBox.querySelector('[data-dir="1"]').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    };
+    wordsBox.querySelectorAll('.words-nav button').forEach(b => {
+      b.setAttribute('aria-label', b.dataset.dir === '1' ? t.wordsNext : t.wordsPrev);
+      b.addEventListener('click', () => {
+        // step to the nearest card start before / after the current position,
+        // so ← also works when the row has reached its end
+        const pad = parseFloat(getComputedStyle(rail).paddingLeft);
+        const x = rail.scrollLeft;
+        const starts = cards.map(c => c.offsetLeft - pad);
+        const i = b.dataset.dir === '1'
+          ? starts.findIndex(v => v > x + 4)
+          : starts.map((v, k) => [v, k]).filter(([v]) => v < x - 4).pop()?.[1];
+        if (i !== undefined && i >= 0) go(i);
+      });
+    });
+    rail.addEventListener('scroll', sync, { passive: true });
+
+    function wordsLayout() {
+      wordsBox.style.height = '';
+      rail.style.transform = '';
+      const can = !reduced && wide.matches;
+      wordsBox.classList.toggle('is-pinned', can);
+      ws.travel = can ? Math.max(0, rail.offsetWidth - innerWidth) : 0;
+      ws.pinned = can && ws.travel > 0;
+      if (!ws.pinned) { wordsBox.classList.remove('is-pinned'); ws.x = 0; }
+      else wordsBox.style.height = `${innerHeight + Math.ceil(ws.travel / SPEED)}px`;
+      sync();
+    }
+    let wLast = performance.now();
+    function wordsFrame(now) {
+      const dt = Math.min((now - wLast) / 1000, .1); wLast = now;
+      if (ws.pinned) {
+        const r = wordsBox.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top * SPEED / ws.travel));
+        ws.x += (-p * ws.travel - ws.x) * (1 - Math.pow(1 - .12, dt * 60));
+        rail.style.transform = `translate3d(${ws.x.toFixed(2)}px, 0, 0)`;
+        wbar.firstChild.style.width = `${p * 100}%`;
+      }
+      requestAnimationFrame(wordsFrame);
+    }
+    // keyboard: tabbing to a quote off screen scrolls the page to it
+    rail.addEventListener('focusin', e => {
+      if (!ws.pinned) return;
+      const i = cards.indexOf(e.target.closest('.word'));
+      if (i >= 0) go(i, false);
+    });
+    wordsLayout();
+    addEventListener('resize', wordsLayout);
+    addEventListener('load', wordsLayout);
+    wide.addEventListener?.('change', wordsLayout);
+    document.fonts?.ready.then(wordsLayout);
+    requestAnimationFrame(wordsFrame);
+
+    const openFromHash = () => {
+      const i = cards.findIndex(c => '#' + c.id === location.hash);
+      if (i < 0) return;
+      wordsBox.scrollIntoView({ block: 'start', behavior: 'instant' });
+      go(i, false);
+      if (document.activeElement === cards[i]) cards[i].blur();
+      cards[i].classList.remove('is-lit'); void cards[i].offsetWidth; cards[i].classList.add('is-lit');
+    };
+    addEventListener('hashchange', openFromHash);
+    addEventListener('load', () => requestAnimationFrame(openFromHash), { once: true });
+  }
+
   observe();
 
 })();

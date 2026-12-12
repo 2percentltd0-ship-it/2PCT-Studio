@@ -133,6 +133,7 @@
           <h1 class="h-l">${esc(entry.title)}</h1>
           ${pick(projectPick(entry), true)}
           <p class="case-summary">${esc(project.summary || category.lead)}</p>
+          ${window.Site.words.filter(w => w.entries.includes(entry)).map(w => window.Site.wordBlock(w, t.wordsMore)).join('')}
           <dl class="case-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </aside>
         <div class="case-images">
@@ -141,6 +142,16 @@
       </article>
       ${after}`;
     observe(main);
+    // a long text column (description + client quote) sticks by its bottom edge,
+    // so everything in it can be read while the images scroll
+    const aside = main.querySelector('.case-info');
+    const fitAside = () => {
+      aside.style.top = '';
+      const top = parseFloat(getComputedStyle(aside).top) || 0;
+      const over = aside.offsetHeight + top - innerHeight;
+      if (over > 0) aside.style.top = `${top - over - 32}px`;
+    };
+    fitAside(); addEventListener('resize', fitAside); addEventListener('load', fitAside);
     if (prev) swipeNav(main.querySelector('.case'), prev.url, next.url);
   }
 
@@ -265,6 +276,7 @@
           <h1 class="h-l">${esc(l.name)}</h1>
           ${pick(logoPick(entry, l), true)}
           ${l.story ? `<p class="case-summary">${esc(l.story)}</p>` : ''}
+          ${window.Site.words.filter(w => w.collection === entry && w.logo === l).map(w => window.Site.wordBlock(w, t.wordsMore)).join('')}
           <dl class="case-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </aside>
         <div class="case-images">
