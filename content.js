@@ -224,7 +224,7 @@ window.SITE_CONTENT = {
             image1: 'images/packaging/trunuzzle-01.webp?v=51',
             image2: 'images/packaging/trunuzzle-02.webp?v=51',
             image3: 'images/packaging/trunuzzle-03.webp?v=51',
-            more: ['images/packaging/trunuzzle-05.webp?v=51', 'images/packaging/trunuzzle-06.webp?v=51']
+            more: ['images/packaging/trunuzzle-04.webp?v=51', 'images/packaging/trunuzzle-05.webp?v=51', 'images/packaging/trunuzzle-06.webp?v=51']
         }),
         portfolioProject({
             title: 'Burning Bernd Ketchup', company: 'Burning Bernd', slug: 'burning-bernd-ketchup', name: 'Burning Bernd', country: 'Germany',
