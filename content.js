@@ -204,7 +204,7 @@ window.SITE_CONTENT = {
     packaging: {
       index: '03 / 06',
       title: 'Packaging',
-        companies: ['MTEXX', 'TruNuzzle', 'Burning Bernd', 'Nordsjål', 'Nourish & Purr', 'Soma Functionals', 'Energized Health', 'Green Valley Herbal Tea', 'The West Winds Distillers', 'Everton Hills Estate'],
+        companies: ['MTEXX', 'TruNuzzle', 'Burning Bernd', 'Nordsjål', 'Putzheld', 'Hanfbar', 'Nourish & Purr', 'Soma Functionals', 'Energized Health', 'Green Valley Herbal Tea', 'The West Winds Distillers', 'Everton Hills Estate'],
       lead: 'We help products communicate their value, stand out in the right way and remain consistent across the entire range.',
       capabilities: ['Packaging concepts', 'Label systems', 'Product ranges', 'Production-ready artwork'],
         cover: { src: 'images/category-covers/packaging.webp', alt: 'Packaging category cover', position: 'center', fit: 'cover' },
@@ -244,6 +244,25 @@ window.SITE_CONTENT = {
             image2: 'images/packaging/norwegischer-wald-02.webp',
             image3: 'images/packaging/norwegischer-wald-03.webp',
             more: ['images/packaging/norwegischer-wald-04.webp', 'images/packaging/norwegischer-wald-05.webp']
+        }),
+        portfolioProject({
+            title: 'Putzheld Küchenreiniger', company: 'Putzheld', slug: 'putzheld-kuechenreiniger', name: 'Putzheld', country: 'Germany',
+            sector: 'Household Cleaning · Label Design',
+            summary: 'A die-cut wrap label for the Putzheld kitchen cleaner, “Sauber kann jeder” – anyone can clean. The shape is the idea: a large rounded edge follows the curved shoulder of the spray bottle, so the label sits on the pack like it belongs there. The front shouts on the supermarket shelf with fresh lime green, sparkling soap bubbles, a red “Antibakteriell” banner and a bold, outlined “Küchen Reiniger”. The narrow side repeats the name vertically with the safety pictograms, and the back holds the manufacturer details, usage text, barcode, QR code and quality seals, all inside one clean rounded frame.',
+            cover: 'images/packaging/putzheld-cover.webp',
+            image1: 'images/packaging/putzheld-01.webp',
+            image2: 'images/packaging/putzheld-02.webp',
+            image3: 'images/packaging/putzheld-03.webp',
+            more: ['images/packaging/putzheld-04.webp']
+        }),
+        portfolioProject({
+            title: 'Frieda & Anna', company: 'Hanfbar', slug: 'hanfbar-frieda-anna', name: 'Hanfbar', country: 'Austria',
+            sector: 'CBD Hemp · Label Design',
+            summary: 'Jar labels for Hanfbar’s Austrian CBD hemp flowers, Frieda and Anna, in a tall 5 g and a low 2 g glass jar. The label works as its own tamper seal: a narrow “HEMP” strip runs from the front panel up over the screw lid and ends in a round “High Quality” badge on top, so the jar can only be opened by breaking it. The front pairs a calm hemp green with the strain name in bold capitals, the side carries the weight and web address, and the back holds THC and CBD values, origin and the legally required health warning, framed in black on both sides. A second round Hanfbar sticker completes the set, and the system runs in several colourways for further strains.',
+            cover: 'images/packaging/hanfbar-cover.webp',
+            image1: 'images/packaging/hanfbar-01.webp?v=54',
+            image2: 'images/packaging/hanfbar-02.webp',
+            image3: 'images/packaging/hanfbar-03.webp'
         }),
         portfolioProject({
             title: 'Daily Vitality', company: 'Nourish & Purr', slug: 'nourish-purr-daily-vitality', country: 'United States',
