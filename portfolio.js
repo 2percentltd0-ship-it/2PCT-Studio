@@ -2,6 +2,7 @@
    Projects whose cover is still a placeholder SVG are left out. */
 (() => {
   const { config, esc, local, link, t, real, projects, observe } = window.Site;
+  const srcset = window.Site.srcset;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const main = document.querySelector('#portfolio-content');
   const categories = config.categories;
@@ -27,7 +28,7 @@
   const card = p => `
     <div class="work-card-wrap reveal">
       <a class="work-card" href="${p.url}">
-        ${p.project.logos ? mosaic(p) : `<figure><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy"></figure>`}
+        ${p.project.logos ? mosaic(p) : `<figure><img src="${esc(p.cover)}"${srcset(p.project.coverSrc, '(max-width: 560px) 50vw, (max-width: 980px) 50vw, 33vw')} alt="${esc(p.title)}" loading="lazy"></figure>`}
         <h2>${esc(p.title)}</h2>
         <p>${esc(label(p))}</p>
       </a>
@@ -35,6 +36,7 @@
     </div>`;
 
   // ── Projects list (all, or one discipline) ──────────────────────────
+  const PAGE = 12;
   function listPage(key, { push = false } = {}) {
     const keepScroll = main.querySelector('.filters')?.scrollLeft || 0;
     const category = categories[key];
@@ -58,8 +60,22 @@
       </section>
       <nav class="filters" aria-label="${esc(t.filterLabel)}">${tabs.join('')}</nav>
       <section class="work-grid" aria-label="${esc(t.projectsLabel)}">
-        ${list.length ? list.map(card).join('') : `<p class="empty-note">${esc(t.empty)} <a class="arrow-link" href="${link('work/index.html')}" data-key="">${esc(t.seeAll)} <span>→</span></a></p>`}
-      </section>`;
+        ${list.length ? list.slice(0, PAGE).map(card).join('') : `<p class="empty-note">${esc(t.empty)} <a class="arrow-link" href="${link('work/index.html')}" data-key="">${esc(t.seeAll)} <span>→</span></a></p>`}
+      </section>
+      ${list.length > PAGE ? `<div class="show-more-wrap"><button type="button" class="button button-outline show-more"><span>${esc(t.showMore)}</span> <small>${list.length - PAGE}</small></button></div>` : ''}`;
+    // "Show more": the next 12 projects, then the button goes away
+    const moreBtn = main.querySelector('.show-more');
+    if (moreBtn) {
+      let shown = PAGE;
+      moreBtn.addEventListener('click', () => {
+        const grid = main.querySelector('.work-grid');
+        grid.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map(card).join(''));
+        shown += PAGE;
+        observe(grid);
+        if (shown >= list.length) moreBtn.parentElement.remove();
+        else moreBtn.querySelector('small').textContent = list.length - shown;
+      });
+    }
     // instant filtering: no reload, jump to the top, keep a shareable address
     main.querySelectorAll('a[data-key]').forEach(a => a.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -132,17 +148,31 @@
           ${back}
           <h1 class="h-l">${esc(entry.title)}</h1>
           ${pick(projectPick(entry), true)}
-          <p class="case-summary">${esc(project.summary || category.lead)}</p>
+          ${images[0] ? `<figure class="case-lead"><img src="${esc(local(images[0].src))}"${srcset(images[0].src, '100vw')} alt="${esc(images[0].alt || entry.title)}"></figure>` : ''}
+          <div class="case-summary-wrap"><p class="case-summary">${esc(project.summary || category.lead)}</p><button type="button" class="case-more" hidden>${esc(t.readMore)}</button></div>
           ${window.Site.words.filter(w => w.entries.includes(entry)).map(w => window.Site.wordBlock(w, t.wordsMore)).join('')}
           <dl class="case-meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
           ${project.instagram ? `<a class="case-social" href="https://www.instagram.com/${esc(project.instagram)}/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg><span>@${esc(project.instagram)}</span></a>` : ''}
         </aside>
         <div class="case-images">
-          ${images.map((img, n) => `<figure class="reveal"><img src="${esc(local(img.src))}" alt="${esc(img.alt || entry.title)}" loading="${n ? 'lazy' : 'eager'}"></figure>`).join('')}
+          ${images.map((img, n) => `<figure class="reveal"><img src="${esc(local(img.src))}"${srcset(img.src)} alt="${esc(img.alt || entry.title)}" loading="${n ? 'lazy' : 'eager'}"></figure>`).join('')}
         </div>
       </article>
       ${after}`;
     observe(main);
+    // phones: the description folds to a few lines, "Read more" opens it
+    const sw = main.querySelector('.case-summary-wrap'), sm = sw && sw.querySelector('.case-more');
+    if (sw && matchMedia('(max-width: 560px)').matches) {
+      sw.classList.add('is-folded');
+      const s = sw.querySelector('.case-summary');
+      if (s.scrollHeight > s.clientHeight + 4) {
+        sm.hidden = false;
+        sm.addEventListener('click', () => {
+          const open = sw.classList.toggle('is-folded') === false;
+          sm.textContent = open ? t.readLess : t.readMore;
+        });
+      } else sw.classList.remove('is-folded');
+    }
     // a long text column (description + client quote) sticks by its bottom edge,
     // so everything in it can be read while the images scroll
     const aside = main.querySelector('.case-info');
@@ -202,7 +232,7 @@
   }
 
   // phones: swipe the page sideways to go to the previous / next project or logo.
-  // Vertical scrolling stays with the browser (touch-action: pan-y).
+  // Vertical scrolling and pinch zoom stay with the browser (touch-action: pan-y pinch-zoom).
   function swipeNav(el, prevUrl, nextUrl) {
     if (!el || !matchMedia('(pointer: coarse)').matches || reducedMotion) return;
     el.classList.add('swipeable');
@@ -216,12 +246,14 @@
     });
     let x0 = null, y0 = 0, dx = 0, mode = null;
     const reset = () => { el.style.transition = 'transform .3s var(--ease), opacity .3s'; el.style.transform = ''; el.style.opacity = ''; };
+    const zoomed = () => window.visualViewport && visualViewport.scale > 1.05;
     el.addEventListener('touchstart', e => {
-      if (e.touches.length > 1) return;
+      if (e.touches.length > 1 || zoomed()) { x0 = null; return; }
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = null; el.style.transition = 'none';
     }, { passive: true });
     el.addEventListener('touchmove', e => {
       if (x0 === null) return;
+      if (e.touches.length > 1) { x0 = null; mode = null; reset(); return; }  // two fingers: pinch zoom, not a swipe
       const ddx = e.touches[0].clientX - x0, ddy = e.touches[0].clientY - y0;
       if (!mode && (Math.abs(ddx) > 10 || Math.abs(ddy) > 10)) mode = Math.abs(ddx) > Math.abs(ddy) * 1.3 ? 'x' : 'y';
       if (mode === 'x') {

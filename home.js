@@ -8,7 +8,7 @@
   const track = document.querySelector('.slider-track');
   track.innerHTML = featured.map((p, i) => `
     <a class="slide" href="${p.url}">
-      <figure><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>
+      <figure><img src="${esc(p.cover)}"${window.Site.srcset(p.project.coverSrc, '(max-width: 560px) 90vw, 60vw')} alt="${esc(p.title)}" loading="${i < 3 ? 'eager' : 'lazy'}"></figure>
       <div class="slide-cap">
         <h3>${esc(p.project.name || p.title)}</h3>
         <p>${esc([p.category.title, p.project.country].filter(Boolean).join(' · '))}</p>

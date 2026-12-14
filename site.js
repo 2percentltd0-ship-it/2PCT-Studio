@@ -68,7 +68,7 @@
       client: 'Client', discipline: 'Discipline', sector: 'Sector', country: 'Country',
       moreIn: 'More', moreProjects: 'More projects', allProjects: 'All projects',
       prev: '← Previous', next: 'Next →', navLabel: 'Project navigation',
-      ctaQ: 'Facing a similar challenge?', ctaBtn: "Tell us what's not working",
+      readMore: 'Read more', readLess: 'Show less', showMore: 'Show more', ctaQ: 'Facing a similar challenge?', ctaBtn: 'Start a project',
       slideEnd: 'See all projects', slideEndText: 'Different industries, one approach: brand systems that work.',
       openMenu: 'Open menu', closeMenu: 'Close menu', copied: 'copied', mailSubject: 'New project inquiry',
       image: 'project image',
@@ -84,7 +84,7 @@
       client: 'Kunde', discipline: 'Disziplin', sector: 'Branche', country: 'Land',
       moreIn: 'Mehr aus', moreProjects: 'Weitere Projekte', allProjects: 'Alle Projekte',
       prev: '← Vorheriges', next: 'Nächstes →', navLabel: 'Projektnavigation',
-      ctaQ: 'Stehen Sie vor einer ähnlichen Herausforderung?', ctaBtn: 'Erzählen Sie uns, wo es hakt',
+      readMore: 'Weiterlesen', readLess: 'Weniger anzeigen', showMore: 'Mehr anzeigen', ctaQ: 'Stehen Sie vor einer ähnlichen Herausforderung?', ctaBtn: 'Projekt starten',
       slideEnd: 'Alle Projekte ansehen', slideEndText: 'Verschiedene Branchen, ein Ansatz: Markensysteme, die funktionieren.',
       openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', copied: 'kopiert', mailSubject: 'Neue Projektanfrage',
       image: 'Projektbild',
@@ -140,7 +140,18 @@
             <blockquote><p>${esc(w.quote)}</p></blockquote>
             <span class="word-cap"><b>${esc(w.name)}</b><span>${esc([w.role, w.company].filter(Boolean).join(', '))}</span>${w.note ? `<em>${esc(w.note)}</em>` : ''}</span>
           </a>`;
-  window.Site = { config, root, esc, local, link, lang, t, projects, real: realProjects, words, wordBlock, reduced };
+  // phones get the 1200 px copy (tools/make-small.py), big screens the full image
+  const srcset = (path, sizes = '(max-width: 980px) 100vw, 60vw') => {
+    const clean = String(path || '').split('?')[0];
+    const w = (window.SMALL_IMAGES || {})[clean];
+    if (!w) return '';
+    const q = String(path).includes('?') ? '?' + String(path).split('?')[1] : '';
+    return ` srcset="${esc(local(clean.replace(/\.webp$/, '-1200.webp') + q))} 1200w, ${esc(local(path))} ${w}w" sizes="${sizes}"`;
+  };
+  // no "Save image" menu on right click, no dragging images to the desktop
+  document.addEventListener('contextmenu', e => { if (e.target.closest('img, figure')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+  window.Site = { config, root, esc, local, link, lang, t, projects, real: realProjects, words, wordBlock, reduced, srcset };
 
   // ── logo (mask image, works offline through studio-logo-data.js) ────
   const logo = window.STUDIO_LOGO_SVG ? `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(window.STUDIO_LOGO_SVG)}` : local(config.brand.logo);

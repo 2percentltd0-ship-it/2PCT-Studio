@@ -111,7 +111,7 @@ window.SITE_CONTENT = {
             more: ['images/branding/cvetisto-04.webp', 'images/branding/cvetisto-05.webp', 'images/branding/cvetisto-06.webp']
         }),
         portfolioProject({
-          title: "Al Shira'aa", company: "Al Shira'aa", slug: 'al-shiraa', also: ['events'], country: 'United Arab Emirates', featured: 1,
+          title: "Al Shira'aa", company: "Al Shira'aa", slug: 'al-shiraa', also: ['events', 'campaigns'], country: 'United Arab Emirates', featured: 1,
           sector: 'Equestrian Sport · International Events · Brand & Event Design',
           summary: "Al Shira’aa was founded by HH Sheikha Fatima bint Hazza bin Zayed Al Nahyan to support and promote equestrian sport in the UAE and around the world. Today it brings together Al Shira’aa Stables, breeding farms in the UAE and Europe, the Al Shira’aa International Horse Show in Abu Dhabi and the Al Shira’aa Tour, which carries the name to historic venues such as the Hickstead Derby, title-sponsored by Al Shira’aa since 2017. For more than ten years we have been behind the brand’s design. We created the identity of the Al Shira’aa Tour and built a high-end visual language around the show’s diamond emblem that carries into everything it touches: arena walls and fences, wayfinding, the Hall of Fame, VIP hospitality, accreditation, invitations, staff apparel, prizes and social media. Shown here is the 9th Al Shira’aa International Horse Show, held in January 2026 at Al Forsan International Sports Resort in Abu Dhabi, where the whole system comes together across the venue.",
           cover: 'images/branding/al-shiraa-cover.webp',
@@ -201,21 +201,8 @@ window.SITE_CONTENT = {
       ]
     },
 
-    campaigns: {
-      index: '02 / 06',
-      title: 'Campaigns & Content',
-        companies: ['geopatra.ai'],
-      lead: 'We turn important messages into focused visual ideas that earn attention and stay coherent across every channel.',
-      capabilities: ['Creative direction', 'Key visuals & campaign systems', 'Social media & paid advertising', 'Outdoor graphics & vehicle wraps'],
-      cover: { src: 'images/category-covers/campaigns.webp', alt: 'Campaigns & Content category cover', position: 'center', fit: 'cover' },
-      rows: [1, 2, 2],
-      images: [
-        portfolioProject({ title: 'Geopatra Launch Campaign', company: 'geopatra.ai', slug: 'geopatra', name: 'Geopatra', country: 'Germany', also: ['web'], featured: 4, sector: 'AI Software · Marketing Technology', summary: 'A LinkedIn launch campaign for geopatra.ai, a tool that shows how visible a brand is in AI-generated search answers. Each post turns one product feature, from the GEO audit to the AI visibility score, into a clear, data-led visual with bold headlines on a dark violet background and a direct invitation to try the beta.', cover: 'images/web/cover-geopatra.webp', image1: 'images/web/geopatra-01.webp', image2: 'images/web/geopatra-02.webp', image3: 'images/web/geopatra-03.webp' })
-      ]
-    },
-
     packaging: {
-      index: '03 / 06',
+      index: '02 / 06',
       title: 'Packaging',
         companies: ['MTEXX', 'TruNuzzle', 'Burning Bernd', 'Nordsjål', 'Putzheld', 'Hanfbar', 'Nourish & Purr', 'Soma Functionals', 'Energized Health', 'Green Valley Herbal Tea', 'The West Winds Distillers', 'Everton Hills Estate'],
       lead: 'We help products communicate their value, stand out in the right way and remain consistent across the entire range.',
@@ -317,7 +304,7 @@ window.SITE_CONTENT = {
     },
 
     web: {
-      index: '04 / 06',
+      index: '03 / 06',
       title: 'Web & Digital Design',
       companies: ['Glutenfreies Brotlabor', 'EasyFirma', 'geopatra.ai', 'Touchstone Homes', 'XFLOOW', 'FireCircle', 'Experienza', 'ScrumBuddy'],
       lead: 'We make businesses easier to understand, trust and act on through clear, intuitive digital design.',
@@ -335,7 +322,7 @@ window.SITE_CONTENT = {
     },
 
     print: {
-      index: '05 / 06',
+      index: '04 / 06',
       title: 'Editorial & Print',
         companies: ['Katja Holzhey', 'Schubert System Elektronik', 'SIFK', 'SOVADIS', 'Ruckstuhl Gruppe', 'Infinity Diving Safari', 'CannadryGIN', 'Marienfelder Grill Haus', 'Heinze', 'Fonte Drinks', 'Kunstrasen König', 'The Road Assistor', 'Disruptive Production', 'Maverick Property Group'],
       lead: 'We transform complex information into clear, structured communication that people can understand and act on.',
@@ -428,7 +415,7 @@ window.SITE_CONTENT = {
     },
 
     events: {
-      index: '06 / 06',
+      index: '05 / 06',
       title: 'Events & Large Format',
       companies: ['Al Ain Equestrian Festival', 'Infinity Diving Safari', 'EasyFirma', 'Schubert System Elektronik', 'Teig & Füllung', 'Endless Summer Cruisin’'],
       lead: 'We create a clear and coordinated visual presence across events, exhibitions and the physical spaces around them.',
@@ -447,7 +434,7 @@ window.SITE_CONTENT = {
             more: ['images/events/infinity-diving-rollups-04.webp', 'images/events/infinity-diving-rollups-05.webp', 'images/events/infinity-diving-rollups-06.webp']
         }),
         portfolioProject({
-          title: 'Al Ain Equestrian Festival', company: 'Al Ain Equestrian Festival', slug: 'al-ain-equestrian-festival', name: 'Al Ain Equestrian Festival', also: ['branding'], country: 'United Arab Emirates', featured: 7,
+          title: 'Al Ain Equestrian Festival', company: 'Al Ain Equestrian Festival', slug: 'al-ain-equestrian-festival', name: 'Al Ain Equestrian Festival', also: ['branding', 'campaigns'], country: 'United Arab Emirates', featured: 7,
           sector: 'Equestrian Sport · International Events · Event Branding',
           summary: 'A complete event identity for the Al Ain Equestrian Festival at Al Mubazzarah Park, held at the foot of Jebel Hafeet. A gold horse-and-fortress emblem, deep festival purple and a crenellated border pattern inspired by Al Ain’s historic forts carry the festival across every touchpoint: entrance flags, wayfinding signage, accreditation, staff apparel and merchandise, and a weekly social media campaign.',
           cover: 'images/events/al-ain-festival-cover.webp',
@@ -474,6 +461,18 @@ window.SITE_CONTENT = {
             image2: 'images/events/endless-summer-02.webp',
             image3: 'images/events/endless-summer-03.webp'
         }),
+      ]
+    },
+    campaigns: {
+      index: '06 / 06',
+      title: 'Campaigns & Content',
+        companies: ['geopatra.ai', "Al Shira'aa", 'Al Ain Equestrian Festival'],
+      lead: 'We turn important messages into focused visual ideas that earn attention and stay coherent across every channel.',
+      capabilities: ['Creative direction', 'Key visuals & campaign systems', 'Social media & paid advertising', 'Outdoor graphics & vehicle wraps'],
+      cover: { src: 'images/category-covers/campaigns.webp', alt: 'Campaigns & Content category cover', position: 'center', fit: 'cover' },
+      rows: [1, 2, 2],
+      images: [
+        portfolioProject({ title: 'Geopatra Launch Campaign', company: 'geopatra.ai', slug: 'geopatra', name: 'Geopatra', country: 'Germany', also: ['web'], featured: 4, sector: 'AI Software · Marketing Technology', summary: 'A LinkedIn launch campaign for geopatra.ai, a tool that shows how visible a brand is in AI-generated search answers. Each post turns one product feature, from the GEO audit to the AI visibility score, into a clear, data-led visual with bold headlines on a dark violet background and a direct invitation to try the beta.', cover: 'images/web/cover-geopatra.webp', image1: 'images/web/geopatra-01.webp', image2: 'images/web/geopatra-02.webp', image3: 'images/web/geopatra-03.webp' })
       ]
     }
   },
