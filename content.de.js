@@ -180,6 +180,18 @@ window.SITE_CONTENT_DE = {
       sector: 'Business-Outsourcing · Broschürendesign',
       summary: 'Eine vierseitige A4-Broschüre für RADIX für KMU, den Backoffice-Service der Schweizer Ruckstuhl Gruppe, der kleinen und mittleren Unternehmen Finanzen, HR, Administration, IT und Marketing abnimmt. Unter dem Versprechen „Mehr Zeit für Ihr Kerngeschäft“ führt eine klare Palette aus Blau und Graphit vom Titel zu einer offenen Innendoppelseite: warum sich Outsourcing in der Schweiz lohnt, eine Wortwolke, die das ganze Angebot auf einen Blick zeigt, und eine Leistungsübersicht, die das Starterpaket den Optionen gegenüberstellt. Die Rückseite stellt das Team persönlich vor, damit das Angebot mit echten Gesichtern und einem direkten Kontakt endet.'
     },
+    'infinity-diving-flyer': {
+      sector: 'Tauchen & Bootstouren · Flyerdesign',
+      summary: 'Ein Flyer für Infinity Diving Safari, ein Tauchunternehmen am Roten Meer in Ägypten, das Gäste mit dem Boot nach Sataya bringt, zu dem Riff, an dem wilde Delfine leben. Das Cover öffnet mit den Delfinen und einem kräftigen „Sataya“, damit der Grund zu buchen sofort klar ist. Innen stehen die vier Arten zu reisen, vom Tagesboot bis zur ganzen Woche an Bord, auf einer einfachen Zeitleiste, eingerahmt von den beiden Booten und ihren wichtigsten Fakten. Die Rückseite bündelt Kontakte, Social Media und einen QR-Code, damit der nächste Schritt immer nur einen Blick entfernt ist.'
+    },
+    'infinity-diving-rollups': {
+      sector: 'Tauchen & Bootstouren · Roll-up-Banner',
+      summary: 'Ein Set aus drei Roll-up-Bannern für Infinity Diving Safari, ein Tauchunternehmen am Roten Meer in Ägypten, das Gäste mit dem Boot nach Sataya bringt, zu dem Riff, an dem wilde Delfine leben. Gemacht, um auf Reise- und Tauchmessen nebeneinander zu stehen, hat jedes Banner eine Aufgabe: Das erste verkauft das Ziel mit den Delfinen und einem kräftigen goldenen „SATAYA“, das zweite stellt die Boote und die Reisearten vor, und das dritte zeigt echte Gäste und eine handgezeichnete Karte der Riffe. Tiefes Marineblau, warmes Gold und dieselben Pinselrahmen machen aus den drei eine Wand, während jedes Banner auch allein funktioniert.'
+    },
+    'cvetisto': {
+      sector: 'Handgemachter Schmuck · Markenidentität',
+      summary: 'Eine Markenidentität für Cvetisto, ein kleines bulgarisches Studio, das verspielten Schmuck von Hand fertigt, langsam und mit Sorgfalt, von Pfirsich- und Erdbeer-Ohrringen bis zu winzigen Croissants. Ein Pfau im Kreis wurde zum Hauptlogo, ein handgezeichnetes „цветисто“ mit kleiner Pfauenkrone zur Wortmarke und das gekrönte О zum Zeichen für kleine Details. Ein kräftiges Pink trägt die Marke auf alles, was Kundinnen in die Hand nehmen: Seidenpapier mit drei Mustern, ein Stempel für Kraftpapiertüten und Dankeskarten, Sticker für Schachteln und Versandtaschen und Geschenkboxen, die jede Bestellung wie ein Geschenk wirken lassen.'
+    },
     'cannagin-flyer': {
       sector: 'Spirituosen · Flyerdesign',
       summary: 'Ein Altarfalz-Flyer für CannaGIN, einen preisgekrönten Dry Gin mit CBD aus Deutschland, der entspannt, ohne high zu machen. Der große goldene Schriftzug „CannaGIN“ ist auf die beiden vorderen Klappen geteilt, sodass man beim Öffnen buchstäblich den Namen öffnet. Innen führen mattes Schwarz und sanftes Gold durch drei kurze Kapitel: die Motivation hinter dem Gin, die Botanicals von österreichischem CBD und kroatischem Wacholder bis zu Lavendel und Vanille, und den Destillationsprozess. Dunkle Produktfotografie, die Medaillen und die klare Botschaft „100% legal, kein THC“ lassen ein sensibles Produkt hochwertig, ruhig und vertrauenswürdig wirken.'

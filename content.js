@@ -16,6 +16,8 @@
   - also:     ['events', 'print']  the project also shows under these disciplines
                                    filters. Its page address stays in the category
                                    where it is written.
+  - instagram: 'cvetisto'          the client's Instagram handle, shown as a small
+                                   link with an icon under the project details
   - more:     ['images/x-04.webp', 'images/x-05.webp']
                                    any number of extra images below image3
 
@@ -52,7 +54,7 @@
             company: false          credit only the name: no company or country (client privacy)
 */
 
-const portfolioProject = ({ title, name, company, slug, sector, summary, cover, image1, image2, image3, country, year, featured, also = [], more = [], logos }) => ({
+const portfolioProject = ({ title, name, company, slug, sector, summary, cover, image1, image2, image3, country, year, featured, instagram, also = [], more = [], logos }) => ({
   title,
   logos: logos && logos.filter(l => !l.hidden),
   name,
@@ -63,6 +65,7 @@ const portfolioProject = ({ title, name, company, slug, sector, summary, cover, 
   country,
   year,
   featured,
+  instagram,
   also,
   coverSrc: cover,
   src: image1,
@@ -81,7 +84,7 @@ window.SITE_CONTENT = {
     branding: {
       index: '01 / 06',
       title: 'Brand & Identity',
-          companies: ['Rosenstein', 'TruNuzzle', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'EasyFirma', 'Night of the Angels'],
+          companies: ['Rosenstein', 'Cvetisto', 'TruNuzzle', "Al Shira'aa", 'Innosoft', 'hfp', 'quop', 'EasyFirma', 'Night of the Angels'],
       lead: 'We help businesses become more recognisable, consistent and easier to trust across every customer touchpoint.',
       capabilities: ['Brand strategy & positioning', 'Visual identity systems', 'Art direction', 'Brand guidelines & rollout'],
           cover: { src: 'images/category-covers/branding.webp', alt: 'Brand & Identity category cover', position: 'center', fit: 'cover' },
@@ -96,6 +99,16 @@ window.SITE_CONTENT = {
             image2: 'images/branding/rosenstein-02.webp',
             image3: 'images/branding/rosenstein-03.webp',
             more: ['images/branding/rosenstein-04.webp', 'images/branding/rosenstein-05.webp', 'images/branding/rosenstein-06.webp']
+        }),
+        portfolioProject({
+          title: 'Cvetisto', company: 'Cvetisto', slug: 'cvetisto', name: 'Cvetisto', country: 'Bulgaria', instagram: 'cvetisto',
+          sector: 'Handmade Jewelry · Brand Identity',
+          summary: 'A brand identity for Cvetisto, a small Bulgarian studio making playful handmade jewelry, slowly and with care, from peach and strawberry earrings to tiny croissants. A peacock in a circle became the main logo, a hand-lettered “цветисто” with a little peacock crest the wordmark, and the crested letter О a mark for small details. One bold pink carries the brand onto everything a customer holds in their hands: tissue paper with three repeating patterns, a rubber stamp for kraft bags and thank-you cards, stickers for boxes and mailers, and gift boxes that make each order feel like a present.',
+          cover: 'images/branding/cvetisto-cover.webp',
+            image1: 'images/branding/cvetisto-01.webp',
+            image2: 'images/branding/cvetisto-02.webp',
+            image3: 'images/branding/cvetisto-03.webp',
+            more: ['images/branding/cvetisto-04.webp', 'images/branding/cvetisto-05.webp', 'images/branding/cvetisto-06.webp']
         }),
         portfolioProject({
           title: "Al Shira'aa", company: "Al Shira'aa", slug: 'al-shiraa', also: ['events'], country: 'United Arab Emirates', featured: 1,
@@ -324,7 +337,7 @@ window.SITE_CONTENT = {
     print: {
       index: '05 / 06',
       title: 'Editorial & Print',
-        companies: ['Katja Holzhey', 'Schubert System Elektronik', 'SIFK', 'SOVADIS', 'Ruckstuhl Gruppe', 'CannadryGIN', 'Marienfelder Grill Haus', 'Heinze', 'Fonte Drinks', 'Kunstrasen König', 'The Road Assistor', 'Disruptive Production', 'Maverick Property Group'],
+        companies: ['Katja Holzhey', 'Schubert System Elektronik', 'SIFK', 'SOVADIS', 'Ruckstuhl Gruppe', 'Infinity Diving Safari', 'CannadryGIN', 'Marienfelder Grill Haus', 'Heinze', 'Fonte Drinks', 'Kunstrasen König', 'The Road Assistor', 'Disruptive Production', 'Maverick Property Group'],
       lead: 'We transform complex information into clear, structured communication that people can understand and act on.',
         capabilities: ['Publications, brochures & catalogues', 'Brochures & sales materials', 'Presentations & pitch decks', 'Editorial systems & templates', 'Print production & artwork'],
         cover: { src: 'images/category-covers/print.webp', alt: 'Editorial & Print category cover', position: 'center', fit: 'cover' },
@@ -379,6 +392,15 @@ window.SITE_CONTENT = {
             image3: 'images/print/radix-03.webp'
         }),
           portfolioProject({
+            title: 'Sataya Flyer', company: 'Infinity Diving Safari', slug: 'infinity-diving-flyer', name: 'Infinity Diving Safari', country: 'Egypt',
+            sector: 'Diving & Boat Trips · Flyer Design',
+            summary: 'A flyer for Infinity Diving Safari, a diving company on the Red Sea in Egypt that takes guests by boat to Sataya, the reef where wild dolphins live. The cover opens on the dolphins and a bold “Sataya”, so the reason to book is clear at first sight. Inside, the four ways to travel, from a day boat to a full week on board, sit on one simple timeline, framed by the two boats with their key facts. The back brings together contacts, social channels and a QR code, so the next step is always one glance away.',
+            cover: 'images/print/infinity-diving-flyer-cover.webp',
+            image1: 'images/print/infinity-diving-flyer-01.webp',
+            image2: 'images/print/infinity-diving-flyer-02.webp',
+            image3: 'images/print/infinity-diving-flyer-03.webp'
+        }),
+          portfolioProject({
             title: 'CannaGIN', company: 'CannadryGIN', slug: 'cannagin-flyer', name: 'CannaGIN', country: 'Germany',
             sector: 'Spirits · Flyer Design',
             summary: 'A gate-fold flyer for CannaGIN, an award-winning CBD-infused dry gin made in Germany that relaxes without getting you high. The big gold “CannaGIN” is split across the two front flaps, so opening the flyer literally opens the name. Inside, matte black and soft gold carry the reader through three short chapters: the motivation behind the gin, the botanicals from Austrian CBD and Croatian juniper to lavender and vanilla, and the distilling process. Dark product photography, the medals and a clear “100% legal, no THC” message keep a sensitive product premium, calm and easy to trust.',
@@ -408,12 +430,22 @@ window.SITE_CONTENT = {
     events: {
       index: '06 / 06',
       title: 'Events & Large Format',
-      companies: ['Al Ain Equestrian Festival', 'EasyFirma', 'Schubert System Elektronik', 'Teig & Füllung', 'Endless Summer Cruisin’'],
+      companies: ['Al Ain Equestrian Festival', 'Infinity Diving Safari', 'EasyFirma', 'Schubert System Elektronik', 'Teig & Füllung', 'Endless Summer Cruisin’'],
       lead: 'We create a clear and coordinated visual presence across events, exhibitions and the physical spaces around them.',
       capabilities: ['Event visual systems', 'Exhibition & spatial graphics', 'Signage & LED screens', 'Invitations & large-format production'],
         cover: { src: 'images/category-covers/events.webp', alt: 'Events & Large Format category cover', position: 'center', fit: 'cover' },
       rows: [1, 2, 2],
       images: [
+        portfolioProject({
+          title: 'Red Sea Roll-Up Banners', company: 'Infinity Diving Safari', slug: 'infinity-diving-rollups', name: 'Infinity Diving Safari', also: ['print'], country: 'Egypt',
+          sector: 'Diving & Boat Trips · Roll-Up Banners',
+          summary: 'A set of three roll-up banners for Infinity Diving Safari, a diving company on the Red Sea in Egypt that takes guests by boat to Sataya, the reef where wild dolphins live. Made to stand side by side at travel and dive fairs, each banner has one job: the first sells the destination with the dolphins and a bold golden “SATAYA”, the second presents the boats and the ways to travel, and the third shows real guests and a hand-drawn map of the reefs. Deep navy, warm gold and the same brush-stroke frames turn the three into one wall, while each banner still works on its own.',
+          cover: 'images/events/infinity-diving-rollups-cover.webp',
+            image1: 'images/events/infinity-diving-rollups-01.webp',
+            image2: 'images/events/infinity-diving-rollups-02.webp',
+            image3: 'images/events/infinity-diving-rollups-03.webp',
+            more: ['images/events/infinity-diving-rollups-04.webp', 'images/events/infinity-diving-rollups-05.webp', 'images/events/infinity-diving-rollups-06.webp']
+        }),
         portfolioProject({
           title: 'Al Ain Equestrian Festival', company: 'Al Ain Equestrian Festival', slug: 'al-ain-equestrian-festival', name: 'Al Ain Equestrian Festival', also: ['branding'], country: 'United Arab Emirates', featured: 7,
           sector: 'Equestrian Sport · International Events · Event Branding',

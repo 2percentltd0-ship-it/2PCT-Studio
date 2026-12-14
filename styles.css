@@ -395,6 +395,10 @@ footer p { margin: 0; color: #9fb0b6; text-align: right; }
 .case-meta div { padding-top: .7rem; border-top: 1px solid var(--line); }
 .case-meta dt { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .case-meta dd { margin: .3rem 0 0; font-size: .92rem; }
+.case-social { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.3rem; font-size: .92rem; color: inherit; text-decoration: none; opacity: .8; transition: opacity .2s; }
+.case-social:hover { opacity: 1; }
+.case-social svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.case-social svg .dot { fill: currentColor; stroke: none; }
 .case-images { display: grid; gap: clamp(.75rem, 1.4vw, 1.25rem); }
 .case-images figure { margin: 0; overflow: hidden; background: var(--well); }
 .case-images img { display: block; width: 100%; height: auto; }
