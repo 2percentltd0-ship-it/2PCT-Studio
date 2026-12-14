@@ -103,7 +103,7 @@ window.SITE_CONTENT = {
         portfolioProject({
           title: 'Cvetisto', company: 'Cvetisto', slug: 'cvetisto', name: 'Cvetisto', country: 'Bulgaria', instagram: 'cvetisto',
           sector: 'Handmade Jewelry · Brand Identity',
-          summary: 'A brand identity for Cvetisto, a small Bulgarian studio making playful handmade jewelry, slowly and with care, from peach and strawberry earrings to tiny croissants. A peacock in a circle became the main logo, a hand-lettered “цветисто” with a little peacock crest the wordmark, and the crested letter О a mark for small details. One bold pink carries the brand onto everything a customer holds in their hands: tissue paper with three repeating patterns, a rubber stamp for kraft bags and thank-you cards, stickers for boxes and mailers, and gift boxes that make each order feel like a present.',
+          summary: 'A brand identity for Cvetisto, a small Bulgarian studio making playful handmade jewelry, slowly and with care, from peach and strawberry earrings to tiny croissants. A peacock in a circle became the main logo, the hand-lettered name with a little peacock crest the wordmark, and the crested letter O a mark for small details. One bold pink carries the brand onto everything a customer holds in their hands: tissue paper with three repeating patterns, a rubber stamp for kraft bags and thank-you cards, stickers for boxes and mailers, and gift boxes that make each order feel like a present.',
           cover: 'images/branding/cvetisto-cover.webp',
             image1: 'images/branding/cvetisto-01.webp',
             image2: 'images/branding/cvetisto-02.webp',

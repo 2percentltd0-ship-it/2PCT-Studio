@@ -190,7 +190,7 @@ window.SITE_CONTENT_DE = {
     },
     'cvetisto': {
       sector: 'Handgemachter Schmuck · Markenidentität',
-      summary: 'Eine Markenidentität für Cvetisto, ein kleines bulgarisches Studio, das verspielten Schmuck von Hand fertigt, langsam und mit Sorgfalt, von Pfirsich- und Erdbeer-Ohrringen bis zu winzigen Croissants. Ein Pfau im Kreis wurde zum Hauptlogo, ein handgezeichnetes „цветисто“ mit kleiner Pfauenkrone zur Wortmarke und das gekrönte О zum Zeichen für kleine Details. Ein kräftiges Pink trägt die Marke auf alles, was Kundinnen in die Hand nehmen: Seidenpapier mit drei Mustern, ein Stempel für Kraftpapiertüten und Dankeskarten, Sticker für Schachteln und Versandtaschen und Geschenkboxen, die jede Bestellung wie ein Geschenk wirken lassen.'
+      summary: 'Eine Markenidentität für Cvetisto, ein kleines bulgarisches Studio, das verspielten Schmuck von Hand fertigt, langsam und mit Sorgfalt, von Pfirsich- und Erdbeer-Ohrringen bis zu winzigen Croissants. Ein Pfau im Kreis wurde zum Hauptlogo, der handgezeichnete Name mit kleiner Pfauenkrone zur Wortmarke und das gekrönte O zum Zeichen für kleine Details. Ein kräftiges Pink trägt die Marke auf alles, was Kundinnen in die Hand nehmen: Seidenpapier mit drei Mustern, ein Stempel für Kraftpapiertüten und Dankeskarten, Sticker für Schachteln und Versandtaschen und Geschenkboxen, die jede Bestellung wie ein Geschenk wirken lassen.'
     },
     'cannagin-flyer': {
       sector: 'Spirituosen · Flyerdesign',
