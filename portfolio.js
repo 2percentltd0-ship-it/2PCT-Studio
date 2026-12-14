@@ -232,7 +232,7 @@
   }
 
   // phones: swipe the page sideways to go to the previous / next project or logo.
-  // Vertical scrolling and pinch zoom stay with the browser (touch-action: pan-y pinch-zoom).
+  // Vertical scrolling stays with the browser (touch-action: pan-y); tap an image to zoom (zoom.js).
   function swipeNav(el, prevUrl, nextUrl) {
     if (!el || !matchMedia('(pointer: coarse)').matches || reducedMotion) return;
     el.classList.add('swipeable');

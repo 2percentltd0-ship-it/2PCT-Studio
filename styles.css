@@ -456,7 +456,7 @@ footer p { margin: 0; color: #9fb0b6; text-align: right; }
 
 /* collection: a grid on wide screens; on phones the numbered logos sit in one row that slides sideways */
 .strip-bar { display: none; }
-.case.swipeable { touch-action: pan-y pinch-zoom; will-change: transform; }
+.case.swipeable { touch-action: pan-y; will-change: transform; }
 .swipe-edge { display: none; }
 @media (pointer: coarse) and (max-width: 860px) {
   .swipe-edge { display: block; position: fixed; z-index: 20; top: 50%; width: 3px; height: 44px; margin-top: -22px; border-radius: 3px; background: var(--signal); opacity: .14; pointer-events: none;
@@ -602,3 +602,11 @@ footer p a:hover { color: #fff; }
 
 /* images can't be dragged out or saved with a long press (pinch zoom still works) */
 img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+
+/* phones: full-screen image viewer (zoom.js) */
+.zoomer { position: fixed; inset: 0; z-index: 1000; background: rgba(10,14,16,.96); touch-action: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; overflow: hidden; }
+.zoomer.is-open { opacity: 1; visibility: visible; }
+.zoomer img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
+.zoomer-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(10,14,16,.55); color: #fff; font: 300 30px/1 var(--body); cursor: pointer; }
+html.zoomer-lock, html.zoomer-lock body { overflow: hidden; }
+@media (pointer: coarse) { .case-images img, .case-lead img { cursor: zoom-in; } }
