@@ -1,126 +1,66 @@
-/* Phones: tap a project image to open it full screen.
-   Pinch to zoom where your fingers are, drag to move around,
-   double tap to zoom in / back out, swipe down or × to close. */
+/* Phones: pinch a project image to zoom it in place, like Instagram.
+   The image grows from between your fingers, follows them, and glides
+   back when you let go. One finger keeps scrolling the page as usual. */
 (() => {
   if (!matchMedia('(pointer: coarse)').matches) return;
-  const MAX = 5, DOUBLE = 2.5;
-  let box, img, W, H, bw, bh, bx, by, s = 1, tx = 0, ty = 0;
+  const MAX = 4;
+  let g = null;   // the current gesture
 
-  const fullSrc = el => (el.currentSrc || el.src).replace(/-1200\.webp/, '.webp');
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
 
-  function build() {
-    box = document.createElement('div');
-    box.className = 'zoomer';
-    box.innerHTML = '<img alt=""><button type="button" class="zoomer-close" aria-label="Close">×</button>';
-    img = box.querySelector('img');
-    document.body.appendChild(box);
-    box.querySelector('.zoomer-close').addEventListener('click', close);
-    gestures();
-    addEventListener('resize', () => { if (box.classList.contains('is-open')) { fit(); apply(); } });
+  function begin(el, t) {
+    const r = el.getBoundingClientRect();
+    const shade = document.createElement('div');
+    shade.className = 'pinch-shade';
+    const clone = new Image();
+    clone.className = 'pinch-img';
+    clone.src = el.currentSrc || el.src;
+    Object.assign(clone.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    document.body.append(shade, clone);
+    el.style.visibility = 'hidden';
+    // a sharper copy for the zoom, if the page shows the small one
+    const big = clone.src.replace(/-1200\.webp/, '.webp');
+    if (big !== clone.src) { const pre = new Image(); pre.onload = () => { if (g && g.clone === clone) clone.src = big; }; pre.src = big; }
+    const [mx, my] = mid(t);
+    g = { el, clone, shade, r, d0: dist(t), ox: mx - r.left, oy: my - r.top, m0: [mx, my] };
   }
 
-  function fit() {
-    W = innerWidth; H = innerHeight;
-    const r = (img.naturalWidth || 4) / (img.naturalHeight || 3);
-    bw = Math.min(W, H * r); bh = bw / r;
-    bx = (W - bw) / 2; by = (H - bh) / 2;
-    img.style.width = bw + 'px'; img.style.height = bh + 'px';
+  function move(t) {
+    const s = Math.min(MAX, Math.max(1, dist(t) / g.d0));
+    const [mx, my] = mid(t);
+    // the point first touched stays under the fingers, and follows them
+    const x = mx - g.m0[0], y = my - g.m0[1];
+    g.clone.style.transformOrigin = `${g.ox}px ${g.oy}px`;
+    g.clone.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    g.shade.style.opacity = String(Math.min(.85, (s - 1) * 1.2));
   }
 
-  function clamp() {
-    const w = bw * s, h = bh * s;
-    tx = w <= W ? (W - w) / 2 - bx : Math.min(-bx, Math.max(W - w - bx, tx));
-    ty = h <= H ? (H - h) / 2 - by : Math.min(-by, Math.max(H - h - by, ty));
+  function end() {
+    const { el, clone, shade } = g;
+    g = null;
+    clone.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)';
+    shade.style.transition = 'opacity .3s';
+    clone.style.transform = 'translate(0, 0) scale(1)';
+    shade.style.opacity = '0';
+    setTimeout(() => { el.style.visibility = ''; clone.remove(); shade.remove(); }, 310);
   }
 
-  function apply(animate) {
-    img.style.transition = animate ? 'transform .25s ease' : 'none';
-    img.style.transform = `translate(${bx + tx}px, ${by + ty}px) scale(${s})`;
-  }
+  document.addEventListener('touchstart', e => {
+    if (g || e.touches.length !== 2) return;
+    const a = e.touches[0].target.closest?.('.case-images img, .case-lead img');
+    const b = e.touches[1].target.closest?.('.case-images img, .case-lead img');
+    const el = a || b;
+    if (el && (!a || !b || a === b)) begin(el, e.touches);
+  }, { passive: true });
 
-  function open(el) {
-    if (!box) build();
-    s = 1; tx = 0; ty = 0;
-    img.onload = () => { fit(); apply(); };
-    img.src = el.currentSrc || el.src;              // show the loaded copy at once
-    const big = fullSrc(el);
-    if (big !== img.src) { const pre = new Image(); pre.onload = () => { img.src = big; }; pre.src = big; }
-    fit(); apply();
-    box.classList.add('is-open');
-    document.documentElement.classList.add('zoomer-lock');
-  }
+  document.addEventListener('touchmove', e => {
+    if (!g) return;
+    e.preventDefault();                // no page scroll or browser zoom while pinching
+    if (e.touches.length >= 2) move(e.touches);
+  }, { passive: false });
 
-  function close() {
-    box.classList.remove('is-open');
-    document.documentElement.classList.remove('zoomer-lock');
-    box.style.background = '';
-  }
-
-  // zoom to scale `ns` keeping the screen point (px, py) still
-  function zoomAt(ns, px, py) {
-    const u = (px - bx - tx) / s, v = (py - by - ty) / s;
-    s = ns; tx = px - bx - s * u; ty = py - by - s * v;
-  }
-
-  function gestures() {
-    let start = null, lastTap = 0, moved = false, swipeDown = 0;
-    const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-    const mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
-
-    box.addEventListener('touchstart', e => {
-      if (e.target.closest('.zoomer-close')) return;
-      const t = e.touches;
-      moved = false; swipeDown = 0;
-      if (t.length === 2) start = { pinch: true, d: dist(t), m: mid(t), s, tx, ty };
-      else start = { pinch: false, x: t[0].clientX, y: t[0].clientY, tx, ty };
-    }, { passive: true });
-
-    box.addEventListener('touchmove', e => {
-      if (!start) return;
-      e.preventDefault();
-      const t = e.touches;
-      moved = true;
-      if (t.length === 2) {
-        if (!start.pinch) start = { pinch: true, d: dist(t), m: mid(t), s, tx, ty };
-        const ns = Math.min(MAX, Math.max(1, start.s * dist(t) / start.d));
-        const [mx, my] = mid(t);
-        // the point that was under the fingers stays under the fingers
-        const u = (start.m[0] - bx - start.tx) / start.s, v = (start.m[1] - by - start.ty) / start.s;
-        s = ns; tx = mx - bx - s * u; ty = my - by - s * v;
-        clamp(); apply();
-      } else if (!start.pinch) {
-        const dx = t[0].clientX - start.x, dy = t[0].clientY - start.y;
-        if (s > 1.01) { tx = start.tx + dx; ty = start.ty + dy; clamp(); apply(); }
-        else if (dy > 0) {                           // not zoomed: pull down to close
-          swipeDown = dy;
-          img.style.transition = 'none';
-          img.style.transform = `translate(${bx}px, ${by + dy}px) scale(${1 - Math.min(dy / 1500, .15)})`;
-          box.style.background = `rgba(10,14,16,${Math.max(.35, .96 - dy / 400)})`;
-        }
-      }
-    }, { passive: false });
-
-    box.addEventListener('touchend', e => {
-      if (!start) return;
-      if (e.touches.length) {                        // one finger lifted from a pinch: keep panning
-        start = { pinch: false, x: e.touches[0].clientX, y: e.touches[0].clientY, tx, ty };
-        return;
-      }
-      if (swipeDown > 110) { close(); start = null; return; }
-      if (swipeDown) { box.style.background = ''; apply(true); }
-      if (!moved && !e.target.closest('.zoomer-close')) {
-        const now = Date.now(), p = e.changedTouches[0];
-        if (now - lastTap < 300) {                   // double tap
-          if (s > 1.01) { s = 1; tx = 0; ty = 0; } else zoomAt(DOUBLE, p.clientX, p.clientY);
-          clamp(); apply(true); lastTap = 0;
-        } else lastTap = now;
-      }
-      start = null;
-    });
-  }
-
-  document.addEventListener('click', e => {
-    const el = e.target.closest('.case-images img, .case-lead img');
-    if (el) open(el);
-  });
+  const release = e => { if (g && e.touches.length < 2) end(); };
+  document.addEventListener('touchend', release);
+  document.addEventListener('touchcancel', release);
 })();
